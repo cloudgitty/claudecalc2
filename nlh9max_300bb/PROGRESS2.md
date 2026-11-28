@@ -32,3 +32,4 @@
 - cap3 round 10: RFI 12.6/16.0/19.4/26.8/36.1/41.5/50.0; largest move 0.87
 - pct5 round 1: RFI 12.1/14.2/18.4/21.4/32.0/40.3/28.6; largest move 28.32
 - pct5 round 2: RFI 13.4/15.2/18.9/24.6/31.7/42.5/38.2; largest move 9.57
+- pct5 round 3: RFI 13.8/15.0/18.9/22.4/31.3/44.2/50.6; largest move 12.46
