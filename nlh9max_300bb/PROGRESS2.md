@@ -36,3 +36,4 @@
 - pct5 round 4: RFI 12.8/14.2/18.8/22.5/30.6/45.0/51.0; largest move 1.08
 - pct5 round 5: RFI 12.3/13.4/18.5/22.7/33.0/44.7/52.1; largest move 2.39
 - pct5 round 6: RFI 12.1/13.1/17.9/22.9/32.8/43.2/48.1; largest move 4.01
+- pct5 round 7: RFI 11.9/13.3/17.2/22.2/33.2/43.2/46.9; largest move 1.14
