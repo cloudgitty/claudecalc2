@@ -1,0 +1,11 @@
+RFI widths (% of combos): UTG 12.8 UTG1 14.2 LJ 18.8 HJ 22.5 CO 30.6 BTN 45.0 SB 51.0 | SB limp 1.7
+BB vs BTN open: call 11.9, raise 17.1
+BB vs SB open: call 38.1, raise 13.4
+BB vs CO open: call 7.4, raise 13.8
+BB vs UTG open: call 2.8, raise 6.4
+SB vs BTN open: call 3.8, raise 12.9
+BTN vs CO open: call 1.1, raise 9.5
+BTN vs UTG open: call 0.0, raise 5.9
+CO vs HJ open: call 0.1, raise 8.7
+BTN vs BB 3-bet: call 3.9, 4-bet 22.6, (of BTN opens) 100.0
+CO vs BTN 3-bet: call 9.3, 4-bet 21.5, (of CO opens) 100.0
