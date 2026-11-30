@@ -103,3 +103,10 @@
 - Every position except SB agrees to within 1 point. SB was already the unstable spot in this loop: it moved from 28.6 to 49.7 between r1 committed and r1 rebuilt.
 - Decision: keep the committed summary.json as the round 3 reference, so the move history stays consistent. Round 3's SB move may come out inflated. That costs at most extra rounds, because convergence needs two rounds with moves of 0.5 or less.
 - pipeline2 resumed at pct5 round 3 at 09:43.
+
+### 30 Nov 16:12: 300bb pipeline2 done; Phase D started
+- The pct5 loop reached the round cap without converging.
+  - Round moves 3–10: 12.46, 1.08, 2.39, 4.01, 1.14, 2.78, 2.91, 1.41.
+  - Final RFI (r10): UTG 11.6, UTG1 13.9, LJ 17.0, HJ 21.4, CO 33.2, BTN 42.4, SB 45.4.
+  - SB oscillated between 45 and 52 from round 4 on. Every other position stayed within about 1 point over the last 4 rounds.
+- PIPELINE2_DONE at 16:12. A tail script started phaseD.sh immediately and runs fill.sh (4 jobs) after it.
