@@ -110,3 +110,9 @@
   - Final RFI (r10): UTG 11.6, UTG1 13.9, LJ 17.0, HJ 21.4, CO 33.2, BTN 42.4, SB 45.4.
   - SB oscillated between 45 and 52 from round 4 on. Every other position stayed within about 1 point over the last 4 rounds.
 - PIPELINE2_DONE at 16:12. A tail script started phaseD.sh immediately and runs fill.sh (4 jobs) after it.
+
+### 30 Nov 22:42: container restart during Phase D
+- The container restarted with files intact; only processes stopped.
+- Phase D was at 535/1400 deliver solves.
+- Restarted the tail chain (phaseD.sh then fill.sh). phaseD.sh skips finished solves, so nothing is lost beyond the in-flight solves.
+- The old deliver solves.log is kept as solves.log.pre_restart.
