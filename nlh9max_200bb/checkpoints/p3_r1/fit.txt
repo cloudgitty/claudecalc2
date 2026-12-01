@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/user/claudecalc2/nlh_improve/src/fit_r.py", line 172, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/claudecalc2/nlh_improve/src/fit_r.py", line 151, in main
+    E, P = load_eq()
+           ~~~~~~~^^
+  File "/home/user/claudecalc2/nlh_improve/src/fit_r.py", line 33, in load_eq
+    E = np.fromfile(f"{work}/eq169.bin", np.float64, 169 * 169).reshape(169, 169)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/eq169.bin'
+srp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 918.29)
+srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 918.29)
+srp_CO_vs_BTN: skipped (a range has under 1 combo: 352.03 / 0.00)
+srp_CO_vs_BB: skipped (a range has under 1 combo: 0.10 / 352.03)
+srp_HJ_vs_BB: skipped (a range has under 1 combo: 0.00 / 224.22)
+srp_UTG_vs_BB: skipped (a range has under 1 combo: 0.00 / 115.65)
+srp_SB_vs_BB     flops 100 rho 0.205 (rake 1.44bb) OOP SB R 1.117 share 0.513 IP BB R 0.812 share 0.282 | buckets OOP ['1.12', '1.03', '1.05', '1.09', '1.30'] IP ['0.79', '0.84', '0.77', '0.71', '0.99'] | fit rmse 0.073/0.058 maxexpl 0.50%
+srp_UTG_vs_BTN   flops 100 rho 0.133 (rake 1.00bb) OOP UTG R 1.535 share 0.598 IP BTN R 0.473 share 0.269 | buckets OOP ['2.74', '1.45', '1.30', '1.13', '1.03'] IP ['0.46', 'nan', 'nan', 'nan', '1.32'] | fit rmse 0.106/0.101 maxexpl 1.17%
+3bp_BTN_vs_BB    flops 100 rho 0.131 (rake 4.00bb) OOP BB R 1.065 share 0.505 IP BTN R 0.875 share 0.364 | buckets OOP ['1.00', '1.08', '0.88', '1.04', '1.45'] IP ['0.80', '0.78', '1.04', '0.83', '0.98'] | fit rmse 0.083/0.089 maxexpl 0.50%
+3bp_CO_vs_BTN: skipped (a range has under 1 combo: 0.00 / 254.07)
+3bp_HJ_vs_CO     flops 100 rho 0.155 (rake 3.03bb) OOP HJ R 0.757 share 0.379 IP CO R 1.210 share 0.466 | buckets OOP ['0.70', '0.68', 'nan', '0.80', '1.04'] IP ['0.98', '1.15', '1.18', '1.13', '1.75'] | fit rmse 0.041/0.086 maxexpl 0.50%
+3bp_UTG_vs_BB    flops 100 rho 0.121 (rake 3.68bb) OOP BB R 1.375 share 0.660 IP UTG R 0.561 share 0.219 | buckets OOP ['1.84', '1.45', '1.03', '1.17', 'nan'] IP ['0.84', '0.47', '0.43', 'nan', '1.77'] | fit rmse 0.052/0.019 maxexpl 0.50%
+3bp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 329.50)
+4bp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 107.03)
+4bp_CO_vs_BTN    flops 100 rho 0.098 (rake 5.08bb) OOP CO R 1.062 share 0.592 IP BTN R 0.835 share 0.310 | buckets OOP ['1.08', '0.89', '0.92', '1.05', '1.40'] IP ['0.54', '0.83', '1.02', '0.77', '1.08'] | fit rmse 0.057/0.079 maxexpl 0.50%
