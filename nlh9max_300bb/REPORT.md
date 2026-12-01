@@ -8,6 +8,114 @@ This is a separate run at 300bb. Reused from the earlier builds, as the task all
 exact hand equity tables and the flop clustering. **Not reused:** trees, realisation factors, any
 solve or any result at another depth. `PROGRESS.md` has the stage log.
 
+> **Improvement update (December 2026).** The outputs in this folder (`preflop.json`,
+> `preflop_ev.bin`, `postflop/*.bin.gz`, `test_vectors.json`, `validation.md`, `rake_report.md`) were
+> rebuilt with the improvement plan (`../NLH_IMPROVEMENT_PLAN.md`, items 1-8). Formats and the
+> `combos.json` enumeration are unchanged. Section 0 below describes what changed and what was
+> measured; sections 1-9 describe the original build and stay as its record where section 0 does not
+> supersede them. The improved engine is `../nlh_improve/` (its `PROGRESS.md` has the engineering
+> and gate log); this run's log is `PROGRESS2.md`, its durable checkpoints are in `checkpoints/`.
+
+## 0. Improvement update: what changed and what was measured
+
+**Read this first: the 300bb loops did not converge.** UTG-LJ are stable to about 1.3 points,
+but the HJ, CO, BTN and especially the SB opening widths still move by several points between
+refits. Treat them as ranges, not point values (see "Stability" below).
+
+| # | Change | Result at 300bb |
+| --- | --- | --- |
+| 1 | R refitted on all 100 flops (polish) | Two polish rounds; largest RFI moves **4.61** and **6.71** points (CO 33.8 -> 39.1 -> 34.4, SB 50.8 -> 56.9 -> 50.2, HJ 26.2 -> 26.2 -> 23.4) |
+| 2 | Converged preflop <-> R loop, running average of R, 30 calibration flops per spot (50 for SB vs BB, BTN vs BB) | **Not met.** 10 rounds (cap); largest RFI moves 23.21, 12.12, 2.35, 7.66, 1.41, 5.72, 2.06, 3.30, 1.58, 4.05. From round 4 on UTG-LJ, CO and BTN stay within about 1.5 points and HJ within 2.4; the SB swings between 50.0 and 57.7 |
+| 3 | Rake variants (rake 0, cap 3bb, rake 5%) through the same loop | **Not met** for any of the three in 10 rounds (last moves 1.43, 0.87, 1.41; cap 3bb had one round at 0.47). In each the SB is the unstable width (rake 0: 28.9-42.5 over rounds 3-10; rake 5%: 45.4-52.1 over rounds 4-10) |
+| 4 | Hand-type features (pair, suited, connected, suited ace, broadway) in the R regression for unsolved spots | Used for every terminal without its own solves |
+| 5 | Money-conserving payoffs | Summed EV at rake 0, R = 1: **-0.023** bb per hand (original model +0.066 at 100bb); the 0.02 tolerance is narrowly missed |
+| 6 | Un-pruned preflop tree: cold 4-bets and 3-way 3-bet pots | 133,022 nodes (was 16,395) |
+| 7 | Two postflop raises per street | Everywhere except the single-raised river measurement (item 8) |
+| 8 | River correction: reduced river tree (66% + all-in; **one raise** in single-raised pots, to fit in memory) on 4 spots x 4 flops | Measured on all 4 spots; see below. Stored postflop strategies stay turn-end solves |
+
+**Main result (opening widths, % of combos)**
+
+| | UTG | UTG1 | LJ | HJ | CO | BTN | SB | SB limp |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Original build | 10.0 | 11.8 | 14.8 | 18.4 | 20.8 | 38.2 | 38.7 | 15.8 |
+| **Improved (polish round 2)** | **11.8** | **14.3** | **18.1** | **23.4** | **34.4** | **42.5** | **50.2** | **1.2** |
+| Range seen in the last refits (main r8-r10, polish, polish 2) | 11.1-11.8 | 14.3-15.5 | 18.1-19.4 | 23.4-26.2 | 33.7-39.1 | 39.6-43.4 | 50.2-56.9 | |
+
+**Stability.** The delivered widths are the second 100-flop polish. Between the two polish passes
+the SB moved 6.7 points, the CO 4.7 and the HJ 2.8; the main loop's last round moved the SB 4.1
+points. The cause is the same as at 100bb and 200bb: calibration-flop noise in the realisation
+factors feeds back into the ranges. The 300bb answer to "how wide does the SB open with this rake"
+is "roughly 50-57%", not 50.2%; for the CO it is "34-39%".
+
+Against the original build every seat opens wider, the CO by 13.6 points. The blinds flat far
+less: BB vs BTN open is now call 2.9 / 3-bet 19.6, BB vs CO call 1.2 / 3-bet 13.7, BB vs SB call
+31.7 / 3-bet 13.8 (the original build defended 30.3% against the BTN and 39.0% against the SB in
+total). The SB nearly stops limping (15.8 -> 1.2). CO facing a BTN 3-bet calls 13.4% of its opens.
+Preflop best response: worst seat 0.114 bb/100.
+
+**River correction (item 8).** Realised share of the pot, turn-end model -> river solve:
+BTN vs BB single-raised: BTN 0.464 -> 0.491 (R x1.12), BB 0.347 -> 0.288 (x0.84); SB vs BB: SB
+0.435 -> 0.412 (x0.97), BB 0.368 -> 0.374 (x1.04); BTN vs BB 3-bet pot: BB 0.490 -> 0.550 (x1.13),
+BTN 0.401 -> 0.339 (x0.83); CO vs BTN 3-bet pot: CO 0.432 -> 0.434 (x1.01), BTN 0.433 -> 0.427
+(x0.96). As at 100bb and 200bb, the turn-end model understates what the BTN realises in position
+against the BB in single-raised pots. In 3-bet pots the 3-bettor out of position (BB) gains instead.
+Limits: the single-raised river trees allow one raise per street (two raises needed 10-12 GB
+checkpoints per solve; the 3-bet-pot river trees keep two). River solves stop at 400 iterations.
+The per-decision comparison of turn-end and river strategies (27.8 points at 200bb) was not
+repeated at 300bb; as at the other depths, treat BB donk-lead frequencies in
+`postflop/srp_*_vs_BB.bin.gz` as an artefact of the turn-end abstraction.
+
+**Rake (output C, `rake_report.md`).** Rake 10% / 5bb against the rake-free control: UTG -1.3,
+UTG1 -1.4, LJ -2.1, HJ -1.4, CO **+2.1**, BTN **+1.7**, SB **+19.9** points. UTG-HJ are tighter with
+rake, but by about as much as the loop noise. The check "rake tightens every non-blind RFI range"
+fails on CO and BTN, as at 100bb. The SB is much narrower without rake (30.3) because it limps
+32.2% instead; open + limp is 62.5 vs 51.4. The clear rake effects are in the blinds' calling:
+BB calls a BTN open 18.4% without rake and 2.9% with it, a CO open 18.7% vs 1.2%, a SB open 53.2%
+vs 31.7%. Cap 3bb and 5% sit between the two for the blinds' calls and inside the noise for the
+openers.
+
+**Validation (`validation.md`).** Format, packing and round-trip checks pass. RFI ordering, BB
+defence, 4-bet/5-bet narrowing and preflop best response pass. Failures:
+- in-position 3-bet-or-fold (no flats, as in the original build);
+- rake-tightening on CO and BTN (above);
+- payoff conservation, -0.023 against the 0.02 tolerance;
+- the four convergence rules (above);
+- postflop exploitability. Of the 1,400 delivered solves, 6 end above 0.5% of the pot (worst
+  2.745%), all in srp_UTG_vs_BTN. The BTN's flatting range there is almost empty (0.37 combos), so
+  their weight in the preflop is negligible. Every other spot ends at or below 0.500%.
+
+**Spots the improved preflop does not reach, and the fill.** One of the 15 spots, 3bp_UTG_vs_BB,
+has an empty range in the improved equilibrium: UTG never flats a BB 3-bet. Four more are nearly
+empty but were solved on their own ranges: srp_BTN_vs_SB 0.15, srp_CO_vs_BTN 0.38, srp_UTG_vs_BTN
+0.37 and 3bp_BTN_vs_BB 0.06 combos for the thin side. 3bp_UTG_vs_BB was reached in the original
+build, so it was solved on **the original build's preflop ranges** with the improved postflop engine
+(two raises per street, same rake, pot and stack, all 100 flops). Its file header carries a `note`
+saying so; **its ranges do not match `preflop.json`**, so use it as a reference for that line, not
+as part of the improved equilibrium. Because the original build's range files were lost with the
+container (below), these ranges were rebuilt from the original build's committed `preflop.json`.
+That file stores frequencies in 5% steps, so the rebuilt ranges are 52.1 / 17.6 combos (BB / UTG)
+against the original 51.5 / 17.7 (`../nlh_improve/src/rebuild_orig_3bp_utg.py`, `fill_spots.py`,
+`fill.sh`; log `work2/fill.out`).
+
+**Container replacement and recovery.** On 28 Nov the container was replaced, not restarted, and
+every untracked folder (`work/`, `work2/`, the binaries) was lost. The run was resumed from the
+committed checkpoints in `checkpoints/`:
+- **Delivered preflop (polish round 2):** restored from its float16 copy, renormalised per decision;
+  the restored opening widths match the checkpoint exactly.
+- **Final strategies of the rake-0 and cap-3bb loops:** lost. Their columns in `rake_report.md`
+  come from the saved round summaries, which hold every number the report prints.
+- **Rake-5% rounds 1-2:** re-solved from their saved R fits. All widths matched the committed ones
+  within 1 point except the SB (60.1 against 38.2 in round 2). Round 3 onwards used the committed
+  summaries as the reference, so at most the round-3 move (12.46) is inflated.
+- **Original build's 3bp_UTG_vs_BB ranges for the fill:** rebuilt as above.
+
+About 1.3 days of compute were lost (`../nlh_improve/PROGRESS.md`).
+
+**Compute.** Phase C+D at 300bb: 17 Nov 02:07 - 1 Dec ~07:05 UTC, about 14 days wall clock on 4
+cores (~1,350 core-hours): river calibration, 10 main rounds, 2 polish rounds, 30 variant rounds
+and the 1,400-solve delivery pass. Eight container restarts and the replacement each lost part of
+a round.
+
 ## 1. Game and parameters
 
 All parameters are in `config.json`. The seat list in the task has eight seats (UTG, UTG1, LJ,

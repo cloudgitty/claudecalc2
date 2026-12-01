@@ -116,3 +116,11 @@
 - Phase D was at 535/1400 deliver solves.
 - Restarted the tail chain (phaseD.sh then fill.sh). phaseD.sh skips finished solves, so nothing is lost beyond the in-flight solves.
 - The old deliver solves.log is kept as solves.log.pre_restart.
+
+### 1 Dec 07:05: 300bb Phase D and fill done
+- Phase D finished at 06:55 with PHASED_DONE. 1,400 deliver solves; 6 end above 0.5% of the pot, all in srp_UTG_vs_BTN (worst 2.745%).
+- fill.sh first failed because work/final/ranges, the original build's ranges, was lost with the replaced container.
+  - The only spot to fill is 3bp_UTG_vs_BB.
+  - Its original ranges were rebuilt from the committed original preflop.json (5% steps) with src/rebuild_orig_3bp_utg.py: 52.1 / 17.6 combos against the original 51.5 / 17.7.
+  - fill.sh then solved 100 flops (worst 0.500%) and re-packed and re-validated.
+- The 300bb REPORT.md now has section 0.
