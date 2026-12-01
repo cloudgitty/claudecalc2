@@ -124,3 +124,9 @@
   - Its original ranges were rebuilt from the committed original preflop.json (5% steps) with src/rebuild_orig_3bp_utg.py: 52.1 / 17.6 combos against the original 51.5 / 17.7.
   - fill.sh then solved 100 flops (worst 0.500%) and re-packed and re-validated.
 - The 300bb REPORT.md now has section 0.
+
+### 1 Dec 18:00: 200bb converging loop (pipeline3) started
+- Goal (user): the 200bb RFI widths move <= 0.5 points two refits in a row.
+- Work folder rebuilt from checkpoints (tree 133,022 nodes, equity tables from 300bb, restored polish2 reproduces its widths exactly).
+- Diagnosis, fixed R = polish2's, cold preflop solve: RFI widths at 600/1200/2000/3000/4000/5000 iterations, BTN 76.1/73.1/71.4/70.8/70.0/69.6, SB 28.1/27.3/27.2/27.0/27.0/27.0, CO 28.5/26.7/25.5/26.3/26.4/26.5. The pipeline2 rounds (600 warm iterations) were not converged for their own R; that lag fed into the next R fit.
+- New loop src/pipeline3.py: all 100 flops every round (no 30-flop subset), R = equal-weight average of the polish2 R and every round's raw fit, preflop warm-started and run in 1,000-iteration chunks until no width moves > 0.2 between chunks (2,000-7,000). Start: the 8,000-iteration fixed-R solve. Checkpoints: checkpoints/p3_r<k>/, progress in nlh9max_200bb/PROGRESS3.md.
