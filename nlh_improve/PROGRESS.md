@@ -131,3 +131,10 @@
 - Diagnosis, fixed R = polish2's, cold preflop solve: RFI widths at 600/1200/2000/3000/4000/5000 iterations, BTN 76.1/73.1/71.4/70.8/70.0/69.6, SB 28.1/27.3/27.2/27.0/27.0/27.0, CO 28.5/26.7/25.5/26.3/26.4/26.5. The pipeline2 rounds (600 warm iterations) were not converged for their own R; that lag fed into the next R fit.
 - New loop src/pipeline3.py: all 100 flops every round (no 30-flop subset), R = equal-weight average of the polish2 R and every round's raw fit, preflop warm-started and run in 1,000-iteration chunks until no width moves > 0.2 between chunks (2,000-7,000). Start: the 8,000-iteration fixed-R solve. Checkpoints: checkpoints/p3_r<k>/, progress in nlh9max_200bb/PROGRESS3.md.
 - 2026-12-01 22:02 UTC: container restarted during 200bb p3 round 1 (516 solves on disk); loop restarted, resumes from saved solves.
+
+- 2 Dec 16:30 — 200bb converging loop: rounds 1-4 largest RFI moves 5.82 / 3.85 / 1.43 / 2.65 (not converging).
+  Cause: only ~6 spots are reached per round and the marginal ones come and go (srp_UTG_vs_BB in round 3,
+  srp_CO_vs_BTN in round 4); the hand-type regression that sets R for ~6,470 of 7,321 flop terminals was refit
+  on that changing 6-spot sample, so raw R moved by median 0.26 between rounds 3 and 4. Fix (pipeline3.py,
+  from round 5): the regression and solved-spot R use the pooled fits of all rounds (newest fit per spot wins);
+  on round 4's data this is 8 spots and moves raw R by median 0.04. Loop restarted in round 5 (pass resumed).

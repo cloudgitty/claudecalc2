@@ -95,6 +95,27 @@ def average_r(files, weights, out):
     write_rfile(out, res)
 
 
+def merge_fits(k, out_dir):
+    """Fit of every spot solved in rounds 1..k, the newest round's fit winning (from round MERGE_FROM on).
+
+    Each round reaches only ~6 spots and the marginal ones (a few combos) come and go; the hand-type
+    regression that sets R for the ~6,500 unsolved terminals was refit on that changing set, which moved
+    the widths by 1.5-2.7 points a round (rounds 3-4). Pooling keeps the regression sample stable."""
+    os.makedirs(out_dir, exist_ok=True)
+    fit, used = {}, {}
+    for j in range(1, k + 1):
+        fj, uj = f"work2/p3_r{j}/fit.json", f"work2/p3_r{j}/spots_used.json"
+        if os.path.exists(fj) and os.path.exists(uj):
+            fit.update(json.load(open(fj)))
+            used.update(json.load(open(uj)))
+    json.dump(fit, open(f"{out_dir}/fit.json", "w"))
+    json.dump(used, open(f"{out_dir}/spots_used.json", "w"))
+    return sorted(fit)
+
+
+MERGE_FROM = 5
+
+
 def r_change(a_path, b_path):
     """Median and 95th percentile of |R_a - R_b| over all terminal entries (diagnostic)."""
     a, b = read_rfile_full(a_path, "work2"), read_rfile_full(b_path, "work2")
@@ -127,7 +148,12 @@ def main():
                     log(f"{d}: 100-flop pass done")
                 shutil.copy(f"{d}/ranges/spots.json", f"{d}/spots_used.json")
                 py("fit_r.py", f"{d}/ranges {d}/solves {d}/fit.json", out=f"{d}/fit.txt")
-                py("rmodel.py", f"fitted work2 {d}/fit.json {prev_pre} {d}/rfile_raw.bin", out=f"{d}/rmodel.txt")
+                fitf = f"{d}/fit.json"
+                if k >= MERGE_FROM:
+                    names = merge_fits(k, f"{d}/merged")
+                    log(f"{d}: R regression on the pooled fits of rounds 1..{k}: {len(names)} spots")
+                    fitf = f"{d}/merged/fit.json"
+                py("rmodel.py", f"fitted work2 {fitf} {prev_pre} {d}/rfile_raw.bin", out=f"{d}/rmodel.txt")
                 files = [prior] + raws + [f"{d}/rfile_raw.bin"]
                 average_r(files, [1.0] * len(files), f"{d}/rfile.bin")
             warm = prev_pre + ".state" if os.path.exists(prev_pre + ".state") else None
