@@ -1,0 +1,15 @@
+srp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 892.13)
+srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 892.13)
+srp_CO_vs_BTN: skipped (a range has under 1 combo: 341.66 / 0.00)
+srp_CO_vs_BB: skipped (a range has under 1 combo: 0.00 / 341.66)
+srp_HJ_vs_BB: skipped (a range has under 1 combo: 0.00 / 228.34)
+srp_UTG_vs_BB    flops 100 rho 0.186 (rake 1.21bb) OOP BB R 0.471 share 0.289 IP UTG R 1.935 share 0.525 | buckets OOP ['0.41', 'nan', 'nan', 'nan', '1.04'] IP ['2.86', '2.15', '1.44', '1.29', '2.06'] | fit rmse 0.000/0.113 maxexpl 1.91%
+srp_SB_vs_BB     flops 100 rho 0.210 (rake 1.47bb) OOP SB R 1.035 share 0.456 IP BB R 0.919 share 0.334 | buckets OOP ['1.01', '0.93', '0.98', '0.99', '1.28'] IP ['0.95', '0.90', '0.89', '0.91', '0.94'] | fit rmse 0.082/0.064 maxexpl 0.50%
+srp_UTG_vs_BTN   flops 100 rho 0.200 (rake 1.50bb) OOP UTG R 1.214 share 0.476 IP BTN R 0.720 share 0.324 | buckets OOP ['1.19', '1.16', '1.01', '1.08', '1.72'] IP ['0.71', 'nan', '0.66', 'nan', '0.87'] | fit rmse 0.079/0.003 maxexpl 0.50%
+3bp_BTN_vs_BB    flops 100 rho 0.133 (rake 4.04bb) OOP BB R 1.039 share 0.489 IP BTN R 0.907 share 0.378 | buckets OOP ['0.99', '0.95', '0.91', '1.02', '1.35'] IP ['0.85', '0.94', '0.80', '0.94', '1.02'] | fit rmse 0.100/0.084 maxexpl 0.50%
+3bp_CO_vs_BTN: skipped (a range has under 1 combo: 0.00 / 246.60)
+3bp_HJ_vs_CO: skipped (a range has under 1 combo: 0.11 / 179.55)
+3bp_UTG_vs_BB    flops 100 rho 0.119 (rake 3.62bb) OOP BB R 1.063 share 0.454 IP UTG R 0.823 share 0.427 | buckets OOP ['1.02', '0.89', '0.81', '0.83', '1.75'] IP ['0.85', '0.75', 'nan', '0.92', 'nan'] | fit rmse 0.095/0.033 maxexpl 0.50%
+3bp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 328.18)
+4bp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 108.31)
+4bp_CO_vs_BTN    flops 100 rho 0.096 (rake 4.97bb) OOP CO R 1.059 share 0.587 IP BTN R 0.847 share 0.317 | buckets OOP ['1.02', '0.89', '0.97', '1.10', '1.47'] IP ['0.80', '0.84', '0.89', '0.73', '1.07'] | fit rmse 0.044/0.078 maxexpl 0.50%
