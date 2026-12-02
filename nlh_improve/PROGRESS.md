@@ -138,3 +138,5 @@
   on that changing 6-spot sample, so raw R moved by median 0.26 between rounds 3 and 4. Fix (pipeline3.py,
   from round 5): the regression and solved-spot R use the pooled fits of all rounds (newest fit per spot wins);
   on round 4's data this is 8 spots and moves raw R by median 0.04. Loop restarted in round 5 (pass resumed).
+
+- 2 Dec 22:07 — container restart during the 200bb loop's round 6 pass (211 of ~700 solves kept); run3.sh relaunched, pass resumes.
