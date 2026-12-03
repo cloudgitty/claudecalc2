@@ -151,3 +151,13 @@
   The BTN width is therefore weakly identified: swapping round 6's RFI strategies for round 7's against round 7's opponents
   changes EV by 0.05 bb/100 (BTN) and 0.12 bb/100 (SB), below the preflop solve's own exploitability (~0.22 bb/100).
   The 0.5-point width rule cannot settle on such a flat direction; an EV-based criterion is proposed to the user.
+
+- 3 Dec 14:53 — 200bb converging loop ended at the 10-round cap (P3_DONE work2/p3_r10/pre). Delivery (phaseD3.sh):
+  100-flop pass on round 10's ranges done 18:30 (500 solves, 7 reached spots).
+- 3 Dec 20:30 — fill corrected: the first fill used checkpoints/start, which is an early solve on the improved
+  tree, NOT the original build (BB vs BTN 115.8 combos vs the original 42.1). Stopped after 72 solves (deleted).
+  New src/fill_orig.py: the 7 spots the v2 delivery already filled on the original build's exact ranges keep
+  their committed postflop files (same ranges, engine, pot and stack); the other unreached spots get ranges
+  rebuilt from the original preflop.json (git c16858d^). The 3 newly unreached spots (srp_BTN_vs_SB,
+  srp_CO_vs_BTN, srp_UTG_vs_BTN) are empty in the original build too (no flats), so they stay unreached and
+  nothing needed solving. Pack and validation run on that.
