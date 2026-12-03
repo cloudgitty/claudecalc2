@@ -144,3 +144,10 @@
 - 3 Dec 02:20 — 200bb round 6: largest RFI move 0.94 (rounds 5/6: 1.44, 0.94). Its preflop hit the 7,000-iteration
   cap with BTN still drifting (63.0 -> 65.4 at fixed R); PF_MAX raised to 10,000 (env PF_MAX) and the loop
   restarted in round 7's pass (finished solves kept).
+
+- 3 Dec 04:30 — 200bb round 7: largest RFI move 2.04 (BTN 65.4 -> 63.3, SB 29.8 -> 30.7); every other seat moved <= 0.2.
+  Diagnosis (pre.evact of round 7): BTN opening is close to indifferent over most of the hand space -- 80% of combos have
+  |EV(open) - EV(fold)| < 0.02 bb (72o open 67% at -0.0002 bb, K5o 52% at +0.0001 bb), because the blinds play 3-bet-or-fold.
+  The BTN width is therefore weakly identified: swapping round 6's RFI strategies for round 7's against round 7's opponents
+  changes EV by 0.05 bb/100 (BTN) and 0.12 bb/100 (SB), below the preflop solve's own exploitability (~0.22 bb/100).
+  The 0.5-point width rule cannot settle on such a flat direction; an EV-based criterion is proposed to the user.
