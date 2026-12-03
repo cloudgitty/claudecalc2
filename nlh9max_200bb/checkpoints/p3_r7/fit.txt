@@ -1,0 +1,15 @@
+srp_BTN_vs_BB: skipped (a range has under 1 combo: 0.60 / 866.58)
+srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 866.58)
+srp_CO_vs_BTN: skipped (a range has under 1 combo: 340.49 / 0.00)
+srp_CO_vs_BB: skipped (a range has under 1 combo: 0.00 / 340.49)
+srp_HJ_vs_BB: skipped (a range has under 1 combo: 0.00 / 288.43)
+srp_UTG_vs_BB: skipped (a range has under 1 combo: 0.00 / 121.22)
+srp_SB_vs_BB     flops 100 rho 0.209 (rake 1.47bb) OOP SB R 1.027 share 0.453 IP BB R 0.929 share 0.338 | buckets OOP ['0.99', '0.94', '0.96', '0.99', '1.27'] IP ['0.92', '0.93', '0.91', '0.86', '1.05'] | fit rmse 0.078/0.052 maxexpl 0.50%
+srp_UTG_vs_BTN   flops 100 rho 0.159 (rake 1.19bb) OOP UTG R 1.560 share 0.530 IP BTN R 0.439 share 0.311 | buckets OOP ['2.48', '1.49', '1.01', '1.05', '1.68'] IP ['0.44', 'nan', 'nan', 'nan', 'nan'] | fit rmse 0.084/0.000 maxexpl 3.08%
+3bp_BTN_vs_BB    flops 100 rho 0.131 (rake 4.00bb) OOP BB R 1.026 share 0.481 IP BTN R 0.922 share 0.388 | buckets OOP ['0.94', '0.97', '0.89', '1.00', '1.37'] IP ['0.90', '0.87', '0.97', '0.86', '1.01'] | fit rmse 0.087/0.071 maxexpl 0.50%
+3bp_CO_vs_BTN    flops 100 rho 0.132 (rake 2.57bb) OOP CO R 0.403 share 0.237 IP BTN R 1.802 share 0.631 | buckets OOP ['0.40', 'nan', 'nan', 'nan', 'nan'] IP ['2.97', '1.68', '1.33', '1.38', '1.66'] | fit rmse 0.142/0.095 maxexpl 0.50%
+3bp_HJ_vs_CO: skipped (a range has under 1 combo: 0.00 / 152.83)
+3bp_UTG_vs_BB    flops 100 rho 0.101 (rake 3.07bb) OOP BB R 1.143 share 0.569 IP UTG R 0.644 share 0.330 | buckets OOP ['1.03', '0.86', '0.64', '1.28', '2.24'] IP ['0.54', 'nan', '0.60', '0.88', 'nan'] | fit rmse 0.099/0.028 maxexpl 0.50%
+3bp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 293.62)
+4bp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 108.24)
+4bp_CO_vs_BTN    flops 100 rho 0.096 (rake 4.98bb) OOP CO R 1.066 share 0.601 IP BTN R 0.832 share 0.303 | buckets OOP ['0.95', '1.02', '0.94', '1.10', '1.41'] IP ['0.81', '0.81', '0.83', '0.76', '1.03'] | fit rmse 0.045/0.076 maxexpl 0.50%
