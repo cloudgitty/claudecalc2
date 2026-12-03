@@ -140,3 +140,7 @@
   on round 4's data this is 8 spots and moves raw R by median 0.04. Loop restarted in round 5 (pass resumed).
 
 - 2 Dec 22:07 — container restart during the 200bb loop's round 6 pass (211 of ~700 solves kept); run3.sh relaunched, pass resumes.
+
+- 3 Dec 02:20 — 200bb round 6: largest RFI move 0.94 (rounds 5/6: 1.44, 0.94). Its preflop hit the 7,000-iteration
+  cap with BTN still drifting (63.0 -> 65.4 at fixed R); PF_MAX raised to 10,000 (env PF_MAX) and the loop
+  restarted in round 7's pass (finished solves kept).

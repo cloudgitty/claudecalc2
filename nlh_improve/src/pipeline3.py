@@ -38,7 +38,9 @@ import pipeline2 as p2  # noqa: E402
 from pipeline2 import BIN, done, keep, log, py, sh, widths, commit  # noqa: E402
 from rmodel import read_rfile_full, write_rfile  # noqa: E402
 
-CHUNK, PF_MIN, PF_MAX, PF_TOL = 1000, 2000, 7000, 0.2
+CHUNK, PF_MIN, PF_TOL = 1000, 2000, 0.2
+# round 6 hit 7,000 with BTN still drifting 0.4-0.6 a chunk (63.0 -> 65.4); 10,000 from round 7 on
+PF_MAX = int(os.environ.get("PF_MAX", "10000"))
 
 
 def last_iter(prefix):
