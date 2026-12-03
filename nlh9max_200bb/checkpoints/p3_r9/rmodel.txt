@@ -1,0 +1,7 @@
+7321 flop terminals: 10 from solved spots, 6471 by regression; rake points [(np.float64(6.5), np.float64(0.76)), (np.float64(6.5), np.float64(1.21)), (np.float64(7.0), np.float64(1.48)), (np.float64(7.5), np.float64(1.16)), (np.float64(7.5), np.float64(1.21)), (np.float64(19.5), np.float64(2.52)), (np.float64(19.5), np.float64(2.57)), (np.float64(30.5), np.float64(3.17)), (np.float64(30.5), np.float64(4.03)), (np.float64(51.9), np.float64(4.99))]
+regression beta per bucket [const, ip, aggressor, log spr]:
+   [-0.803  0.603  1.658  0.378]
+   [-0.306  0.518  0.802  0.306]
+   [0.11  0.336 0.493 0.198]
+   [0.628 0.142 0.437 0.053]
+   [ 1.009 -0.047  0.549  0.039]
