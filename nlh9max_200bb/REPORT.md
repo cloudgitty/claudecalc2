@@ -8,15 +8,95 @@ This is a separate, complete run at 200bb: the engine is the one built for the 1
 (`../nlh9max`), but **no 100bb result is reused** - the equity table, flop set, trees, realisation
 factors and every solve were recomputed here. `PROGRESS.md` has the stage log.
 
-> **Improvement update (November 2026).** The outputs in this folder (`preflop.json`,
+> **Improvement update (November 2026, re-run December 2026).** The outputs in this folder (`preflop.json`,
 > `preflop_ev.bin`, `postflop/*.bin.gz`, `test_vectors.json`, `validation.md`, `rake_report.md`) were
 > rebuilt with the improvement plan (`../NLH_IMPROVEMENT_PLAN.md`, items 1-8). Formats and the
 > `combos.json` enumeration are unchanged. Section 0 below describes what changed and what was
 > measured; sections 1-9 describe the original build and stay as its record where section 0 does not
 > supersede them. The improved engine is `../nlh_improve/` (its `PROGRESS.md` has the engineering
-> and gate log); this run's log is `PROGRESS2.md`, its durable checkpoints are in `checkpoints/`.
+> and gate log); this run's log is `PROGRESS2.md`, its durable checkpoints are in `checkpoints/`. The December
+> re-run (section 0.0, log `PROGRESS3.md`) replaced the preflop and the reached postflop spots.
 
 ## 0. Improvement update: what changed and what was measured
+
+### 0.0 December 2026 re-run: the converging loop (supersedes the widths below)
+
+The outputs (`preflop.json`, `preflop_ev.bin`, `postflop/*.bin.gz`, `test_vectors.json`,
+`validation.md`) now come from a second loop, `../nlh_improve/src/pipeline3.py` (log `PROGRESS3.md`,
+checkpoints `checkpoints/p3_r1` ... `p3_r10`). It was built because the November loop below did not
+converge. Changes against that loop:
+
+- **R fitted on all 100 flops every round** for every reached spot (not 30-50 calibration flops).
+- **Preflop solved to convergence for each R:** warm-started, run in 1,000-iteration chunks until no
+  opening width moves more than 0.2 points (minimum 2,000, maximum 7,000; 10,000 from round 7).
+  The November loop ran 600 iterations a round. With R held fixed, the widths still moved several
+  points between 600 and 5,000 iterations (BTN 76.1 -> 69.6).
+- **Damped R:** each round uses the equal-weight average of the prior R and every round's fit
+  (step 1/(k+1)).
+- **Pooled spot fits (from round 5):** each round reaches only 5-7 spots, and the marginal ones come
+  and go. The regression that sets R for the ~6,470 unsolved flop terminals was refit on that
+  changing sample, which moved raw R by a median of 0.26 between rounds 3 and 4. From round 5 the
+  regression uses every spot solved in any round, with the newest fit of each spot winning.
+
+**Result: still not converged by the 0.5-point rule** (10 rounds, the cap). Opening widths, % of
+combos:
+
+| Round | UTG | UTG1 | LJ | HJ | CO | BTN | SB | Largest move | Preflop iterations | median / p95 \|R raw - R used\| |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 8.5 | 10.6 | 13.7 | 17.3 | 25.0 | 63.4 | 29.8 | 5.82 | 4,000 | 0.061 / 0.240 |
+| 2 | 8.3 | 9.8 | 13.1 | 17.3 | 25.8 | 67.3 | 28.6 | 3.85 | 6,000 | 0.068 / 0.228 |
+| 3 | 8.6 | 9.3 | 12.2 | 17.7 | 24.3 | 68.7 | 28.1 | 1.43 | 5,000 | 0.087 / 0.422 |
+| 4 | 8.7 | 9.9 | 13.7 | 19.7 | 25.3 | 66.0 | 27.8 | 2.65 | 4,000 | 0.127 / 0.374 |
+| 5 | 9.1 | 10.2 | 14.1 | 21.1 | 25.2 | 64.6 | 28.8 | 1.44 | 5,000 | 0.076 / 0.225 |
+| 6 | 9.2 | 10.2 | 14.1 | 21.8 | 25.7 | 65.4 | 29.8 | 0.94 | 7,000 (cap) | 0.069 / 0.185 |
+| 7 | 9.2 | 10.4 | 14.2 | 21.8 | 25.7 | 63.3 | 30.7 | 2.04 | 4,000 | 0.106 / 0.284 |
+| 8 | 9.2 | 10.3 | 14.6 | 22.5 | 26.0 | 63.2 | 30.0 | 0.72 | 3,000 | 0.156 / 0.483 |
+| 9 | 9.2 | 10.3 | 15.0 | 22.9 | 26.0 | 64.6 | 30.7 | 1.36 | 2,000 | 0.132 / 0.425 |
+| **10 (delivered)** | **9.2** | **10.3** | **15.0** | **22.1** | **26.8** | **66.4** | **30.7** | 1.80 | 4,000 | 0.124 / 0.385 |
+
+- UTG and UTG1 have been stable to 0.1-0.2 points since round 5. LJ (14.1 -> 15.0) and HJ
+  (21.1 -> 22.9 -> 22.1) drifted slowly. The remaining swing is in HJ, CO, BTN and SB.
+- **Why BTN does not settle: its widest opens are almost exactly break-even.** The blinds 3-bet or
+  fold against a BTN open (BB call 0.0%), so most marginal BTN hands open for about zero EV.
+  80% of combos have |EV(open) - EV(fold)| < 0.02 bb; for example, 72o opens 67% at -0.0002 bb.
+  The BTN width is therefore weakly determined, and a 1-2 point swing costs almost nothing.
+- **EV size of the swing.** The EV change of each seat's opening strategy between consecutive
+  rounds, against the newer round's opponents (bb/100, `validation.md` section 7):
+  - from round 4 on, UTG-CO move 0.03 or less, BTN 0.04-0.07, SB 0.03-0.23;
+  - the preflop solve's own best-response gap is 0.03-0.04 bb/100 per seat (worst 0.041).
+
+  So the widths still move by points, but the strategies move by tenths of a bb/100 at most.
+  Read the delivered widths with the swing above as their uncertainty: BTN about 63-67, SB 29-31,
+  HJ and CO about +/-1.
+- The 0.5-point width goal was **not met**.
+
+**Round 10 preflop (delivered).** Preflop best response, worst seat 0.041 bb/100 (52,000 iterations
+in total). SB limp 0.0. BB vs BTN open: call 0.0 / 3-bet 19.2. BB vs SB: call 22.7 / 3-bet 20.9.
+BB vs CO: 0.0 / 9.9. BB vs UTG: 0.0 / 3.6. In position against an open the 3-bet-or-fold pattern
+stays (BTN vs CO 3-bet 19.6, call 0.0). BTN vs a BB 3-bet: call 24.5 / 4-bet 12.3.
+
+**Postflop.** Round 10's ranges reach five spots: srp_SB_vs_BB, 3bp_BTN_vs_BB, 3bp_HJ_vs_CO,
+3bp_UTG_vs_BB, 4bp_CO_vs_BTN. These were solved on all 100 flops (500 solves, worst 0.500% of the
+pot). Ten spots are not reached:
+- **Seven** (srp_BTN_vs_BB, srp_CO_vs_BB, srp_HJ_vs_BB, srp_UTG_vs_BB, 3bp_CO_vs_BTN, 3bp_SB_vs_BB,
+  4bp_BTN_vs_BB) keep the November fill unchanged: solved on the original build's exact ranges
+  with the same engine, pot and stack (see "Spots the improved preflop does not reach" below).
+  They were not re-checked here; the November fill's worst solve was 0.898% (3bp_CO_vs_BTN Qc8c6d).
+- **Three** (srp_BTN_vs_SB, srp_CO_vs_BTN, srp_UTG_vs_BTN) are empty in the original build too: the
+  original `preflop.json` has no flat in those spots. They are stored `"reached": false` with no flops.
+- `../nlh_improve/src/fill_orig.py` makes this split.
+
+**Not re-run.** The rake variants (rake 0, cap 3bb, rake 5%), `rake_report.md`, the river
+correction and the river-error measurement are from the November run. `validation.md`'s rake check
+compares the delivered round 10 with the November rake-0 control, which ran under a different R.
+That check now fails (LJ 15.0 vs 13.0, HJ 22.1 vs 16.8), and its result says nothing about rake.
+Payoff conservation (-0.022) is unchanged.
+
+**Compute.** 2 Dec 18:00 - 3 Dec 20:40 UTC, about 27 hours on 4 cores: 10 rounds of
+3-5 hours each plus the delivery pass. Two container restarts lost only the solves that were
+running at the time.
+
+### 0.1 November 2026 run (record; superseded by 0.0 where they differ)
 
 **Read this first: the 200bb loops did not converge.** The late-position and SB opening widths
 below still move by several points between refits; treat BTN, SB and HJ widths as ranges, not

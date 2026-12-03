@@ -110,6 +110,13 @@ def check_roundtrip_postflop(rep, out_dir, rdir, sdir, n=100000):
     worst, tested = 0, 0
     per_spot = []
     files = sorted(glob.glob(os.path.join(out_dir, "postflop", "*.bin.gz")))
+    # a spot packed by an earlier delivery and kept as it is (src/fill_orig.py) has no solves here:
+    # its round trip was checked when it was packed
+    kept = [p for p in files if decoder_ref.load_postflop(p)["flops"]
+            and not glob.glob(os.path.join(sdir, decoder_ref.load_postflop(p)["header"]["spot"], "*.bin"))]
+    files = [p for p in files if p not in kept]
+    for p in kept:
+        per_spot.append((decoder_ref.load_postflop(p)["header"]["spot"] + " (kept from the previous delivery, not re-checked)", 0))
     for path in files:
         dec = decoder_ref.load_postflop(path)
         name = dec["header"]["spot"]

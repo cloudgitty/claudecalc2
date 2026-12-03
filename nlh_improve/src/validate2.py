@@ -45,18 +45,42 @@ def conservation(lines):
     return ok
 
 
+def _ckpt_moves(tag):
+    """Largest RFI move per round from the durable round checkpoints (checkpoints/<tag>_r<k>/summary.json)."""
+    seats = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB"]
+    w = {}
+    for d in glob.glob(f"checkpoints/{tag}_r*/summary.json"):
+        m = re.search(rf"{tag}_r(\d+)/", d)
+        if m:
+            s = json.load(open(d))
+            w[int(m.group(1))] = [s["rfi"][k] for k in seats]
+    ks = sorted(w)
+    return [max(abs(a - b) for a, b in zip(w[k], w[j])) for j, k in zip(ks, ks[1:]) if k == j + 1]
+
+
 def convergence(lines):
     log = open("work2/pipeline2.log").read() if os.path.exists("work2/pipeline2.log") else ""
     ok_all = True
-    for tag in ("main", "rake0", "cap3", "pct5"):
+    tags = ["p3"] if re.search(r"p3 round \d+:", log) else ["main"]
+    for tag in tags + ["rake0", "cap3", "pct5"]:
         # a resumed pipeline logs finished rounds again: keep the last line per round
         per = {int(k): float(m) for k, m in re.findall(rf"{tag} round (\d+): largest RFI move ([0-9.]+)", log)}
         moves = [per[k] for k in sorted(per)]
+        src = ""
+        if not moves:                       # log lost with a container: use the round checkpoints
+            moves, src = _ckpt_moves(tag), " (from the round checkpoints; earlier run)"
         rounds = len(moves)
         conv = any(a <= 0.5 and b <= 0.5 for a, b in zip(moves, moves[1:]))
         ok_all &= conv
-        lines.append(f"- {'PASS' if conv else '**FAIL**'} convergence of `{tag}`: {rounds} rounds, largest RFI "
+        name = "converging loop `p3` (delivered)" if tag == "p3" else f"`{tag}`"
+        lines.append(f"- {'PASS' if conv else '**FAIL**'} convergence of {name}{src}: {rounds} rounds, largest RFI "
                      f"moves {', '.join(f'{m:.2f}' for m in moves)}")
+    if os.path.exists("work2/ev_moves.txt"):
+        lines.append("  - EV change of each seat's RFI strategy between the loop's rounds (bb/100):")
+        lines.append("")
+        lines.append("```")
+        lines += [x.rstrip() for x in open("work2/ev_moves.txt")]
+        lines.append("```")
     return ok_all
 
 
