@@ -8,3 +8,19 @@
 - p3 round 8: RFI 9.2/10.3/14.6/22.5/26.0/63.2/30.0; largest move 0.72; preflop 3000 it (last chunk move 0.17); |R raw - R used| median 0.156, p95 0.483
 - p3 round 9: RFI 9.2/10.3/15.0/22.9/26.0/64.6/30.7; largest move 1.36; preflop 2000 it (last chunk move 0.17); |R raw - R used| median 0.132, p95 0.425
 - p3 round 10: RFI 9.2/10.3/15.0/22.1/26.8/66.4/30.7; largest move 1.80; preflop 4000 it (last chunk move 0.18); |R raw - R used| median 0.124, p95 0.385
+
+Loop ended at the 10-round cap (2 Dec 18:00 – 3 Dec 14:53): the 0.5-point width rule was not met (last moves 0.72, 1.36, 1.80, all BTN/CO/SB).
+EV change of each seat's RFI strategy between rounds (work2/ev_moves.txt):
+
+```
+round     UTG    UTG1      LJ      HJ      CO     BTN      SB   (bb/100: EV of round k's RFI minus round k-1's, both against round k's opponents)
+r2     0.078   0.087   0.003   0.005   0.006   0.223   0.150
+r3     0.005   0.025   0.001  -0.003   0.014   0.042   0.078
+r4     0.002   0.002   0.005   0.030   0.004   0.046   0.155
+r5     0.003   0.003   0.003   0.013   0.002   0.041   0.123
+r6     0.001   0.002   0.001   0.002   0.003   0.048   0.232
+r7     0.001   0.003   0.001   0.007   0.000   0.055   0.120
+r8     0.001   0.002   0.001   0.007   0.001   0.053   0.195
+r9     0.001   0.004   0.000   0.007   0.005   0.072   0.028
+r10    0.001   0.005   0.000   0.010   0.002   0.044   0.166
+```
