@@ -1,0 +1,15 @@
+srp_BTN_vs_BB    flops 100 rho 0.117 (rake 0.76bb) OOP BB R 0.231 share 0.195 IP BTN R 2.089 share 0.688 | buckets OOP ['0.23', 'nan', 'nan', 'nan', 'nan'] IP ['3.16', '2.32', '1.86', '1.58', '1.49'] | fit rmse 0.000/0.115 maxexpl 0.50%
+srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 839.42)
+srp_CO_vs_BTN: skipped (a range has under 1 combo: 341.26 / 0.00)
+srp_CO_vs_BB: skipped (a range has under 1 combo: 0.00 / 341.26)
+srp_HJ_vs_BB: skipped (a range has under 1 combo: 0.00 / 289.31)
+srp_UTG_vs_BB: skipped (a range has under 1 combo: 0.00 / 121.02)
+srp_SB_vs_BB     flops 100 rho 0.211 (rake 1.47bb) OOP SB R 1.026 share 0.451 IP BB R 0.932 share 0.338 | buckets OOP ['1.01', '0.95', '0.92', '1.02', '1.27'] IP ['0.90', '0.93', '0.88', '0.92', '1.06'] | fit rmse 0.078/0.054 maxexpl 0.50%
+srp_UTG_vs_BTN   flops 100 rho 0.161 (rake 1.21bb) OOP UTG R 1.548 share 0.528 IP BTN R 0.442 share 0.311 | buckets OOP ['2.43', '1.49', '1.02', '1.05', '1.68'] IP ['0.44', 'nan', 'nan', 'nan', 'nan'] | fit rmse 0.083/0.000 maxexpl 0.58%
+3bp_BTN_vs_BB    flops 100 rho 0.131 (rake 4.00bb) OOP BB R 1.019 share 0.475 IP BTN R 0.932 share 0.394 | buckets OOP ['0.91', '0.99', '0.90', '0.99', '1.35'] IP ['0.91', '0.89', '0.99', '0.87', '1.01'] | fit rmse 0.084/0.064 maxexpl 0.50%
+3bp_CO_vs_BTN: skipped (a range has under 1 combo: 0.35 / 261.20)
+3bp_HJ_vs_CO: skipped (a range has under 1 combo: 0.00 / 151.52)
+3bp_UTG_vs_BB    flops 100 rho 0.098 (rake 3.00bb) OOP BB R 1.127 share 0.561 IP UTG R 0.652 share 0.340 | buckets OOP ['0.97', '0.79', '0.67', '1.28', '2.25'] IP ['0.57', 'nan', 'nan', '0.86', 'nan'] | fit rmse 0.099/0.041 maxexpl 0.50%
+3bp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 281.62)
+4bp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 107.73)
+4bp_CO_vs_BTN    flops 100 rho 0.096 (rake 4.96bb) OOP CO R 1.068 share 0.604 IP BTN R 0.829 share 0.300 | buckets OOP ['0.95', '1.01', '0.96', '1.10', '1.41'] IP ['0.86', '0.81', '0.78', '0.85', '0.85'] | fit rmse 0.047/0.087 maxexpl 0.50%
