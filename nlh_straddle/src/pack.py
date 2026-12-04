@@ -160,8 +160,9 @@ def pack_postflop(rdir, sdir, out):
         reached = min(sp.get("live", [1, 1])) > 0
         header = {"format": "NLH postflop root decisions v1 (REPORT.md)", "spot": name, "pot_type": pot_type,
                   "reached": reached,
-                  "note": sp.get("note", "") if reached else "not reached in the preflop equilibrium: one player's range is "
-                                             "empty (see REPORT.md); no flops stored",
+                  "note": sp.get("note", "") if reached else
+                  (f"{sp['status']}; no flops stored" if sp.get("status", "flop") != "flop" else
+                   "not reached in the preflop equilibrium: one player's range is empty (see REPORT.md); no flops stored"),
                   "range_combos": [sp["oop_combos"], sp["ip_combos"]],
                   "hero": hero, "villain": villain, "oop": sp["oop"], "ip": sp["ip"], "pot_bb": sp["pot"],
                   "stack_bb": sp["stack"], "spr": sp["spr"], "donk_limited": bool(sp["donk"]),

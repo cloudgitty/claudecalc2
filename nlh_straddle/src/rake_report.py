@@ -23,7 +23,7 @@ from preflop_report import summary  # noqa: E402
 from solveio import read_solve  # noqa: E402
 
 PRIOR = np.array(NCOMBOS, dtype=float) / 1326.0
-SEATS = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB"]
+from seating import RFI_SEATS as SEATS  # noqa: E402
 DRY, WET = 0, 24
 
 
@@ -64,10 +64,12 @@ def main():
     out.append("| --- | " + " | ".join("---" for _ in L) + " |")
     for s in SEATS:
         out.append(f"| RFI {s} | " + " | ".join(f"{S[l]['rfi'][s]:.1f}" for l in L) + " |")
-    out.append("| SB limp | " + " | ".join(f"{S[l]['sb_limp']:.1f}" for l in L) + " |")
-    for k in ("BB vs BTN open", "BB vs SB open", "BB vs CO open", "BB vs UTG open"):
+    for s in SEATS:
+        out.append(f"| limp {s} | " + " | ".join(f"{S[l]['limp'][s]:.1f}" for l in L) + " |")
+    out.append("| STR option vs BB limp: raise | " + " | ".join(f"{S[l]['STR option vs BB limp']['raise']:.1f}" for l in L) + " |")
+    for k in ("BB vs BTN open", "BB vs SB open", "BB vs CO open", "BB vs UTG1 open", "STR vs BTN open", "BTN vs CO open"):
         out.append(f"| {k}: call | " + " | ".join(f"{S[l][k]['call']:.1f}" for l in L) + " |")
-        out.append(f"| {k}: 3-bet | " + " | ".join(f"{S[l][k]['raise']:.1f}" for l in L) + " |")
+        out.append(f"| {k}: 3-bet | " + " | ".join(f"{S[l][k]['3-bet']:.1f}" for l in L) + " |")
     out.append("| BTN vs BB 3-bet: call | " + " | ".join(f"{S[l]['BTN vs BB 3-bet']['call']:.1f}" for l in L) + " |")
     out.append("| BTN vs BB 3-bet: 4-bet | " + " | ".join(f"{S[l]['BTN vs BB 3-bet']['4-bet']:.1f}" for l in L) + " |")
     # postflop c-bet frequencies
@@ -97,8 +99,8 @@ def main():
     for l in L:
         r = S[l]["rfi"]
         tot = sum(r.values())
-        out.append(f"- {l}: sum of the 7 RFI widths {tot:.1f} points"
-                   f" (UTG {r['UTG']:.1f} ... BTN {r['BTN']:.1f}), SB limp {S[l]['sb_limp']:.1f}")
+        out.append(f"- {l}: sum of the {len(SEATS)} RFI widths {tot:.1f} points"
+                   f" ({SEATS[0]} {r[SEATS[0]]:.1f} ... BTN {r['BTN']:.1f}), SB limp {S[l]['limp']['SB']:.1f}")
     base, ctrl = L[0], L[1]
     d = [S[base]["rfi"][s] - S[ctrl]["rfi"][s] for s in SEATS]
     out.append(f"- rake 10%/5bb against the rake-free control: RFI change per seat "

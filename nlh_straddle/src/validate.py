@@ -28,6 +28,7 @@ from hands import CLASS_COMBOS, COMBO_STR, LABELS, NCOMBOS  # noqa: E402
 from pack import NODE_NAMES, STEP, quantise  # noqa: E402
 from preflop_report import summary  # noqa: E402
 from solveio import read_solve  # noqa: E402
+from seating import NSEATS, RFI_SEATS  # noqa: E402
 from spots import SEATS, load_preflop  # noqa: E402
 
 PRIOR = np.array(NCOMBOS, dtype=float) / 1326.0
@@ -156,12 +157,12 @@ def check_roundtrip_postflop(rep, out_dir, rdir, sdir, n=100000):
 def check_structure(rep, s, s_norake):
     rep.head("3 Structure")
     rfi = s["rfi"]
-    order = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN"]
+    order = [k for k in RFI_SEATS if k != "SB"]
     seq = [rfi[k] for k in order]
-    rep.check("RFI width increases UTG < UTG1 < LJ < HJ < CO < BTN", all(a < b for a, b in zip(seq, seq[1:])),
+    rep.check("RFI width increases " + " < ".join(order), all(a < b for a, b in zip(seq, seq[1:])),
               " < ".join(f"{k} {rfi[k]:.1f}" for k in order))
-    deff = {k: s[f"BB vs {k} open"]["call"] + s[f"BB vs {k} open"]["raise"] for k in ("BTN", "SB", "CO", "UTG")}
-    rep.check("BB defends widest against BTN and SB", min(deff["BTN"], deff["SB"]) > max(deff["CO"], deff["UTG"]),
+    deff = {k: s[f"BB vs {k} open"]["call"] + s[f"BB vs {k} open"]["3-bet"] for k in ("BTN", "SB", "CO", "UTG1")}
+    rep.check("BB defends widest against BTN and SB", min(deff["BTN"], deff["SB"]) > max(deff["CO"], deff["UTG1"]),
               ", ".join(f"vs {k} {v:.1f}" for k, v in deff.items()))
     ip = s["ip_vs_open"]
     ok = all(v["3-bet"] < v["call"] for v in ip.values())
@@ -205,7 +206,7 @@ def exploitability(rep, prefix, sdir):
     last = [x for x in open(prefix + ".log") if x[0].isdigit()][-1].split()
     worst = float(last[last.index("worst") + 1])
     rep.say(f"- preflop: {last[0]} iterations, per seat (bb/100): " +
-            ", ".join(f"{last[i]} {last[i + 1]}" for i in range(1, 17, 2)) + f"; worst {worst:.3f} bb/100")
+            ", ".join(f"{last[i]} {last[i + 1]}" for i in range(1, 2 * NSEATS + 1, 2)) + f"; worst {worst:.3f} bb/100")
     rep.check("preflop best response <= 1.0 bb/100 per seat", worst <= 1.0, f"worst {worst:.3f}")
     rows = []
     for d in sorted(glob.glob(os.path.join(sdir, "*"))):

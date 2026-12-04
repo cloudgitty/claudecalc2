@@ -39,6 +39,12 @@ from pipeline2 import BIN, done, keep, log, py, sh, widths, commit  # noqa: E402
 from rmodel import read_rfile_full, write_rfile  # noqa: E402
 
 CHUNK, PF_MIN, PF_TOL = 1000, 2000, 0.2
+# rake variants (control and sensitivity, lesson 5) run through this same loop: P3_TAG names the run
+# (folders work2/<tag>_r<k>/), RAKE_PCT / RAKE_CAP its rake (postflop solves read them from the
+# environment; the R model from the variant's config copy; the preflop solver from its arguments)
+TAG = os.environ.get("P3_TAG", "p3")
+RAKE = (os.environ["RAKE_PCT"], os.environ["RAKE_CAP"]) if os.environ.get("RAKE_PCT") else None
+RK_ARGS = f" {RAKE[0]} {RAKE[1]}" if RAKE else ""
 # round 6 hit 7,000 with BTN still drifting 0.4-0.6 a chunk (63.0 -> 65.4); 10,000 from round 7 on
 PF_MAX = int(os.environ.get("PF_MAX", "10000"))
 
@@ -71,13 +77,13 @@ def preflop_converged(d, rfile, warm_state):
         if not os.path.exists(pre + ".state"):
             # first chunk: warm start (PF_WARM adds CHUNK iterations after the loaded state's count)
             env = {"PF_WARM": warm_state} if warm_state else {}
-            sh(f"{BIN}/preflop work2 {CHUNK} {pre} {rfile} 4", env)
+            sh(f"{BIN}/preflop work2 {CHUNK} {pre} {rfile} 4{RK_ARGS}", env)
             if not hist:
                 json.dump({"start": last_iter(pre) - CHUNK}, open(f"{d}/pf_start.json", "w"))
         else:
             # later chunks (or a resume after a crash): continue from <pre>.state to an absolute count
             base = json.load(open(f"{d}/pf_start.json"))["start"]
-            sh(f"{BIN}/preflop work2 {base + n_done + CHUNK} {pre} {rfile} 4")
+            sh(f"{BIN}/preflop work2 {base + n_done + CHUNK} {pre} {rfile} 4{RK_ARGS}")
         w = report(pre, f"{d}/chunk{len(hist) + 1}.json")
         prev = hist[-1]["w"] if hist else None
         move = max(abs(a - b) for a, b in zip(w, prev)) if prev else 99.0
@@ -106,7 +112,7 @@ def merge_fits(k, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     fit, used = {}, {}
     for j in range(1, k + 1):
-        fj, uj = f"work2/p3_r{j}/fit.json", f"work2/p3_r{j}/spots_used.json"
+        fj, uj = f"work2/{TAG}_r{j}/fit.json", f"work2/{TAG}_r{j}/spots_used.json"
         if os.path.exists(fj) and os.path.exists(uj):
             fit.update(json.load(open(fj)))
             used.update(json.load(open(uj)))
@@ -116,6 +122,43 @@ def merge_fits(k, out_dir):
 
 
 MERGE_FROM = 1   # pooled spot fits from the first round (lesson of the 8-handed 200bb loop)
+
+
+def river_step(d):
+    """River correction (lesson 3), once, on round RIVER_ROUND's ranges: river solves (flop to river,
+    reduced river tree) on `river_flops` of the 100 flops for the reached spots (config `river_spots`,
+    default all); the turn-end side is the round's own solves of the same spots, flops and ranges.
+    Writes work2/river/corr.json (src/river_corr.py), which src/rmodel.py applies from then on."""
+    cfg = json.load(open(os.environ["NLH_CONFIG"]))
+    nfl = int(cfg.get("river_flops", 0))
+    rd = "work2/river"
+    if not nfl or done(f"{rd}/corr.json"):
+        return
+    os.makedirs(f"{rd}/turn", exist_ok=True)
+    fl = sorted({int(i * 100 / nfl) for i in range(nfl)})
+    sp = json.load(open(f"{d}/ranges/spots.json"))
+    reached = [k for k, v in sp.items() if v.get("oop_combos", 0) >= 1 and v.get("ip_combos", 0) >= 1]
+    names = [k for k in (cfg.get("river_spots") or reached) if k in reached]
+    for nm in names:
+        os.makedirs(f"{rd}/turn/{nm}", exist_ok=True)
+        for f in os.listdir(f"{d}/solves/{nm}"):
+            if int(f.split("_")[0]) in fl:
+                shutil.copy(f"{d}/solves/{nm}/{f}", f"{rd}/turn/{nm}/{f}")
+    renv = {"RIVER": "1", "MEM_MB": str(cfg.get("river_mem_mb", 3500))}
+    if cfg.get("river_reduced"):
+        renv["RIVER_REDUCED"] = str(cfg["river_reduced"])
+    flist = ",".join(str(i) for i in fl)
+    py("run_postflop.py", f"{d}/ranges {rd}/river {flist} {','.join(names)} {cfg.get('river_jobs', 2)}", renv,
+       out=f"{rd}/solves.log")
+    py("fit_r.py", f"{d}/ranges {rd}/turn {rd}/fit_turn.json", out=f"{rd}/fit.txt")
+    py("fit_r.py", f"{d}/ranges {rd}/river {rd}/fit_river.json", out=f"{rd}/fit.txt")
+    py("river_corr.py", f"{rd}/fit_turn.json {rd}/fit_river.json {rd}/corr.json", out=f"{rd}/corr.txt")
+    keep(rd, "river")
+    commit(f"{os.path.basename(os.getcwd())}: river correction ({len(names)} spots x {len(fl)} flops)")
+    log(f"river correction done: {len(names)} spots x {len(fl)} flops")
+
+
+RIVER_ROUND = int(os.environ.get("RIVER_ROUND", "2"))
 
 
 def r_change(a_path, b_path):
@@ -130,6 +173,11 @@ def main():
     start_dir, prior = sys.argv[1], sys.argv[2]
     max_rounds = int(sys.argv[3]) if len(sys.argv) > 3 else 10
     os.environ.setdefault("NLH_CONFIG", "work2/config2.json")
+    if RAKE:
+        cfg = json.load(open(os.environ["NLH_CONFIG"]))
+        cfg["rake_pct"], cfg["rake_cap_bb"] = float(RAKE[0]), float(RAKE[1])
+        json.dump(cfg, open(f"work2/config_{TAG}.json", "w"), indent=1)
+        os.environ["NLH_CONFIG"] = f"work2/config_{TAG}.json"
     os.environ.setdefault("NLH_TREE", "work2/tree.json")
     if os.path.exists("work2/river/corr.json"):
         os.environ["RIVER_CORR"] = "work2/river/corr.json"
@@ -139,7 +187,7 @@ def main():
         else widths(f"{start_dir}/summary.json")
     raws, stable = [], 0
     for k in range(1, max_rounds + 1):
-        d = f"work2/p3_r{k}"
+        d = f"work2/{TAG}_r{k}"
         os.makedirs(d, exist_ok=True)
         if not done(f"{d}/summary.json"):
             if not done(f"{d}/rfile.bin"):
@@ -148,6 +196,10 @@ def main():
                     py("run_postflop.py", f"{d}/ranges {d}/solves all all 4", out=f"{d}/solves.log")
                     open(f"{d}/pass_done", "w").write("ok\n")
                     log(f"{d}: 100-flop pass done")
+                if k == RIVER_ROUND and TAG == "p3":
+                    river_step(d)
+                if os.path.exists("work2/river/corr.json"):
+                    os.environ["RIVER_CORR"] = "work2/river/corr.json"
                 shutil.copy(f"{d}/ranges/spots.json", f"{d}/spots_used.json")
                 py("fit_r.py", f"{d}/ranges {d}/solves {d}/fit.json", out=f"{d}/fit.txt")
                 fitf = f"{d}/fit.json"
@@ -166,32 +218,32 @@ def main():
             w = widths(f"{d}/summary.json")
             move = max(abs(a - b) for a, b in zip(w, prev_w))
             raw_med, raw_p95 = r_change(f"{d}/rfile_raw.bin", f"{d}/rfile.bin")
-            keep(d, f"p3_r{k}", milestone=True)
+            keep(d, f"{TAG}_r{k}", milestone=True)
             for f in ("pf_chunks.json", "rmodel.txt", "fit.txt"):
                 if os.path.exists(f"{d}/{f}"):
-                    shutil.copy(f"{d}/{f}", f"checkpoints/p3_r{k}/")
+                    shutil.copy(f"{d}/{f}", f"checkpoints/{TAG}_r{k}/")
             if os.path.exists(f"{d}/pf_start.json"):
-                shutil.copy(f"{d}/pf_start.json", f"checkpoints/p3_r{k}/")
+                shutil.copy(f"{d}/pf_start.json", f"checkpoints/{TAG}_r{k}/")
             with open("PROGRESS3.md", "a") as f:
-                f.write(f"- p3 round {k}: RFI {'/'.join(f'{x:.1f}' for x in w)}; largest move {move:.2f}; "
+                f.write(f"- {TAG} round {k}: RFI {'/'.join(f'{x:.1f}' for x in w)}; largest move {move:.2f}; "
                         f"preflop {sum(h['iters'] for h in hist)} it (last chunk move {hist[-1]['move']:.2f}); "
                         f"|R raw - R used| median {raw_med:.3f}, p95 {raw_p95:.3f}\n")
             sh("git add -A PROGRESS3.md >/dev/null 2>&1 || true")
-            commit(f"{name}: converging loop round {k} (largest RFI move {move:.2f})")
+            commit(f"{name}: converging loop {TAG} round {k} (largest RFI move {move:.2f})")
             # keep only the last two rounds' solve files on disk
-            old = f"work2/p3_r{k - 2}/solves"
+            old = f"work2/{TAG}_r{k - 2}/solves"
             if k > 2 and os.path.isdir(old):
                 shutil.rmtree(old)
         raws.append(f"{d}/rfile_raw.bin")
         w = widths(f"{d}/summary.json")
         move = max(abs(a - b) for a, b in zip(w, prev_w))
         stable = stable + 1 if move <= 0.5 else 0
-        log(f"p3 round {k}: largest RFI move {move:.2f} (stable rounds {stable})")
+        log(f"{TAG} round {k}: largest RFI move {move:.2f} (stable rounds {stable})")
         prev_pre, prev_w = f"{d}/pre", w
         if stable >= 2:
             break
-    open("work2/p3_last.txt", "w").write(f"{prev_pre} {'converged' if stable >= 2 else 'cap'}\n")
-    log(f"P3_DONE {prev_pre} {'converged' if stable >= 2 else 'at the round cap'}")
+    open(f"work2/{TAG}_last.txt", "w").write(f"{prev_pre} {'converged' if stable >= 2 else 'cap'}\n")
+    log(f"P3_DONE {TAG} {prev_pre} {'converged' if stable >= 2 else 'at the round cap'}")
 
 
 if __name__ == "__main__":

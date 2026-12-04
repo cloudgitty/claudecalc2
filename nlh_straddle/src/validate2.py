@@ -22,6 +22,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rmodel import read_tree, write_rfile  # noqa: E402
+from seating import NSEATS, RFI_SEATS  # noqa: E402
 from solveio import read_solve  # noqa: E402
 
 TOL_CONS = 0.02
@@ -40,14 +41,13 @@ def conservation(lines):
     s = float(re.search(r"sum EV (-?[0-9.]+)", last).group(1))
     ok = abs(s) <= TOL_CONS
     lines.append(f"- {'PASS' if ok else '**FAIL**'} payoff conservation (rake 0, R = 1, 300 iterations): "
-                 f"sum of the 8 seats' EVs {s:+.4f} bb per hand (tolerance {TOL_CONS}; the original model "
-                 f"gave +0.066 at 100bb)")
+                 f"sum of the {NSEATS} seats' EVs {s:+.4f} bb per hand (tolerance {TOL_CONS})")
     return ok
 
 
 def _ckpt_moves(tag):
     """Largest RFI move per round from the durable round checkpoints (checkpoints/<tag>_r<k>/summary.json)."""
-    seats = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB"]
+    seats = RFI_SEATS
     w = {}
     for d in glob.glob(f"checkpoints/{tag}_r*/summary.json"):
         m = re.search(rf"{tag}_r(\d+)/", d)
@@ -120,7 +120,7 @@ def river_error(lines):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "validation.md"
-    lines = ["", "## 7 Improvement-plan checks", ""]
+    lines = ["", "## 7 Loop and model checks", ""]
     c1 = conservation(lines)
     c2 = convergence(lines)
     river_error(lines)
