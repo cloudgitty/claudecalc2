@@ -115,7 +115,7 @@ def merge_fits(k, out_dir):
     return sorted(fit)
 
 
-MERGE_FROM = 5
+MERGE_FROM = 1   # pooled spot fits from the first round (lesson of the 8-handed 200bb loop)
 
 
 def r_change(a_path, b_path):
@@ -156,7 +156,9 @@ def main():
                     log(f"{d}: R regression on the pooled fits of rounds 1..{k}: {len(names)} spots")
                     fitf = f"{d}/merged/fit.json"
                 py("rmodel.py", f"fitted work2 {fitf} {prev_pre} {d}/rfile_raw.bin", out=f"{d}/rmodel.txt")
-                files = [prior] + raws + [f"{d}/rfile_raw.bin"]
+                # prior "none": R is the average of the rounds' own fits only (a fixed-prior R would
+                # keep pulling the average toward the guessed 0.85 / 1.0)
+                files = ([] if prior == "none" else [prior]) + raws + [f"{d}/rfile_raw.bin"]
                 average_r(files, [1.0] * len(files), f"{d}/rfile.bin")
             warm = prev_pre + ".state" if os.path.exists(prev_pre + ".state") else None
             hist = preflop_converged(d, f"{d}/rfile.bin", warm)

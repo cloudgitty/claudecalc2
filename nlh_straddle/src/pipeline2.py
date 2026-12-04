@@ -35,7 +35,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.dirname(HERE)
 BIN = os.path.join(ENGINE, "build")
-SEATS7 = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB"]
+from seating import SEATS as _ALL  # noqa: E402
+SEATS7 = [s for s in _ALL if s != "STR"]   # the seats with an unopened raise (8 at the straddle table)
 
 
 def log(msg):
@@ -92,15 +93,14 @@ def keep(round_dir, name, milestone=False):
             with open(p, "rb") as a, gzip.open(os.path.join(dst, f + ".gz"), "wb", compresslevel=9) as b:
                 b.write(a.read())
     if milestone:
-        for f, dt in (("pre.strat", np.float32), ("pre.ev", np.float32)):
+        # storage: the strategy alone (float16, gzipped) is enough to restart; EV and reach are
+        # recomputed from it (they were 2-3x its size on the 9-seat tree)
+        for f, dt in (("pre.strat", np.float32),):
             p = os.path.join(round_dir, f)
             if os.path.exists(p):
                 arr = np.fromfile(p, dtype=dt).astype(np.float16)
                 with gzip.open(os.path.join(dst, f + ".f16.gz"), "wb", compresslevel=9) as b:
                     b.write(arr.tobytes())
-        p = os.path.join(round_dir, "pre.reach")
-        if os.path.exists(p):
-            shutil.copy(p, dst)
 
 
 def widths(summary_path):
