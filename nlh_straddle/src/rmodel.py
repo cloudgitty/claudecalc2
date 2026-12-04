@@ -159,17 +159,41 @@ def fitted(work, cfg, fitp, prefix, out):
                 spot_by_node[sp["node"]] = name
     tree, reach = terminal_reach(prefix, work)
     entries = []
-    nsolved = nreg = 0
+    nsolved = nreg = nmw = 0
     for t in read_tree(f"{work}/tree.txt"):
         if t["kind"] != "P":
             continue
         pl = t["players"]
         pot = t["pot"]
         rho = exp_rake(pot) / pot
-        if len(pl) == 3:
-            order = sorted(pl, key=postflop_order)
-            fac = {order[0]: 0.85, order[1]: 0.92, order[2]: 1.0}
-            entries.append((t["id"], rho, [np.full(169, fac[p]) for p in pl]))
+        if len(pl) >= 3:
+            # task section 2.4: the heads-up value against the best-placed opponent (the other player
+            # who acts last postflop) times the multiway penalty per extra player; heads-up R from the
+            # regression (no 3-way solves), equity against that opponent's range
+            r = reach[t["id"]]
+            pen = MW_PEN ** (len(pl) - 2)
+            Rs = []
+            for p in pl:
+                o = max((q for q in pl if q != p), key=postflop_order)
+                ipf = float(postflop_order(p) > postflop_order(o))
+                eq = (P * E * r[o][None, :]).sum(1) / np.maximum((P * r[o][None, :]).sum(1), 1e-12)
+                spr = (cfg["stack_bb"] - t["inv"][p]) / pot
+                wcl = r[p] * np.array([6 if k // 13 == k % 13 else 4 if k // 13 < k % 13 else 12 for k in range(169)])
+                if hbeta is not None:
+                    bcl = rreg.bucket_of(eq, wcl)
+                    Rp = rreg.predict(hbeta, ipf, float(t["aggr"] == p), spr, bcl)
+                    Rp = Rp * group_corr(t["ptype"], ipf > 0, t["aggr"] == p, bcl)
+                else:
+                    x = np.array([1.0, ipf, float(t["aggr"] == p), np.log(max(spr, 0.1))])
+                    Rb = beta @ x
+                    order_ = np.argsort(eq)
+                    cw = np.cumsum(wcl[order_])
+                    cw = cw / cw[-1] if cw[-1] > 0 else np.linspace(0, 1, 169)
+                    edges = [float(eq[order_][min(np.searchsorted(cw, q), 168)]) for q in np.linspace(0, 1, NB + 1)[1:-1]]
+                    Rp = Rb[np.searchsorted(edges, eq)]
+                Rs.append(np.clip(np.nan_to_num(Rp, nan=1.0) * pen, 0.05, 5.0))
+            entries.append((t["id"], rho, Rs))
+            nmw += 1
             continue
         name = spot_by_node.get(t["id"])
         if name:
@@ -226,7 +250,8 @@ def fitted(work, cfg, fitp, prefix, out):
                    for nid, rho, Rs in entries]
         print(f"blended with {prevp}: weight of the new fit {wnew}")
     write_rfile(out, entries)
-    print(f"{len(entries)} flop terminals: {nsolved // 2} from solved spots, {nreg // 2} by regression; "
+    print(f"{len(entries)} flop terminals: {nsolved // 2} from solved spots, {nreg // 2} by regression, "
+          f"{nmw} multiway (regression x {MW_PEN} per extra player); "
           f"rake points {list(zip(pots.round(1), rakes.round(2)))}")
     print("regression beta per bucket [const, ip, aggressor, log spr]:")
     for b in range(NB):

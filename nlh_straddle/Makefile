@@ -24,5 +24,6 @@ build/test_rake: tests/test_rake.c $(CORE) | build
 test: all
 	./build/test_rake
 	python3 tests/test_rake.py
+	@echo "tree tests: NLH_CONFIG=<build>/config.json python3 tests/test_tree.py <build>/work/tree.json"
 
 .PHONY: all test
