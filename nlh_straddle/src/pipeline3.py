@@ -193,7 +193,18 @@ def main():
             if not done(f"{d}/rfile.bin"):
                 if not done(f"{d}/pass_done"):
                     py("spots.py", f"{prev_pre} {d}/ranges", out=f"{d}/spots.txt")
-                    py("run_postflop.py", f"{d}/ranges {d}/solves all all 4", out=f"{d}/solves.log")
+                    # the cheap spots first on all 100 flops, then the slow ones (config loop_slow_spots,
+                    # e.g. the deep limped pot) on loop_slow_flops evenly spaced flops (default all 100)
+                    cfg = json.load(open(os.environ["NLH_CONFIG"]))
+                    allsp = list(json.load(open(f"{d}/ranges/spots.json")))
+                    slow = [x for x in cfg.get("loop_slow_spots", []) if x in allsp]
+                    fast = [x for x in allsp if x not in slow]
+                    py("run_postflop.py", f"{d}/ranges {d}/solves all {','.join(fast)} 4", out=f"{d}/solves.log")
+                    if slow:
+                        cfg = json.load(open(os.environ["NLH_CONFIG"]))   # re-read: may change mid-pass
+                        nfl = int(cfg.get("loop_slow_flops", 100))
+                        fl = ",".join(str(i) for i in sorted({int(i * 100 / nfl) for i in range(nfl)}))
+                        py("run_postflop.py", f"{d}/ranges {d}/solves {fl} {','.join(slow)} 4", out=f"{d}/solves.log")
                     open(f"{d}/pass_done", "w").write("ok\n")
                     log(f"{d}: 100-flop pass done")
                 if k == RIVER_ROUND and TAG == "p3":
