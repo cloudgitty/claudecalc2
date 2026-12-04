@@ -189,10 +189,11 @@ class Builder:
 PTYPES = {"limp": 0, "srp": 1, "3bp": 2, "4bp": 3, "5bp": 4}
 
 
-def write_text(nodes, path, n):
-    """Flat text tree for the C solver, one node per line (see src/preflop.c)."""
+def write_text(nodes, path, seats):
+    """Flat text tree for the C solver: a header (node count, seat count, seat names), then one
+    node per line (see src/preflop.c)."""
     with open(path, "w") as f:
-        f.write(f"{len(nodes)} {n}\n")
+        f.write(f"{len(nodes)} {len(seats)} {' '.join(seats)}\n")
         for i, nd in enumerate(nodes):
             inv = " ".join(f"{x:g}" for x in nd["inv"])
             if nd["kind"] == "dec":
@@ -228,7 +229,7 @@ def main():
           f"{b.fourbet_allin['spots']}")
     json.dump({"seats": b.g.seats, "stack": b.stack, "nodes": nodes, "fourbet_allin": b.fourbet_allin},
               open(outp, "w"))
-    write_text(nodes, outp.rsplit(".", 1)[0] + ".txt", b.g.n)
+    write_text(nodes, outp.rsplit(".", 1)[0] + ".txt", b.g.seats)
 
 
 if __name__ == "__main__":

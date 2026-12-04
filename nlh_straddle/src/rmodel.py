@@ -8,7 +8,7 @@ Writes the rfile read by src/preflop.c: int32 count, then per flop terminal
 (int32 node id, float64 rho, np x 169 float32 R) with players in tree order.
 
 Fixed priors (stage 3, before any postflop solve): R = 1.0 in position and 0.85 out of
-position heads-up; 3-way 0.85 / 0.92 / 1.0 by postflop acting order; flat over hands;
+position heads-up; 3-way: that value against the best-placed opponent x 0.92; flat over hands;
 rho = min(rake_pct x pot, cap) / pot (the rake on the flop pot, ignoring later growth).
 The fitted model replaces all of these with numbers measured from postflop solves.
 """
@@ -19,24 +19,22 @@ import sys
 
 import numpy as np
 
-SB, BB = 6, 7
+from seating import SEATS, NSEATS, SB, BB, postflop_order  # noqa: E402,F401
 
-
-def postflop_order(p):
-    return {SB: 0, BB: 1}.get(p, p + 2)
+MW_PEN = json.load(open(os.environ.get("NLH_CONFIG", "config.json"))).get("multiway_penalty_per_extra_player", 0.92)
 
 
 def read_tree(path):
     nodes = []
     with open(path) as f:
-        n = int(f.readline())
+        f.readline()                      # header: node count, seat count, seat names
         for line in f:
             t = line.split()
             nid, kind = int(t[0]), t[1]
             if kind in "PA":
                 ptype, aggr, np_ = int(t[2]), int(t[3]), int(t[4])
                 players = [int(x) for x in t[5:5 + np_]]
-                inv = [float(x) for x in t[5 + np_:5 + np_ + 8]]
+                inv = [float(x) for x in t[5 + np_:5 + np_ + NSEATS]]
                 nodes.append(dict(id=nid, kind=kind, ptype=ptype, aggr=aggr, players=players, inv=inv,
                                   pot=sum(inv)))
     return nodes
@@ -68,11 +66,11 @@ def fixed(work, cfg, out):
     for n in read_tree(f"{work}/tree.txt"):
         if n["kind"] != "P":
             continue
+        # heads-up: 0.85 out of position, 1.0 in position; 3 or more players (task, section 2.4):
+        # the heads-up value against the best-placed opponent times MW_PEN per extra player
         order = sorted(n["players"], key=postflop_order)
-        if len(order) == 2:
-            fac = {order[0]: 0.85, order[1]: 1.0}
-        else:
-            fac = {order[0]: 0.85, order[1]: 0.92, order[2]: 1.0}
+        pen = MW_PEN ** (len(order) - 2)
+        fac = {p: (1.0 if p == order[-1] else 0.85) * pen for p in order}
         rho = min(cfg["rake_pct"] * n["pot"], cfg["rake_cap_bb"]) / n["pot"]
         entries.append((n["id"], rho, [np.full(169, fac[p]) for p in n["players"]]))
     write_rfile(out, entries)
@@ -80,7 +78,7 @@ def fixed(work, cfg, out):
 
 
 def terminal_reach(prefix, work):
-    """Reach (8 x 169) of every player at every node under the preflop solution in prefix."""
+    """Reach (NSEATS x 169) of every player at every node under the preflop solution in prefix."""
     tree = json.load(open(f"{work}/tree.json"))["nodes"]
     strat = np.fromfile(prefix + ".strat", dtype=np.float32)
     off, S = 0, {}
@@ -89,7 +87,7 @@ def terminal_reach(prefix, work):
             k = len(n["actions"])
             S[i] = strat[off:off + k * 169].reshape(k, 169)
             off += k * 169
-    reach = {0: np.ones((8, 169))}
+    reach = {0: np.ones((NSEATS, 169))}
     for i, n in enumerate(tree):          # parents come before children in build order
         if n["kind"] != "dec":
             continue
@@ -235,7 +233,6 @@ def fitted(work, cfg, fitp, prefix, out):
         print("  ", np.round(beta[b], 3))
 
 
-SEATS = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB", "BB"]
 
 
 def main():

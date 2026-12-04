@@ -31,7 +31,7 @@ def node_after(tree, strat, line):
             want = todo.pop(0)[1]
             idx = next(i for i, a in enumerate(node["actions"]) if a == want or (want == "r" and a == "a"))
         else:
-            idx = node["actions"].index("f")
+            idx = node["actions"].index("f") if "f" in node["actions"] else node["actions"].index("k")
         n = node["children"][idx]
     return n
 
@@ -63,91 +63,73 @@ def actor_reach(tree, strat, n):
     return r
 
 
+def first_node(tree, strat, line, who):
+    """Decision node of `who` after `line`, everybody else folding (the straddler checks)."""
+    n = node_after(tree, strat, line)
+    while tree[n]["kind"] == "dec" and SEATS[tree[n]["player"]] != who:
+        acts = tree[n]["actions"]
+        n = tree[n]["children"][acts.index("f") if "f" in acts else acts.index("k")]
+    return n if tree[n]["kind"] == "dec" else None
+
+
 def summary(prefix):
     work = os.path.dirname(prefix) or "."
-    # a round restored from a durable checkpoint on a fresh container keeps only its summary
-    # (round checkpoints hold no strategy, NLH_IMPROVEMENT_PLAN.md section 3): use it as it is
     if not os.path.exists(prefix + ".strat") and os.path.exists(os.path.join(work, "summary.json")):
         return json.load(open(os.path.join(work, "summary.json")))
     tree, strat = load_preflop(prefix, os.path.join(work, "tree.json"))
-    out = {"rfi": {}, "sanity": {}}
-    for s in SEATS[:-1]:
-        line = [(s, None)]
-        n = node_after(tree, strat, [])
-        # walk folds to seat s
-        n = 0
-        while SEATS[tree[n]["player"]] != s:
-            n = tree[n]["children"][tree[n]["actions"].index("f")]
+    out = {"rfi": {}, "limp": {}, "sanity": {}}
+    # unopened decisions of the 8 non-straddling seats (folded to them; the BB's raise is an open
+    # against the straddler), then the straddler's option after a BB limp
+    for s in [x for x in SEATS if x != "STR"]:
+        n = first_node(tree, strat, [], s)
         acts = tree[n]["actions"]
-        w, f = width(strat[n], acts, ("r", "a"))
-        out["rfi"][s] = w
-        if s == "SB":
-            out["sb_limp"] = width(strat[n], acts, ("c",))[0]
+        out["rfi"][s] = width(strat[n], acts, ("r", "a"))[0]
+        out["limp"][s] = width(strat[n], acts, ("c",))[0]
         out["sanity"][f"{s} RFI"] = {h: {a: round(float(strat[n][i][LABELS.index(h)]) * 100, 1)
                                           for i, a in enumerate(acts)} for h in SANITY}
-        del line
-    # BB vs BTN open, BB vs SB open, BTN vs CO open
-    for name, line, who in [("BB vs BTN open", [("BTN", "r")], "BB"), ("BB vs SB open", [("SB", "r")], "BB"),
-                            ("BB vs CO open", [("CO", "r")], "BB"), ("BB vs UTG open", [("UTG", "r")], "BB"),
-                            ("SB vs BTN open", [("BTN", "r")], "SB"), ("BTN vs CO open", [("CO", "r")], "BTN"),
-                            ("BTN vs UTG open", [("UTG", "r")], "BTN"), ("CO vs HJ open", [("HJ", "r")], "CO")]:
-        n = node_after(tree, strat, line)
-        while SEATS[tree[n]["player"]] != who:
-            n = tree[n]["children"][tree[n]["actions"].index("f")]
+    n = first_node(tree, strat, [("BB", "c")], "STR")
+    acts = tree[n]["actions"]
+    r = actor_reach(tree, strat, n)
+    out["STR option vs BB limp"] = {"raise": width(strat[n], acts, ("r", "a"))[0], "check": width(strat[n], acts, ("k",))[0],
+                                    "node": n}
+    out["sanity"]["STR option vs BB limp"] = {h: {a: round(float(strat[n][i][LABELS.index(h)]) * 100, 1)
+                                                  for i, a in enumerate(acts)} for h in SANITY}
+    # responses to an open (the responder's whole range: it has not acted before)
+    for opener, who in [("BTN", "BB"), ("SB", "BB"), ("CO", "BB"), ("UTG1", "BB"), ("BTN", "SB"), ("BTN", "STR"),
+                        ("CO", "STR"), ("UTG1", "STR"), ("CO", "BTN"), ("UTG1", "BTN"), ("HJ", "CO"), ("UTG1", "HJ")]:
+        n = first_node(tree, strat, [(opener, "r")], who)
         acts = tree[n]["actions"]
-        out[name] = {"call": width(strat[n], acts, ("c",))[0], "raise": width(strat[n], acts, ("r", "a"))[0],
-                     "node": n}
-        if name == "BB vs BTN open":
-            out["sanity"][name] = {h: {a: round(float(strat[n][i][LABELS.index(h)]) * 100, 1)
-                                       for i, a in enumerate(acts)} for h in SANITY}
-    # BTN vs BB 3-bet, BTN 4-bet range
-    n = node_after(tree, strat, [("BTN", "r"), ("BB", "r")])
-    acts = tree[n]["actions"]
-    r = actor_reach(tree, strat, n)
-    out["BTN vs BB 3-bet"] = {"call": width(strat[n], acts, ("c",), r)[0], "4-bet": width(strat[n], acts, ("r", "a"), r)[0],
-                              "(of BTN opens)": 100.0}
-    # absolute widths (% of all 1,326 combos) of the raising ranges along BTN open - BB 3-bet - BTN 4-bet - BB 5-bet
-    absw = {}
-    n3 = node_after(tree, strat, [("BTN", "r")])
-    while SEATS[tree[n3]["player"]] != "BB":
-        n3 = tree[n3]["children"][tree[n3]["actions"].index("f")]
+        out[f"{who} vs {opener} open"] = {"call": width(strat[n], acts, ("c",))[0],
+                                          "3-bet": width(strat[n], acts, ("r", "a"))[0], "node": n}
+        if (opener, who) == ("BTN", "BB"):
+            out["sanity"]["BB vs BTN open"] = {h: {a: round(float(strat[n][i][LABELS.index(h)]) * 100, 1)
+                                                   for i, a in enumerate(acts)} for h in SANITY}
+    # opener facing a 3-bet (% of the opener's opening range)
+    for opener, tb in [("BTN", "BB"), ("BTN", "STR"), ("CO", "BTN")]:
+        n = first_node(tree, strat, [(opener, "r"), (tb, "r")], opener)
+        acts = tree[n]["actions"]
+        r = actor_reach(tree, strat, n)
+        out[f"{opener} vs {tb} 3-bet"] = {"call": width(strat[n], acts, ("c",), r)[0],
+                                          "4-bet": width(strat[n], acts, ("r", "a"), r)[0], "node": n}
+    # absolute widths (% of all combos) along BTN open - BB 3-bet - BTN 4-bet - BB 5-bet
     def abs_width(node, which):
-        acts_ = tree[node]["actions"]
-        idx = [i for i, a in enumerate(acts_) if a in which]
-        rr = actor_reach(tree, strat, node)
-        return float((PRIOR * rr * strat[node][idx].sum(0)).sum() * 100)
-    absw["BB 3-bet vs BTN"] = abs_width(n3, ("r", "a"))
-    absw["BTN 4-bet vs BB"] = abs_width(n, ("r", "a"))
-    n5 = node_after(tree, strat, [("BTN", "r"), ("BB", "r"), ("BTN", "r")])
-    absw["BB 5-bet vs BTN"] = abs_width(n5, ("r", "a"))
-    out["absolute"] = absw
-    # in-position 3-bet vs call (cold, facing an open)
-    ip = {}
-    for name, line, who in [("BTN vs CO open", [("CO", "r")], "BTN"), ("CO vs HJ open", [("HJ", "r")], "CO"),
-                            ("BTN vs UTG open", [("UTG", "r")], "BTN"), ("HJ vs UTG open", [("UTG", "r")], "HJ")]:
-        m = node_after(tree, strat, line)
-        while SEATS[tree[m]["player"]] != who:
-            m = tree[m]["children"][tree[m]["actions"].index("f")]
-        acts_ = tree[m]["actions"]
-        ip[name] = {"call": width(strat[m], acts_, ("c",))[0], "3-bet": width(strat[m], acts_, ("r", "a"))[0], "node": m}
-    out["ip_vs_open"] = ip
-    n = node_after(tree, strat, [("CO", "r"), ("BTN", "r")])
-    while SEATS[tree[n]["player"]] != "CO":
-        n = tree[n]["children"][tree[n]["actions"].index("f")]
-    acts = tree[n]["actions"]
-    r = actor_reach(tree, strat, n)
-    out["CO vs BTN 3-bet"] = {"call": width(strat[n], acts, ("c",), r)[0], "4-bet": width(strat[n], acts, ("r", "a"), r)[0],
-                              "(of CO opens)": 100.0}
+        idx = [i for i, a in enumerate(tree[node]["actions"]) if a in which]
+        return float((PRIOR * actor_reach(tree, strat, node) * strat[node][idx].sum(0)).sum() * 100)
+    n3 = first_node(tree, strat, [("BTN", "r")], "BB")
+    n4 = first_node(tree, strat, [("BTN", "r"), ("BB", "r")], "BTN")
+    n5 = first_node(tree, strat, [("BTN", "r"), ("BB", "r"), ("BTN", "r")], "BB")
+    out["absolute"] = {"BB 3-bet vs BTN": abs_width(n3, ("r", "a")), "BTN 4-bet vs BB": abs_width(n4, ("r", "a")),
+                       "BB 5-bet vs BTN": abs_width(n5, ("a",)) if n5 is not None else 0.0}
     return out
 
 
 def main():
     prefix = sys.argv[1]
     s = summary(prefix)
-    print("RFI widths (% of combos):", " ".join(f"{k} {v:.1f}" for k, v in s["rfi"].items()),
-          f"| SB limp {s['sb_limp']:.1f}")
+    print("RFI widths (% of combos):", " ".join(f"{k} {v:.1f}" for k, v in s["rfi"].items()))
+    print("limp widths:", " ".join(f"{k} {v:.1f}" for k, v in s["limp"].items()))
     for k in s:
-        if k in ("rfi", "sanity", "sb_limp", "absolute", "ip_vs_open"):
+        if k in ("rfi", "limp", "sanity", "absolute"):
             continue
         print(f"{k}: " + ", ".join(f"{a} {b:.1f}" for a, b in s[k].items() if a != "node"))
     if "--json" in sys.argv:

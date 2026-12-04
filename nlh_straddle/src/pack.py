@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from hands import COMBOS, LABELS, NCOMBOS, RANKS, SUITS  # noqa: E402
 from solveio import read_solve  # noqa: E402
 
-SEATS = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB", "BB"]
+from seating import SEATS  # noqa: E402
 STEP = 5
 FREQ_TABLE = list(range(0, 101, STEP))
 

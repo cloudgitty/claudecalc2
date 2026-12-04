@@ -26,7 +26,7 @@ from solveio import read_solve  # noqa: E402
 
 NB = 5
 K_SHRINK = 6.0   # prior weight (combos) of the bucket R in the per-class R
-SEATS = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB", "BB"]
+from seating import SEATS  # noqa: E402
 
 
 def load_eq(work="work"):

@@ -1,5 +1,5 @@
 /*
- * Preflop solver for the 8-handed table: vector-form Discounted CFR over the
+ * Preflop solver for the 9-max straddle table (seat count NP, names from tree.txt): vector-form Discounted CFR over the
  * public preflop tree (src/preflop_tree.py) with 169 hand classes per player.
  *
  * usage: preflop <work_dir> <iterations> <out_prefix> [rfile] [threads]
@@ -31,7 +31,9 @@
 #include <string.h>
 
 #define NC 169
-#define NP 8
+#ifndef NP
+#define NP 9
+#endif
 #define MAXA 5
 
 typedef struct {
@@ -52,6 +54,7 @@ typedef struct {
 } Node;
 
 static Node *T;
+static char SEATN[NP][16];
 static int nnodes;
 static double E[NC][NC], Pc[NC][NC], PE[NC][NC], prior[NC];
 /* card_mode 1 (default, item 5 of the improvement plan): card removal only between the players who
@@ -71,7 +74,11 @@ static void load_tree(const char *path)
 {
     FILE *f = fopen(path, "r");
     if (!f) die("cannot open tree.txt");
-    if (fscanf(f, "%d", &nnodes) != 1) die("bad tree");
+    int nseats;
+    if (fscanf(f, "%d %d", &nnodes, &nseats) != 2) die("bad tree");
+    if (nseats != NP) die("tree seat count differs from NP (rebuild with -DNP=...)");
+    for (int p = 0; p < NP; p++)
+        if (fscanf(f, "%15s", SEATN[p]) != 1) die("bad seat names");
     T = calloc(nnodes, sizeof(Node));
     for (int n = 0; n < nnodes; n++) {
         int id;
@@ -435,7 +442,6 @@ static double root_value(int i, int mode)
     return tot;
 }
 
-static const char *SEATS[NP] = { "UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB", "BB" };
 
 static double exploitability(FILE *log, int it, double *worst_out)
 {
@@ -452,7 +458,7 @@ static double exploitability(FILE *log, int it, double *worst_out)
         double g = (br[i] - ev[i]) * 100.0;
         if (g > worst) worst = g;
         sum += ev[i];
-        fprintf(log, " %s %.3f", SEATS[i], g);
+        fprintf(log, " %s %.3f", SEATN[i], g);
     }
     fprintf(log, " worst %.3f bb/100, sum EV %.4f bb (= -rake)\n", worst, sum);
     fflush(log);
