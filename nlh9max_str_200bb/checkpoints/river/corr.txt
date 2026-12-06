@@ -1,0 +1,14 @@
+3bp_BTN_vs_BB BB: mean correction 1.046, buckets 1.08 / 1.04 / 1.06 / 1.03 / 1.00; realised share turn-end 0.497 river 0.516
+3bp_BTN_vs_BB BTN: mean correction 0.953, buckets 0.96 / 1.00 / 0.95 / 1.00 / 0.96; realised share turn-end 0.440 river 0.423
+3bp_CO_vs_BTN CO: mean correction 0.965, buckets 1.00 / 0.93 / 1.00 / 1.02 / 0.94; realised share turn-end 0.361 river 0.351
+3bp_CO_vs_BTN BTN: mean correction 1.025, buckets 1.03 / 1.07 / 1.04 / 1.00 / 1.00; realised share turn-end 0.539 river 0.548
+3bp_SB_vs_BB SB: mean correction 0.968, buckets 0.99 / 0.96 / 0.98 / 0.96 / 1.00; realised share turn-end 0.436 river 0.424
+3bp_SB_vs_BB BB: mean correction 1.034, buckets 1.02 / 1.08 / 1.04 / 1.04 / 0.99; realised share turn-end 0.472 river 0.484
+srp_BTN_vs_STR STR: mean correction 0.950, buckets 1.01 / 0.98 / 0.82 / 0.99 / 1.04; realised share turn-end 0.385 river 0.368
+srp_BTN_vs_STR BTN: mean correction 1.045, buckets 1.08 / 1.09 / 1.09 / 0.97 / 1.01; realised share turn-end 0.441 river 0.450
+group 3bp|0|0: 1.00 / 0.94 / 0.99 / 0.99 / 0.97
+group 3bp|0|1: 1.08 / 1.04 / 1.06 / 1.03 / 1.00
+group 3bp|1|0: 0.96 / 1.00 / 0.95 / 1.00 / 0.96
+group 3bp|1|1: 1.02 / 1.07 / 1.04 / 1.02 / 0.99
+group srp|0|0: 1.01 / 0.98 / 0.82 / 0.99 / 1.04
+group srp|1|1: 1.08 / 1.09 / 1.09 / 0.97 / 1.01
