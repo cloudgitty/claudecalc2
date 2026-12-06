@@ -8,3 +8,9 @@
 - Loop p3 started (prior none, max 8 rounds); the cheap spots run first, the limped pot last.
 - Decision (user, Dec 5): no cuts. Every spot, the limped STR-vs-BB pot included, is solved on all 100 flops in every loop round and every rake variant; accepted estimate ~300 h for 200bb (vs 150-220 h planned).
 - Dec 5 09:13: a container restart had stopped the loop after 11 solves (Dec 4 ~15:00); relaunched (resumes, finished solves kept). Safety check-ins every 3 h relaunch it after a restart.
+
+- 2026-12-06 09:22 UTC: round 1 done (preflop 13,000 it, last chunk move 0.13; RFI UTG1..BB 10.3/11.7/13.2/15.9/21.9/30.0/30.1/59.1). Round 2 postflop pass done 07:49.
+  River step: the river solves had no iteration cap (solver default 1,000; ~3.5 h each on 1 thread, ~84 h for 48 solves).
+  Now capped at 400 iterations as in the earlier builds (config `river_maxit` 400, `river_threads` 2): ~53 min per solve, 2 at a time, ~21 h for the step.
+  The two running solves restarted from iteration 0 (the checkpoint did not match after the thread change); ~1.5 h lost.
+  Only 4 of the 6 configured river spots are reached in round 2: BB never flats a BTN open (0.2 combos) and BTN never flats a CO open (0.0); the river correction for those lines uses the nearest group.

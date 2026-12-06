@@ -144,7 +144,8 @@ def river_step(d):
         for f in os.listdir(f"{d}/solves/{nm}"):
             if int(f.split("_")[0]) in fl:
                 shutil.copy(f"{d}/solves/{nm}/{f}", f"{rd}/turn/{nm}/{f}")
-    renv = {"RIVER": "1", "MEM_MB": str(cfg.get("river_mem_mb", 3500))}
+    renv = {"RIVER": "1", "MEM_MB": str(cfg.get("river_mem_mb", 3500)),
+            "MAXIT": str(cfg.get("river_maxit", 400)), "THREADS": str(cfg.get("river_threads", 1))}
     if cfg.get("river_reduced"):
         renv["RIVER_REDUCED"] = str(cfg["river_reduced"])
     flist = ",".join(str(i) for i in fl)
