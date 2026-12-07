@@ -14,3 +14,5 @@
   Now capped at 400 iterations as in the earlier builds (config `river_maxit` 400, `river_threads` 2): ~53 min per solve, 2 at a time, ~21 h for the step.
   The two running solves restarted from iteration 0 (the checkpoint did not match after the thread change); ~1.5 h lost.
   Only 4 of the 6 configured river spots are reached in round 2: BB never flats a BTN open (0.2 combos) and BTN never flats a CO open (0.0); the river correction for those lines uses the nearest group.
+- 2026-12-07 12:40 UTC: rounds 3-7 largest RFI moves 1.06 / 0.57 / 0.74 / 0.55 / 0.29 (round 7 is the first stable round); round 8 is the last (cap 8). Container restart at ~07:00 during round 6; loop resumed at 07:26 from the finished solves.
+  `src/chain_str.sh` started: waits for work2/p3_last.txt, then runs the rake variants rake0 / cap3 / pct5 through pipeline3 (start = main loop's last round, at most 4 rounds each), then deliver_str.sh.
