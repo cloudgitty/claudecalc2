@@ -33,3 +33,9 @@
   and fitted rake is clamped at >= 0 (the rake-free fits showed small negative "rake" = fit noise).
 - rake0 round 1 restarted from the R model step (its 100-flop solves kept); ~2 h of preflop lost.
   The old round-1 model is in work2/rake0_r1_old_rmodel/.
+- 21:08 rake0 round 1 (fixed model): RFI 9.0/10.7/12.8/15.2/19.3/27.3/32.9/53.4. Checked: still tighter
+  than raked, but now for a coherent reason. Net postflop shares rise ~20% for both sides without rake;
+  the straddle (last to act, the game's real big blind) flats far more (vs BTN open 13.2% -> 37.5%,
+  vs CO 10.8 -> 29.0, vs UTG1 3.9 -> 10.8) and callers vs 3-bets roughly double (CO vs BTN 3-bet
+  12.5 -> 30.3). Openers face a stickier defender and tighten; the "BB" RFI column is BB's steal vs
+  STR, which shrinks for the same reason. This is the expected rake effect, not a model artefact.
