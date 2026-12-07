@@ -1,3 +1,4 @@
 - p3 round 1: RFI 10.3/11.7/13.2/15.9/21.9/30.0/30.1/59.1; largest move 44.96; preflop 9000 it (last chunk move 0.13); |R raw - R used| median 0.000, p95 0.000
 - p3 round 2: RFI 9.9/11.8/13.6/16.5/21.6/28.5/32.8/59.6; largest move 2.68; preflop 4000 it (last chunk move 0.14); |R raw - R used| median 0.034, p95 0.071
 - p3 round 3: RFI 9.8/11.9/13.7/16.6/22.2/28.7/31.7/58.9; largest move 1.06; preflop 3000 it (last chunk move 0.12); |R raw - R used| median 0.034, p95 0.064
+- p3 round 4: RFI 9.5/11.9/13.5/16.4/21.9/29.1/32.2/58.3; largest move 0.57; preflop 3000 it (last chunk move 0.08); |R raw - R used| median 0.078, p95 0.126
