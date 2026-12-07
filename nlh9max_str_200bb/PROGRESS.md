@@ -16,3 +16,9 @@
   Only 4 of the 6 configured river spots are reached in round 2: BB never flats a BTN open (0.2 combos) and BTN never flats a CO open (0.0); the river correction for those lines uses the nearest group.
 - 2026-12-07 12:40 UTC: rounds 3-7 largest RFI moves 1.06 / 0.57 / 0.74 / 0.55 / 0.29 (round 7 is the first stable round); round 8 is the last (cap 8). Container restart at ~07:00 during round 6; loop resumed at 07:26 from the finished solves.
   `src/chain_str.sh` started: waits for work2/p3_last.txt, then runs the rake variants rake0 / cap3 / pct5 through pipeline3 (start = main loop's last round, at most 4 rounds each), then deliver_str.sh.
+
+## Round 8 (last of main loop) — 2026-12-07 15:52 UTC
+- Preflop 33000 it, RFI 9.1/12.0/13.5/16.7/21.4/29.7/32.5/58.5, largest RFI move 0.52 (CO).
+- Stopped at the 8-round cap (threshold 0.5; round 7 was 0.29). Round-to-round noise ~0.5,
+  so this is at the noise floor rather than a trend. Final preflop: work2/p3_r8/pre.
+- chain_str.sh started the rake0 (rake-free control) variant from p3_r8 at 15:52.
