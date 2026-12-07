@@ -112,7 +112,8 @@ def fitted(work, cfg, fitp, prefix, out):
     X, Y = [], []
     rake_pts = []
     for name, f in fit.items():
-        rake_pts.append((f["pot"], f["rho"] * f["pot"]))
+        if not f.get("borrowed"):   # rake points only from this run's own solves (pipeline3 merge_fits)
+            rake_pts.append((f["pot"], f["rho"] * f["pot"]))
         for seat, sd in f["sides"].items():
             X.append([1.0, sd["ip"], sd["aggressor"], np.log(f["spr"])])
             Y.append(sd["R"])
@@ -148,7 +149,7 @@ def fitted(work, cfg, fitp, prefix, out):
 
     def exp_rake(pot):
         r = float(np.interp(pot, pots, rakes, left=rakes[0] * pot / pots[0], right=min(rakes[-1], cfg["rake_cap_bb"])))
-        return min(r, cfg["rake_cap_bb"], cfg["rake_pct"] * pot * 3)
+        return max(0.0, min(r, cfg["rake_cap_bb"], cfg["rake_pct"] * pot * 3))   # fit noise is not negative rake
 
     spot_by_node = {}
     rinfo = json.load(open(os.path.join(os.path.dirname(fitp), "spots_used.json"))) if os.path.exists(
@@ -196,8 +197,8 @@ def fitted(work, cfg, fitp, prefix, out):
             nmw += 1
             continue
         name = spot_by_node.get(t["id"])
-        if name:
-            rho = fit[name]["rho"]
+        if name and not fit[name].get("borrowed"):
+            rho = max(0.0, fit[name]["rho"])
         oop, ip = sorted(pl, key=postflop_order)
         r = reach[t["id"]]
         Rs = []

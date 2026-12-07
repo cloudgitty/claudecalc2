@@ -111,6 +111,18 @@ def merge_fits(k, out_dir):
     the widths by 1.5-2.7 points a round (rounds 3-4). Pooling keeps the regression sample stable."""
     os.makedirs(out_dir, exist_ok=True)
     fit, used = {}, {}
+    if TAG != "p3":
+        # a rake variant reaches ~9 spots a round; a regression refit on that small sample alone moved
+        # BB's defence by ~11 points in rake0 round 1 (aggressor beta 0.26 vs 0.64 on the main loop's 17).
+        # Seed it with the main loop's fits, marked borrowed: their R joins the regression, but rmodel takes
+        # rake only from the variant's own solves (borrowed spots get the formula rake of this config).
+        for j in range(1, 100):
+            fj = f"work2/p3_r{j}/fit.json"
+            if not os.path.exists(fj):
+                break
+            for nm, f in json.load(open(fj)).items():
+                fit[nm] = dict(f, borrowed=True)
+            used.update(json.load(open(f"work2/p3_r{j}/spots_used.json")))
     for j in range(1, k + 1):
         fj, uj = f"work2/{TAG}_r{j}/fit.json", f"work2/{TAG}_r{j}/spots_used.json"
         if os.path.exists(fj) and os.path.exists(uj):

@@ -22,3 +22,14 @@
 - Stopped at the 8-round cap (threshold 0.5; round 7 was 0.29). Round-to-round noise ~0.5,
   so this is at the noise floor rather than a trend. Final preflop: work2/p3_r8/pre.
 - chain_str.sh started the rake0 (rake-free control) variant from p3_r8 at 15:52.
+
+## Rake variants — fix to the R regression (2026-12-07 19:30 UTC)
+- rake0 (rake-free control) round 1 came out tighter than the raked solve everywhere (BB defend 47%
+  vs 58.5%), the wrong direction. Cause: a variant's regression was refit on its own ~9 solved spots
+  only (aggressor beta 0.26 vs 0.64 on the main loop's 17 pooled spots), so the shift was sample
+  composition, not rake.
+- Fix (pipeline3.merge_fits + rmodel): variants seed the regression with the main loop's fits, marked
+  borrowed; rake is taken only from the variant's own solves (borrowed spots use the formula rake),
+  and fitted rake is clamped at >= 0 (the rake-free fits showed small negative "rake" = fit noise).
+- rake0 round 1 restarted from the R model step (its 100-flop solves kept); ~2 h of preflop lost.
+  The old round-1 model is in work2/rake0_r1_old_rmodel/.
