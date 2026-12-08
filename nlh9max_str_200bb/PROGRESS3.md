@@ -7,3 +7,4 @@
 - p3 round 7: RFI 9.1/11.9/13.5/16.7/21.7/30.2/32.5/58.3; largest move 0.29; preflop 2000 it (last chunk move 0.18); |R raw - R used| median 0.013, p95 0.051
 - p3 round 8: RFI 9.1/12.0/13.5/16.7/21.4/29.7/32.5/58.5; largest move 0.52; preflop 2000 it (last chunk move 0.10); |R raw - R used| median 0.013, p95 0.044
 - rake0 round 1: RFI 9.2/10.8/12.8/15.1/19.3/27.1/32.9/53.4; largest move 5.09; preflop 3000 it (last chunk move 0.16); |R raw - R used| median 0.000, p95 0.000
+- rake0 round 2: RFI 9.0/11.2/12.8/16.3/21.9/27.1/28.3/57.9; largest move 4.61; preflop 8000 it (last chunk move 0.19); |R raw - R used| median 0.040, p95 0.093
