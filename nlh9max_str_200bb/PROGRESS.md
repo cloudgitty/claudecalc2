@@ -39,3 +39,9 @@
   vs CO 10.8 -> 29.0, vs UTG1 3.9 -> 10.8) and callers vs 3-bets roughly double (CO vs BTN 3-bet
   12.5 -> 30.3). Openers face a stickier defender and tighten; the "BB" RFI column is BB's steal vs
   STR, which shrinks for the same reason. This is the expected rake effect, not a model artefact.
+
+## rake0 (rake-free control) finished — 2026-12-09 01:35 UTC
+- Rounds 2-4 largest RFI moves 4.61 / 3.55 / 1.50; stopped at the 4-round cap, not converged to 0.5.
+- Final (round 4, 51000 it, worst exploitability 0.129 bb/100): RFI UTG1..BB 9.3/11.8/14.1/16.1/22.0/27.1/30.4/58.2
+  (raked main loop: 9.1/12.0/13.5/16.7/21.4/29.7/32.5/58.5). SB swung 32.9 -> 28.3 -> 31.9 -> 30.4 between rounds.
+- The 3bb-cap variant (cap3) started at 01:35 from p3_r8.
