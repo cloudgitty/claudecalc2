@@ -45,3 +45,11 @@
 - Final (round 4, 51000 it, worst exploitability 0.129 bb/100): RFI UTG1..BB 9.3/11.8/14.1/16.1/22.0/27.1/30.4/58.2
   (raked main loop: 9.1/12.0/13.5/16.7/21.4/29.7/32.5/58.5). SB swung 32.9 -> 28.3 -> 31.9 -> 30.4 between rounds.
 - The 3bb-cap variant (cap3) started at 01:35 from p3_r8.
+
+## cap3 (rake cap 3bb sensitivity) finished — 2026-12-10 01:50 UTC
+- Rounds 1-4 largest RFI moves 1.53 / 1.37 / 1.27 / 0.56; stopped at the 4-round cap (just above the 0.5 threshold).
+- Final (round 4, 45000 it): RFI UTG1..BB 9.9/11.7/14.1/17.0/22.1/27.8/32.4/58.7
+  (main solve, cap 5bb: 9.1/12.0/13.5/16.7/21.4/29.7/32.5/58.5).
+- Round 1 skipped limp_STR_vs_BB (unreached in the start ranges, as in every loop's round 1); rounds 2-4 solved it on all 100 flops.
+- Container restarts at ~02:00, ~06:40, ~08:50 and ~22:05 UTC Dec 9; resumed each time from finished solves.
+- The 5% rake variant (pct5) started at 01:50 from p3_r8.
