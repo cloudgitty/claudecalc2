@@ -26,3 +26,16 @@
   round, rake variants 4 rounds each).
 - Container restarts on Dec 11 (~11:35 and ~12:25 UTC) were caused by the session going idle; a
   background watcher is now kept running at all times. Main loop relaunched 16:22 UTC (resumable).
+
+## Rake variants on helper sessions (Dec 11, ~22:30 UTC)
+
+- The user asked for the three rake checks (rake0, cap3, pct5) to run in parallel on three helper
+  sessions. Tooling: `nlh_straddle/src/handoff.py` (export / import / handback / collect),
+  `variant_helper.sh` (one variant on a helper), `chain_helpers.sh` (replaces chain_str.sh here), HELPER.md.
+- Round trip tested on the finished 200bb build: hand-off 5.7 MB, tree md5 identical after the rebuild,
+  equity tables byte-identical, float16 strategy max error 1.8e-4, spots.py runs on the restored
+  strategy, handback 0.7 MB.
+- The solver state does not travel (1.25 GB), so each helper's first round starts the preflop cold.
+- Expected: variants ~110-125 h in parallel instead of ~320 h one after another. Meanwhile the main
+  session runs the delivery's full postflop pass. 400bb total ~340-380 h instead of ~550-600 h.
+- pipeline2.commit now pulls (merge) before pushing; variant progress goes to PROGRESS3_<tag>.md.
