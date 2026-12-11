@@ -14,3 +14,13 @@
   stacks differ. Tree tests pass (the 40%-rule check now depends on the depth: at 600bb a 4-bet over a
   36bb squeeze stays a 90bb raise).
 - Stage 3 (fixed-R preflop, 4,000 iterations, 4 threads) started 21:54 UTC by work2/stage3.sh (nohup).
+- Stage 3 speed: 50 iterations in ~6.5 min on 4 threads (~2.2 h per 1,000 iterations, as at 400bb);
+  4,000 iterations should end ~06:40 UTC on 12 Dec.
+- 22:07 UTC, user-approved to cut wall time: 3 helper cloud sessions (4 cores each) solve postflop shares
+  1-3 (flop index % 4) of every postflop pass; this session solves share 0, then takes over any share whose
+  helper is silent for 45 min. Engine: src/remote_postflop.py (owner; drop-in for run_postflop.py, active
+  only with REMOTE_HELPERS=3), src/remote_worker.py (helpers), src/remote.py (hand-off through append-only
+  scratch branches xfer600-jobs, xfer600-s1..s3; GitHub releases are not allowed for cloud sessions, and
+  cloud sessions cannot delete branches, so these branches and xfer600-test are to be deleted by hand
+  after the run). The solves themselves are unchanged and deterministic: same program, same inputs.
+  Preflop stays serial in this session.
