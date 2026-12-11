@@ -53,3 +53,10 @@
 - Round 1 skipped limp_STR_vs_BB (unreached in the start ranges, as in every loop's round 1); rounds 2-4 solved it on all 100 flops.
 - Container restarts at ~02:00, ~06:40, ~08:50 and ~22:05 UTC Dec 9; resumed each time from finished solves.
 - The 5% rake variant (pct5) started at 01:50 from p3_r8.
+
+## pct5 (5% rake sensitivity) finished — 2026-12-11 00:28 UTC
+- Rounds 1-4 largest RFI moves 2.78 / 2.31 / 1.20 / 1.08; stopped at the 4-round cap, not converged to 0.5.
+- Final (round 4, 46000 it, worst exploitability 0.111 bb/100): RFI UTG1..BB 9.3/11.9/14.1/16.7/21.8/28.1/31.6/59.5
+  (main solve, 10%: 9.1/12.0/13.5/16.7/21.4/29.7/32.5/58.5; rake-free: 9.3/11.8/14.1/16.1/22.0/27.1/30.4/58.2).
+- Round 1 skipped limp_STR_vs_BB (unreached); rounds 2-4 solved it on all 100 flops. Container restart ~22:35 UTC Dec 10, resumed.
+- deliver_str.sh started at 00:28 (final postflop pass from p3_r8, packing, validation, rake report).
