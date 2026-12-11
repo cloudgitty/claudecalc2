@@ -69,9 +69,11 @@ def commit(msg):
     keep are copied into checkpoints/ first)."""
     open("PROGRESS2.md", "a").close()      # git add aborts on a missing path
     sh("git add -A checkpoints PROGRESS2.md; git commit -qm \"" + msg +
-       "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: "
-       "https://claude.ai/code/session_01Xh1SLG9q2fz5cKSV5JmQFu\" || true; "
-       "for i in 1 2 3 4; do git push -q -u origin part-b-solver && break; sleep $((2**i)); done")
+       "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: " +
+       os.environ.get("CLAUDE_SESSION_URL", "https://claude.ai/code/session_01Xh1SLG9q2fz5cKSV5JmQFu") +
+       "\" || true; "
+       "for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin part-b-solver; "
+       "git push -q -u origin part-b-solver && break; sleep $((2**i)); done")
 
 
 def keep(round_dir, name, milestone=False):

@@ -161,7 +161,7 @@ def river_step(d):
     if cfg.get("river_reduced"):
         renv["RIVER_REDUCED"] = str(cfg["river_reduced"])
     flist = ",".join(str(i) for i in fl)
-    py("run_postflop.py", f"{d}/ranges {rd}/river {flist} {','.join(names)} {cfg.get('river_jobs', 2)}", renv,
+    py("remote_postflop.py", f"{d}/ranges {rd}/river {flist} {','.join(names)} {cfg.get('river_jobs', 2)}", renv,
        out=f"{rd}/solves.log")
     py("fit_r.py", f"{d}/ranges {rd}/turn {rd}/fit_turn.json", out=f"{rd}/fit.txt")
     py("fit_r.py", f"{d}/ranges {rd}/river {rd}/fit_river.json", out=f"{rd}/fit.txt")
@@ -212,12 +212,12 @@ def main():
                     allsp = list(json.load(open(f"{d}/ranges/spots.json")))
                     slow = [x for x in cfg.get("loop_slow_spots", []) if x in allsp]
                     fast = [x for x in allsp if x not in slow]
-                    py("run_postflop.py", f"{d}/ranges {d}/solves all {','.join(fast)} 4", out=f"{d}/solves.log")
+                    py("remote_postflop.py", f"{d}/ranges {d}/solves all {','.join(fast)} 4", out=f"{d}/solves.log")
                     if slow:
                         cfg = json.load(open(os.environ["NLH_CONFIG"]))   # re-read: may change mid-pass
                         nfl = int(cfg.get("loop_slow_flops", 100))
                         fl = ",".join(str(i) for i in sorted({int(i * 100 / nfl) for i in range(nfl)}))
-                        py("run_postflop.py", f"{d}/ranges {d}/solves {fl} {','.join(slow)} 4", out=f"{d}/solves.log")
+                        py("remote_postflop.py", f"{d}/ranges {d}/solves {fl} {','.join(slow)} 4", out=f"{d}/solves.log")
                     open(f"{d}/pass_done", "w").write("ok\n")
                     log(f"{d}: 100-flop pass done")
                 if k == RIVER_ROUND and TAG == "p3":

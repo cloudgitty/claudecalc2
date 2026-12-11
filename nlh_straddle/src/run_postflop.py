@@ -57,6 +57,11 @@ def main():
         fidx = calib_indices(flops)
     else:
         fidx = [int(x) for x in which.split(",")]
+    # POSTFLOP_SHARE=<slot>/<n>: only the flops with index % n == slot (one machine's share of a job split
+    # across cloud sessions, src/remote_postflop.py); unset = every flop
+    if os.environ.get("POSTFLOP_SHARE"):
+        s, n = (int(x) for x in os.environ["POSTFLOP_SHARE"].split("/"))
+        fidx = [i for i in fidx if i % n == s]
     names = list(spots) if spots_arg == "all" else spots_arg.split(",")
     tasks = []
     for name in names:

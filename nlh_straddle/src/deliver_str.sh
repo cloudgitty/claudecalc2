@@ -17,7 +17,7 @@ last() { [ -f work2/$1_last.txt ] && cut -d' ' -f1 work2/$1_last.txt; }
 R0=$(last rake0); C3=$(last cap3); P5=$(last pct5)
 D=work2/deliver; mkdir -p $D
 [ -f $D/ranges/spots.json ] || python3 $E/src/spots.py $P $D/ranges > $D/spots.txt
-python3 $E/src/run_postflop.py $D/ranges $D/solves all all $J > $D/solves.log
+python3 $E/src/remote_postflop.py $D/ranges $D/solves all all $J > $D/solves.log
 python3 $E/src/pack.py preflop $P . > $D/pack.log
 python3 $E/src/pack.py postflop $D/ranges $D/solves . >> $D/pack.log
 python3 $E/src/validate.py . $P $D/ranges $D/solves $R0 > $D/validate.log 2>&1 || true
