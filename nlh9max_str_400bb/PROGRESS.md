@@ -8,3 +8,14 @@
   so 4-bet pots get call / 5-bet-jam decisions and flop play.
 - Throughput: 50 preflop iterations in 366 s on 4 cores (200bb: 155 s), about 2 h per 1,000 iterations.
 - Stage 3 (fixed R, 4,000 iterations, ~8 h) started 02:12 UTC.
+
+## Stage 3 done, throughput measured (Dec 11, 11:30 UTC)
+
+- Stage 3 fixed-R preflop: 4,000 iterations, worst 0.231 bb/100, 02:12 to ~10:50 UTC (~2.2 h per 1,000 it).
+- Reached spots (spots.py on work/s3/pre), SPRs: SRP 24.6-29.2, limp_STR_vs_BB 88.4, IP 3bp 9.7,
+  OOP 3bp 5.9-8.6, 4bp 2.1-3.4. Unreached: srp_UTG1_vs_BTN, limp_SB_vs_BB, 3bp_UTG1_vs_BB.
+- Postflop seconds per flop (1 thread, flops 0 and 50): SRP 18-396, 3bp 16-39, 4bp 1-6,
+  limp_STR_vs_BB ~2,000 (reached at 400bb; it was unreached in the final 200bb ranges).
+- Per round: non-limp spots ~26 core-h, limp ~56 core-h, preflop ~3 chunks x 2.2 h.
+  About 27 h wall per round, about 20 rounds (8 main + 3 variants x 4): ~550-600 h total,
+  about double the ~300 h plan. Asked the user; main loop started meanwhile (cheap spots run first).
