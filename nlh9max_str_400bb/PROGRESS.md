@@ -19,3 +19,10 @@
 - Per round: non-limp spots ~26 core-h, limp ~56 core-h, preflop ~3 chunks x 2.2 h.
   About 27 h wall per round, about 20 rounds (8 main + 3 variants x 4): ~550-600 h total,
   about double the ~300 h plan. Asked the user; main loop started meanwhile (cheap spots run first).
+
+## Decision (Dec 11, ~20:30 UTC)
+
+- The user chose option 1: no cuts, accept ~550-600 h for 400bb (every spot on all 100 flops in every
+  round, rake variants 4 rounds each).
+- Container restarts on Dec 11 (~11:35 and ~12:25 UTC) were caused by the session going idle; a
+  background watcher is now kept running at all times. Main loop relaunched 16:22 UTC (resumable).
