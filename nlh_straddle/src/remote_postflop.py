@@ -4,11 +4,11 @@ usage: python3 src/remote_postflop.py <ranges_dir> <out_dir> <flops> [spots] [jo
 
 With REMOTE_HELPERS=<n> (n >= 1) the flops are split into n+1 shares by flop index (index % (n+1)): this
 machine solves share 0, helper sessions running src/remote_worker.py <slot> solve shares 1..n. The job
-(ranges, config, settings; ~100 KB) and the helpers' finished solves travel as assets of a draft GitHub
-release (src/remote.py). Helpers upload their finished solves in parts every ~10 minutes; a share whose
+(ranges, config, settings; ~100 KB) and the helpers' finished solves travel through append-only git
+branches (src/remote.py). Helpers upload their finished solves in parts every ~10 minutes; a share whose
 helper has sent nothing for REMOTE_STALE_MIN minutes (default 45) is solved here after this machine's own
 share. At the end the plain run_postflop.py runs over everything (it skips finished solves, so it only
-fills gaps) and the job's assets are deleted. Without REMOTE_HELPERS this is run_postflop.py.
+fills gaps) and an end_<id> post tells the helpers the job is over. Without REMOTE_HELPERS this is run_postflop.py.
 A solve is the same deterministic program on the same inputs wherever it runs.
 """
 import hashlib
@@ -55,7 +55,7 @@ def main():
         json.dump(st, open(st_p, "w"))
 
     job_name = f"job_{jid}.tgz"
-    if job_name not in remote.assets() and len(st["done"]) < n:
+    if not st.get("posted"):
         tgz = os.path.join(st_dir, job_name)
         with tarfile.open(tgz, "w:gz") as t:
             t.add(rdir, "ranges")
@@ -64,11 +64,13 @@ def main():
             mp = os.path.join(st_dir, "meta.json")
             json.dump(meta, open(mp, "w"))
             t.add(mp, "meta.json")
-        remote.upload(tgz, job_name)
+        remote.post("jobs", tgz, job_name)
         os.remove(tgz)
+        st["posted"] = True
     now = time.time()
     for j in range(1, slots):
         st["seen"].setdefault(str(j), now)
+    st.setdefault("got", [])
     save()
     print(f"remote job {jid}: {slots} shares (this machine: share 0), helpers 1..{n}", flush=True)
 
@@ -85,28 +87,28 @@ def main():
             proc = None
             continue
         # collect the helpers' parts
-        try:
-            have = remote.assets()
-        except RuntimeError as e:
-            print(f"asset list failed: {e}", flush=True)
-            have = {}
-        for name in sorted(have):
-            if not name.startswith(f"res_{jid}_s"):
+        for j in range(1, slots):
+            s = str(j)
+            try:
+                posts = [x for x in remote.items(f"s{j}") if x["name"].startswith(f"res_{jid}_s{j}_")
+                         and x["sha"] not in st["got"]]
+            except RuntimeError as e:
+                print(f"reading channel s{j} failed: {e}", flush=True)
                 continue
-            j = name.split("_s")[1].split("_")[0]
-            p = os.path.join(st_dir, name)
-            remote.download(have[name], p)
-            with tarfile.open(p) as t:
-                members = [m for m in t.getmembers() if m.isfile() and not m.name.startswith(("/", ".."))
-                           and ".." not in m.name]
-                t.extractall(out, members=[m for m in members if m.name != "DONE"])
-                if any(m.name == "DONE" for m in members) and j not in st["done"]:
-                    st["done"].append(j)
-                    print(f"share {j}/{slots} done by its helper", flush=True)
-            os.remove(p)
-            remote.delete(name, have)
-            st["seen"][j] = time.time()
-            save()
+            for x in posts:
+                p = os.path.join(st_dir, x["name"])
+                remote.get(x, p)
+                with tarfile.open(p) as t:
+                    members = [m for m in t.getmembers() if m.isfile() and not m.name.startswith("/")
+                               and ".." not in m.name]
+                    t.extractall(out, members=[m for m in members if m.name != "DONE"])
+                    if any(m.name == "DONE" for m in members) and s not in st["done"]:
+                        st["done"].append(s)
+                        print(f"share {j}/{slots} done by its helper", flush=True)
+                os.remove(p)
+                st["got"].append(x["sha"])
+                st["seen"][s] = time.time()
+                save()
         # shares whose helper went quiet are solved here (finished solves are skipped)
         for j in range(1, slots):
             s = str(j)
@@ -124,12 +126,13 @@ def main():
     r = run_local(args).wait()
     if r != 0:
         sys.exit(f"gap fill failed ({r})")
-    have = remote.assets()
-    for name in list(have):
-        if name == job_name or name.startswith(f"res_{jid}_"):
-            remote.delete(name, have)
+    if not st.get("ended"):
+        e = os.path.join(st_dir, f"end_{jid}")
+        open(e, "w").write("ok\n")
+        remote.post("jobs", e, f"end_{jid}")
+        st["ended"] = True
+        save()
     print(f"remote job {jid} complete", flush=True)
-
 
 if __name__ == "__main__":
     main()
