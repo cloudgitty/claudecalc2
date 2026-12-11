@@ -15,8 +15,8 @@ import sys
 import numpy as np
 
 
-def restore(step):
-    src, dst = os.path.join("checkpoints", step), os.path.join("work2", step)
+def restore(step, src_root="checkpoints", dst_root="work2"):
+    src, dst = os.path.join(src_root, step), os.path.join(dst_root, step)
     os.makedirs(dst, exist_ok=True)
     tree = json.load(open(os.environ.get("NLH_TREE", "work2/tree.json")))["nodes"]
     for f in sorted(os.listdir(src)):

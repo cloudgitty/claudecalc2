@@ -248,11 +248,13 @@ def main():
                     shutil.copy(f"{d}/{f}", f"checkpoints/{TAG}_r{k}/")
             if os.path.exists(f"{d}/pf_start.json"):
                 shutil.copy(f"{d}/pf_start.json", f"checkpoints/{TAG}_r{k}/")
-            with open("PROGRESS3.md", "a") as f:
+            # variants may run on parallel helper sessions (src/handoff.py): one progress file each
+            prog = "PROGRESS3.md" if TAG == "p3" else f"PROGRESS3_{TAG}.md"
+            with open(prog, "a") as f:
                 f.write(f"- {TAG} round {k}: RFI {'/'.join(f'{x:.1f}' for x in w)}; largest move {move:.2f}; "
                         f"preflop {sum(h['iters'] for h in hist)} it (last chunk move {hist[-1]['move']:.2f}); "
                         f"|R raw - R used| median {raw_med:.3f}, p95 {raw_p95:.3f}\n")
-            sh("git add -A PROGRESS3.md >/dev/null 2>&1 || true")
+            sh(f"git add -A {prog} >/dev/null 2>&1 || true")
             commit(f"{name}: converging loop {TAG} round {k} (largest RFI move {move:.2f})")
             # keep only the last two rounds' solve files on disk
             old = f"work2/{TAG}_r{k - 2}/solves"
