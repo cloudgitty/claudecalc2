@@ -51,7 +51,13 @@ check("squeeze out of position (BB over CO open + BTN call)",
 check("4-bet BTN in position vs BB 3-bet", amt([("BTN", "r"), ("BB", "r")], "BTN", "r"), 75.0)
 check("4-bet CO out of position vs BTN 3-bet", round(amt([("CO", "r"), ("BTN", "r")], "CO", "r"), 2), 50.4)
 fa = cfg["fourbet_allin_frac"] * cfg["stack_bb"]
-check("4-bet over a 36bb squeeze turns all-in (>= 40% of stack)",
-      amt([("CO", "r"), ("BTN", "c"), ("BB", "r")], "CO", "a"), float(cfg["stack_bb"]))
+# CO is in position against BB postflop: 2.5x the 36bb squeeze = 90bb; all-in only when that reaches 40%
+# of the stack (200bb: 80bb), otherwise a plain 4-bet (400bb, 600bb: 160bb, 240bb)
+if cfg["fourbet_ip_x"] * 36.0 >= fa:
+    check("4-bet over a 36bb squeeze turns all-in (>= 40% of stack)",
+          amt([("CO", "r"), ("BTN", "c"), ("BB", "r")], "CO", "a"), float(cfg["stack_bb"]))
+else:
+    check("4-bet over a 36bb squeeze stays a raise (< 40% of stack)",
+          amt([("CO", "r"), ("BTN", "c"), ("BB", "r")], "CO", "r"), cfg["fourbet_ip_x"] * 36.0)
 print("test_tree.py:", "PASS" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)
