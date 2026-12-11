@@ -164,7 +164,9 @@ def check_structure(rep, s, s_norake):
     deff = {k: s[f"BB vs {k} open"]["call"] + s[f"BB vs {k} open"]["3-bet"] for k in ("BTN", "SB", "CO", "UTG1")}
     rep.check("BB defends widest against BTN and SB", min(deff["BTN"], deff["SB"]) > max(deff["CO"], deff["UTG1"]),
               ", ".join(f"vs {k} {v:.1f}" for k, v in deff.items()))
-    ip = s["ip_vs_open"]
+    # in-position responders to an open (cold, not having acted): BTN vs CO / UTG1, CO vs HJ, HJ vs UTG1
+    ip = s.get("ip_vs_open") or {k: s[k] for k in ("BTN vs CO open", "BTN vs UTG1 open", "CO vs HJ open", "HJ vs UTG1 open")
+                                 if k in s}
     ok = all(v["3-bet"] < v["call"] for v in ip.values())
     rep.check("in position: 3-bet range narrower than the call range", ok,
               "; ".join(f"{k}: 3-bet {v['3-bet']:.1f}, call {v['call']:.1f}" for k, v in ip.items()) +

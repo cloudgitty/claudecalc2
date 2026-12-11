@@ -62,7 +62,7 @@ def main():
            "same sizes and same iteration count; only the rake parameters differ.", ""]
     out.append("| Measure | " + " | ".join(L) + " |")
     out.append("| --- | " + " | ".join("---" for _ in L) + " |")
-    for s in SEATS:
+    for s in [x for x in S[L[0]]["rfi"]]:
         out.append(f"| RFI {s} | " + " | ".join(f"{S[l]['rfi'][s]:.1f}" for l in L) + " |")
     for s in SEATS:
         out.append(f"| limp {s} | " + " | ".join(f"{S[l]['limp'][s]:.1f}" for l in L) + " |")
@@ -75,10 +75,17 @@ def main():
     # postflop c-bet frequencies
     rows = []
     for label, p in runs:
+        # solves of the run: <prefix>_solves (old layout), else the solves folder next to the
+        # prefix (pipeline3 rounds: work2/<run>_rN/solves); the main run's delivered solves may be
+        # given with MAIN_SOLVES
         sd = p + "_solves"
+        if label == L[0] and os.environ.get("MAIN_SOLVES"):
+            sd = os.environ["MAIN_SOLVES"]
+        elif not os.path.isdir(sd):
+            sd = os.path.join(os.path.dirname(p) or ".", "solves")
         if not os.path.isdir(sd):
             continue
-        for spot in ("srp_BTN_vs_BB", "3bp_BTN_vs_BB"):
+        for spot in ("srp_BTN_vs_BB", "3bp_BTN_vs_BB", "srp_BTN_vs_STR", "3bp_BTN_vs_STR", "srp_CO_vs_BB"):
             for nm, idx in (("dry AcJc8d", DRY), ("wet 9c7c6d", WET)):
                 v = cbet(sd, spot, idx)
                 if v is not None:
@@ -99,7 +106,7 @@ def main():
     for l in L:
         r = S[l]["rfi"]
         tot = sum(r.values())
-        out.append(f"- {l}: sum of the {len(SEATS)} RFI widths {tot:.1f} points"
+        out.append(f"- {l}: sum of the {len(r)} RFI widths {tot:.1f} points"
                    f" ({SEATS[0]} {r[SEATS[0]]:.1f} ... BTN {r['BTN']:.1f}), SB limp {S[l]['limp']['SB']:.1f}")
     base, ctrl = L[0], L[1]
     d = [S[base]["rfi"][s] - S[ctrl]["rfi"][s] for s in SEATS]
