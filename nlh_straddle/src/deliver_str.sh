@@ -22,5 +22,5 @@ python3 $E/src/pack.py preflop $P . > $D/pack.log
 python3 $E/src/pack.py postflop $D/ranges $D/solves . >> $D/pack.log
 python3 $E/src/validate.py . $P $D/ranges $D/solves $R0 > $D/validate.log 2>&1 || true
 python3 $E/src/validate2.py validation.md > $D/validate2.log 2>&1 || true
-python3 $E/src/rake_report.py rake_report.md $P $R0 "cap 3bb=$C3" "rake 5%=$P5" > $D/rake_report.log 2>&1 || true
+MAIN_SOLVES=$D/solves python3 $E/src/rake_report.py rake_report.md $P $R0 "cap 3bb=$C3" "rake 5%=$P5" > $D/rake_report.log 2>&1 || true
 echo DELIVER_DONE >> $D/solves.log
