@@ -24,3 +24,10 @@
   cloud sessions cannot delete branches, so these branches and xfer600-test are to be deleted by hand
   after the run). The solves themselves are unchanged and deterministic: same program, same inputs.
   Preflop stays serial in this session.
+- 12 Dec ~01:20-01:37 UTC: all four cloud containers restarted once; work files survived, jobs were
+  re-launched and stage 3 resumed from its checkpoint (iteration 1,600). It ran faster after the restart.
+- Stage 3 done 12 Dec 05:19 UTC: 4,000 iterations, exploitability worst 0.761 bb/100 (SB), all other seats
+  <= 0.16 (STR 0.095). Sum EV -0.8033 bb (= -rake).
+- Step 4 (postflop throughput test, flops 0 and 50, all reached spots) started 05:19 UTC through the
+  helpers. Reached spots and SPRs: srp 10 HU spots SPR 37-44, limp_STR_vs_BB SPR 133, 3bp 6 spots SPR
+  9.1-14.7, 4bp SPR 3.4-5.3 (full list in the estimate below). Not reached: srp_CO_vs_BTN, limp_SB_vs_BB.
