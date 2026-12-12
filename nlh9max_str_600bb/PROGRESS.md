@@ -31,3 +31,22 @@
 - Step 4 (postflop throughput test, flops 0 and 50, all reached spots) started 05:19 UTC through the
   helpers. Reached spots and SPRs: srp 10 HU spots SPR 37-44, limp_STR_vs_BB SPR 133, 3bp 6 spots SPR
   9.1-14.7, 4bp SPR 3.4-5.3 (full list in the estimate below). Not reached: srp_CO_vs_BTN, limp_SB_vs_BB.
+
+## Time estimate (step 4, 12 Dec 06:15 UTC)
+
+- Step 4: 18 reached spots on flops 0 and 50, 05:19-06:15 UTC. Every solve reached the 0.5% target.
+  Seconds per solve (1 core), flop 0 / flop 50:
+  limp_STR_vs_BB 1823 / 3300 (SPR 133, the slow spot); srp_BTN_vs_STR 158 / 302; srp_CO_vs_STR 132 / 259;
+  srp_SB_vs_BB 81 / 145; srp_BTN_vs_BB 57 / 95; srp_CO_vs_BB 29 / 88; srp_HJ_vs_BB 24 / 76;
+  srp_UTG1_vs_BB 19 / 67; srp_UTG1_vs_BTN 33 / 64; srp_BTN_vs_SB 14 / 18; 3bp 6 spots 5-38 each;
+  4bp_CO_vs_BTN 5 / 10, 4bp_BTN_vs_BB 1.5 / 3. Peak memory 503 MB (limp).
+- Postflop per round: ~960 s for the 17 fast spots + ~2,560 s for the limped pot per flop, so ~98 CPU-h on
+  100 flops, ~6 h wall on the 16 cores of this session plus 3 helpers (allow 5-8 h: flop 50 was ~1.8x
+  slower than flop 0).
+- Preflop per round (this session only, 4 cores): 2-4 chunks of 1,000 iterations at ~1.65-2.2 h each,
+  typically ~6 h; the cap of 10 chunks would be ~19 h.
+- About 13 h per round. Rounds: up to 8 in the main loop + 3 rake variants x 4 = 20; plus the river
+  correction once (6 spots x 12 flops, ~4 h) and deliver_str.sh (final 100-flop pass and packing, ~8 h).
+- Estimate: ~275 h wall (~11.5 days), finishing about 23 Dec; ~1,500 CPU-h postflop (16 cores) plus
+  ~1,000 CPU-h preflop (4 cores). Bad case (long preflop chunks every round): ~400 h, about 29 Dec.
+  Both are before the user's deadline of 4 Jan.
