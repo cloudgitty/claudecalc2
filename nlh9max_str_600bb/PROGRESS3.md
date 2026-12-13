@@ -1,0 +1,1 @@
+- p3 round 1: RFI 11.2/13.8/17.0/20.8/26.3/35.0/41.0/74.1; largest move 58.28; preflop 9000 it (last chunk move 0.18); |R raw - R used| median 0.000, p95 0.000

@@ -92,9 +92,13 @@ def terminal_reach(prefix, work):
         if n["kind"] != "dec":
             continue
         for a, c in enumerate(n["children"]):
+            if tree[c]["kind"] not in ("dec", "flop"):
+                continue                  # only flop terminals are read later
             r = reach[i].copy()
             r[n["player"]] *= S[i][a]
             reach[c] = r
+        del reach[i]                      # a decision node's reach is only needed by its children
+        # (keeping every node's 9 x 169 float64 reach took ~11 GB on the 926k-node tree)
     return tree, reach
 
 

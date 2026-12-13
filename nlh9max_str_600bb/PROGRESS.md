@@ -50,3 +50,44 @@
 - Estimate: ~275 h wall (~11.5 days), finishing about 23 Dec; ~1,500 CPU-h postflop (16 cores) plus
   ~1,000 CPU-h preflop (4 cores). Bad case (long preflop chunks every round): ~400 h, about 29 Dec.
   Both are before the user's deadline of 4 Jan.
+
+## Main loop
+
+- Main loop (pipeline3, tag p3) started 12 Dec 09:41 UTC (the container restarted at 09:40, just before),
+  with the 3 helpers. work2/main.sh relaunches it after a restart.
+- Round 1 postflop: 17 fast spots on 100 flops 09:41-11:36 (1.9 h); limp_STR_vs_BB on 100 flops
+  11:36-17:35 (6 h; helper 1 runs ~40% slower than the others and finishes last). R fitted on 17 spots.
+- Round 1 preflop: chunk moves 99 / 2.31 / 1.10 / 0.69 / 0.47 / 0.27 / 0.23 / 0.24 (RFI points), 1.6 h
+  per chunk; the moves have flattened at ~0.23 (a slow steady drift, UTG2/LJ +0.1-0.2 a chunk), above
+  the 0.2 tolerance, so the round runs to the 10-chunk cap (~09:45 13 Dec): ~24 h for round 1 against
+  the 13 h estimated. Worst exploitability 1.9 bb/100 at 11,000 iterations (5,000 + 6 chunks).
+- Revised: if later rounds also hit the cap, ~24 h a round; with the main loop stopping after ~4-5
+  rounds that is ~430 h in all (~2 Jan), up to ~500 h if it needs all 8 rounds. Over the 410 h
+  limit (estimate + 50%): asked the user.
+- Round 2 (12-13 Dec): 15 spots reached (BB never flats a BTN open, nobody flats CO/UTG1 opens, SB
+  never limp-calls). Postflop 1.5 h (limped pot now ~7 min a flop). limp_STR_vs_BB hits the 1,000-
+  iteration solver cap on part of its flops: 21/100 flops above 0.5% in round 1 (max 0.69%), 47/100 in
+  round 2 (max 1.24%); all other spots reach 0.5% on every flop.
+- River correction (round 2, 12 flops): 4 spots reached of the 6 configured (srp_BTN_vs_BB and
+  srp_CO_vs_BTN not reached). srp_BTN_vs_STR river solves need 6-11 GB, over river_mem_mb 6000: re-run on
+  the helpers with 12 GB (work2/river_fix.sh), the correction recomputed with it (corr_partial.json is the
+  first, 3-spot version used by round 2's preflop; rounds 3+ use corr.json). Flops 8 and 16 of that spot
+  are still missing (this session's share; they do not fit next to the preflop solve), so it has 10 of
+  12 flops. All its river solves stop at river_maxit 400 at 1.2-3.3% exploitability; the 3bp spots
+  reach 0.4-2.4%.
+- 13 Dec 12:56: rmodel.py was OOM-killed (reach of all 926k nodes in float64, ~11 GB). Fixed (only
+  flop-terminal reach is kept; round 1's rfile reproduced byte for byte; peak 3.1 GB); loop restarted.
+
+### 13 Dec, 17:30 UTC: user decisions on run time and accuracy
+- **Preflop stopping rule (option 3):** the main high-rake run keeps a chunk move of 0.2 or less; the rake
+  variants (rake0, cap3, pct5) stop at 0.3. `pipeline3.py` reads `PF_TOL` from the environment (default 0.2);
+  `chain_str.sh` passes 0.3 to the variants (restarted; it was only waiting).
+- **Postflop iteration cap 2,000 from round 3 on** (was 1,000): `postflop_maxit` in `work2/config2.json`, applied
+  by `remote_postflop.py` to every turn-end job that sets no `MAXIT`. Solves that reach 0.5% stop early, so only the
+  limped pot's slow flops use the extra iterations.
+- **River re-run of srp_BTN_vs_STR:** all 12 river flops at 1,000 iterations (was 400, and flops 8 and 16 were
+  missing), all on the helpers with 12 GB (`work2/river_rerun.sh`). The new `corr.json` is used from the next R model
+  step after it finishes; the 400-iteration files are kept as `river_400it/` and `corr_400it.json`.
+- `remote_postflop.py`: a helper still busy with an earlier job counts as alive (any new post on its channel), so a
+  queued job waits for it instead of moving its share to this machine after 45 minutes; `REMOTE_NO_GAPFILL=1`
+  skips the local gap fill (for solves too big to run here).

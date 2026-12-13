@@ -38,7 +38,8 @@ import pipeline2 as p2  # noqa: E402
 from pipeline2 import BIN, done, keep, log, py, sh, widths, commit  # noqa: E402
 from rmodel import read_rfile_full, write_rfile  # noqa: E402
 
-CHUNK, PF_MIN, PF_TOL = 1000, 2000, 0.2
+CHUNK, PF_MIN = 1000, 2000
+PF_TOL = float(os.environ.get("PF_TOL", "0.2"))   # chunk move that ends a preflop solve
 # rake variants (control and sensitivity, lesson 5) run through this same loop: P3_TAG names the run
 # (folders work2/<tag>_r<k>/), RAKE_PCT / RAKE_CAP its rake (postflop solves read them from the
 # environment; the R model from the variant's config copy; the preflop solver from its arguments)
