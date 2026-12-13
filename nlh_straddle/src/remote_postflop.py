@@ -34,6 +34,14 @@ def run_local(args, share=None):
 
 def main():
     args = sys.argv[1:]
+    # iteration cap of the turn-end solves from the config (postflop_maxit), unless MAXIT is set (river solves)
+    if not os.environ.get("MAXIT") and os.environ.get("RIVER") != "1":
+        try:
+            mx = json.load(open(os.environ.get("NLH_CONFIG", "config.json"))).get("postflop_maxit")
+        except (OSError, ValueError):
+            mx = None
+        if mx:
+            os.environ["MAXIT"] = str(mx)
     n = int(os.environ.get("REMOTE_HELPERS", "0") or 0)
     if n < 1:
         sys.exit(run_local(args).wait())
@@ -90,11 +98,17 @@ def main():
         for j in range(1, slots):
             s = str(j)
             try:
-                posts = [x for x in remote.items(f"s{j}") if x["name"].startswith(f"res_{jid}_s{j}_")
-                         and x["sha"] not in st["got"]]
+                allp = remote.items(f"s{j}")
             except RuntimeError as e:
                 print(f"reading channel s{j} failed: {e}", flush=True)
                 continue
+            # a helper still busy with an earlier job posts that job's parts: it is alive, not stale
+            known = st.setdefault("any", {}).get(s)
+            st["any"][s] = len(allp)
+            if known is not None and len(allp) > known:
+                st["seen"][s] = time.time()
+                save()
+            posts = [x for x in allp if x["name"].startswith(f"res_{jid}_s{j}_") and x["sha"] not in st["got"]]
             for x in posts:
                 p = os.path.join(st_dir, x["name"])
                 remote.get(x, p)
@@ -122,8 +136,9 @@ def main():
         if proc is None and not queue and finished:
             break
         time.sleep(60)
-    # fill any gap (a no-op when every share arrived complete)
-    r = run_local(args).wait()
+    # fill any gap (a no-op when every share arrived complete); REMOTE_NO_GAPFILL=1 skips it (solves too
+    # big to run next to the preflop solver on this machine)
+    r = 0 if os.environ.get("REMOTE_NO_GAPFILL") == "1" else run_local(args).wait()
     if r != 0:
         sys.exit(f"gap fill failed ({r})")
     if not st.get("ended"):

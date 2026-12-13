@@ -11,7 +11,8 @@ while [ ! -f work2/p3_last.txt ]; do sleep 60; done
 S=$(dirname "$(cut -d' ' -f1 work2/p3_last.txt)")
 run() {  # tag pct cap
   [ -f work2/$1_last.txt ] && return 0
-  P3_TAG=$1 RAKE_PCT=$2 RAKE_CAP=$3 python3 $E/src/pipeline3.py $S none $VR >> work2/$1.out 2>&1
+  # the user chose a looser preflop stopping rule for the rake variants (0.3; main run 0.2)
+  PF_TOL=${VARIANT_PF_TOL:-0.3} P3_TAG=$1 RAKE_PCT=$2 RAKE_CAP=$3 python3 $E/src/pipeline3.py $S none $VR >> work2/$1.out 2>&1
 }
 run rake0 0 0
 run cap3 0.10 3

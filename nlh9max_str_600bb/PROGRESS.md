@@ -77,3 +77,17 @@
   reach 0.4-2.4%.
 - 13 Dec 12:56: rmodel.py was OOM-killed (reach of all 926k nodes in float64, ~11 GB). Fixed (only
   flop-terminal reach is kept; round 1's rfile reproduced byte for byte; peak 3.1 GB); loop restarted.
+
+### 13 Dec, 17:30 UTC: user decisions on run time and accuracy
+- **Preflop stopping rule (option 3):** the main high-rake run keeps a chunk move of 0.2 or less; the rake
+  variants (rake0, cap3, pct5) stop at 0.3. `pipeline3.py` reads `PF_TOL` from the environment (default 0.2);
+  `chain_str.sh` passes 0.3 to the variants (restarted; it was only waiting).
+- **Postflop iteration cap 2,000 from round 3 on** (was 1,000): `postflop_maxit` in `work2/config2.json`, applied
+  by `remote_postflop.py` to every turn-end job that sets no `MAXIT`. Solves that reach 0.5% stop early, so only the
+  limped pot's slow flops use the extra iterations.
+- **River re-run of srp_BTN_vs_STR:** all 12 river flops at 1,000 iterations (was 400, and flops 8 and 16 were
+  missing), all on the helpers with 12 GB (`work2/river_rerun.sh`). The new `corr.json` is used from the next R model
+  step after it finishes; the 400-iteration files are kept as `river_400it/` and `corr_400it.json`.
+- `remote_postflop.py`: a helper still busy with an earlier job counts as alive (any new post on its channel), so a
+  queued job waits for it instead of moving its share to this machine after 45 minutes; `REMOTE_NO_GAPFILL=1`
+  skips the local gap fill (for solves too big to run here).
