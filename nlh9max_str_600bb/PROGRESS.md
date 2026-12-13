@@ -64,3 +64,16 @@
 - Revised: if later rounds also hit the cap, ~24 h a round; with the main loop stopping after ~4-5
   rounds that is ~430 h in all (~2 Jan), up to ~500 h if it needs all 8 rounds. Over the 410 h
   limit (estimate + 50%): asked the user.
+- Round 2 (12-13 Dec): 15 spots reached (BB never flats a BTN open, nobody flats CO/UTG1 opens, SB
+  never limp-calls). Postflop 1.5 h (limped pot now ~7 min a flop). limp_STR_vs_BB hits the 1,000-
+  iteration solver cap on part of its flops: 21/100 flops above 0.5% in round 1 (max 0.69%), 47/100 in
+  round 2 (max 1.24%); all other spots reach 0.5% on every flop.
+- River correction (round 2, 12 flops): 4 spots reached of the 6 configured (srp_BTN_vs_BB and
+  srp_CO_vs_BTN not reached). srp_BTN_vs_STR river solves need 6-11 GB, over river_mem_mb 6000: re-run on
+  the helpers with 12 GB (work2/river_fix.sh), the correction recomputed with it (corr_partial.json is the
+  first, 3-spot version used by round 2's preflop; rounds 3+ use corr.json). Flops 8 and 16 of that spot
+  are still missing (this session's share; they do not fit next to the preflop solve), so it has 10 of
+  12 flops. All its river solves stop at river_maxit 400 at 1.2-3.3% exploitability; the 3bp spots
+  reach 0.4-2.4%.
+- 13 Dec 12:56: rmodel.py was OOM-killed (reach of all 926k nodes in float64, ~11 GB). Fixed (only
+  flop-terminal reach is kept; round 1's rfile reproduced byte for byte; peak 3.1 GB); loop restarted.
