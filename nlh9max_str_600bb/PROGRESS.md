@@ -50,3 +50,17 @@
 - Estimate: ~275 h wall (~11.5 days), finishing about 23 Dec; ~1,500 CPU-h postflop (16 cores) plus
   ~1,000 CPU-h preflop (4 cores). Bad case (long preflop chunks every round): ~400 h, about 29 Dec.
   Both are before the user's deadline of 4 Jan.
+
+## Main loop
+
+- Main loop (pipeline3, tag p3) started 12 Dec 09:41 UTC (the container restarted at 09:40, just before),
+  with the 3 helpers. work2/main.sh relaunches it after a restart.
+- Round 1 postflop: 17 fast spots on 100 flops 09:41-11:36 (1.9 h); limp_STR_vs_BB on 100 flops
+  11:36-17:35 (6 h; helper 1 runs ~40% slower than the others and finishes last). R fitted on 17 spots.
+- Round 1 preflop: chunk moves 99 / 2.31 / 1.10 / 0.69 / 0.47 / 0.27 / 0.23 / 0.24 (RFI points), 1.6 h
+  per chunk; the moves have flattened at ~0.23 (a slow steady drift, UTG2/LJ +0.1-0.2 a chunk), above
+  the 0.2 tolerance, so the round runs to the 10-chunk cap (~09:45 13 Dec): ~24 h for round 1 against
+  the 13 h estimated. Worst exploitability 1.9 bb/100 at 11,000 iterations (5,000 + 6 chunks).
+- Revised: if later rounds also hit the cap, ~24 h a round; with the main loop stopping after ~4-5
+  rounds that is ~430 h in all (~2 Jan), up to ~500 h if it needs all 8 rounds. Over the 410 h
+  limit (estimate + 50%): asked the user.
