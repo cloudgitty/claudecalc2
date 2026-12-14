@@ -91,3 +91,13 @@
 - `remote_postflop.py`: a helper still busy with an earlier job counts as alive (any new post on its channel), so a
   queued job waits for it instead of moving its share to this machine after 45 minutes; `REMOTE_NO_GAPFILL=1`
   skips the local gap fill (for solves too big to run here).
+
+### 14 Dec, 00:00 UTC: river re-run of srp_BTN_vs_STR done
+- 12 of 12 flops (8 and 16 added). Three solves (flops 0, 75, 91) ran in full memory and reached 0.5% in 660-940
+  iterations; nine needed the solver's compact (memory-saving) mode and stopped at the 1,000 cap at 2.0-3.3%, about
+  where the 400-iteration solves stood: in compact mode more iterations hardly help.
+- New correction: STR (out of position) 0.912, realised share 0.399 -> 0.360; BTN 1.096, 0.427 -> 0.455 (was 0.928 and
+  1.052 on 10 flops at 400 iterations). The other three spots are unchanged. Used from round 3's R model on;
+  the old one is kept as `checkpoints/river/corr_400it.json`.
+- Round 2 preflop: chunk moves 0.29 / 0.27 / 0.34 / 0.66 / 0.41 (BTN open 70.7% -> 72.1%); likely stops at the
+  10-chunk cap (23,000 iterations) around 06:00 UTC.
