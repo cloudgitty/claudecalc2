@@ -115,3 +115,9 @@
 - Preflop stopped after 3 chunks (24,000 iterations), last chunk move 0.16. RFI 12.3/12.9/16.8/21.3/25.7/37.9/41.2/72.2;
   largest move from round 2 2.62 (CO 35.3 -> 37.9, with the new river correction), so not yet stable.
 - Round 3 took 7.75 h, well under the ~16 h assumed in the estimate.
+
+### 14 Dec, 18:59 UTC: round 4 done
+- Postflop pass ~2 h (10:01-12:08); 1 solve above 0.5% (0.80%). Preflop 4 chunks (28,000 iterations), last move 0.13.
+- RFI 11.1/13.0/16.3/20.9/25.6/39.0/41.3/70.0; largest move from round 3 2.21 (SB 72.2 -> 70.0; CO +1.1, STR -1.2).
+  Round moves so far 58.3 / 1.87 / 2.62 / 2.21: not yet shrinking; the loop stops at 8 rounds at the latest.
+- Round 4 took 9 h.
