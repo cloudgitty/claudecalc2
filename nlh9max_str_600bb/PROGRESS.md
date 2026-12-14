@@ -109,3 +109,9 @@
 - Estimate of the rest: main loop 3-6 more rounds at ~16 h (2-3 h postflop with the 2,000 cap, 6-10 preflop
   chunks of 1.7 h) = 50-95 h; rake variants 12 rounds at ~10-14 h (preflop stop 0.3) = 120-170 h; delivery ~5 h.
   Total ~215-310 h, finishing about 21-26 Dec: inside the 410 h limit and before 4 Jan.
+
+### 14 Dec, 10:01 UTC: round 3 done
+- Postflop pass 2.5 h (02:16-04:47); 2 of 1,500 solves above 0.5% (max 0.60%), the 2,000 cap used by a few limp flops.
+- Preflop stopped after 3 chunks (24,000 iterations), last chunk move 0.16. RFI 12.3/12.9/16.8/21.3/25.7/37.9/41.2/72.2;
+  largest move from round 2 2.62 (CO 35.3 -> 37.9, with the new river correction), so not yet stable.
+- Round 3 took 7.75 h, well under the ~16 h assumed in the estimate.
