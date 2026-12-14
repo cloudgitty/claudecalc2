@@ -101,3 +101,11 @@
   the old one is kept as `checkpoints/river/corr_400it.json`.
 - Round 2 preflop: chunk moves 0.29 / 0.27 / 0.34 / 0.66 / 0.41 (BTN open 70.7% -> 72.1%); likely stops at the
   10-chunk cap (23,000 iterations) around 06:00 UTC.
+
+### 14 Dec, 02:16 UTC: round 2 done, revised estimate
+- Round 2 preflop stopped after 8 chunks (21,000 iterations), last chunk move 0.12. RFI
+  12.3/12.9/16.7/20.9/27.2/35.3/39.5/72.2; largest move from round 1 1.87 (BTN), so not yet stable.
+- Round 2 took ~18 h (incl. the river step and the rmodel crash). Elapsed since the main loop started: ~41 h.
+- Estimate of the rest: main loop 3-6 more rounds at ~16 h (2-3 h postflop with the 2,000 cap, 6-10 preflop
+  chunks of 1.7 h) = 50-95 h; rake variants 12 rounds at ~10-14 h (preflop stop 0.3) = 120-170 h; delivery ~5 h.
+  Total ~215-310 h, finishing about 21-26 Dec: inside the 410 h limit and before 4 Jan.
