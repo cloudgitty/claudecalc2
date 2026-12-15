@@ -83,6 +83,10 @@ def preflop_converged(d, rfile, warm_state):
                 json.dump({"start": last_iter(pre) - CHUNK}, open(f"{d}/pf_start.json", "w"))
         else:
             # later chunks (or a resume after a crash): continue from <pre>.state to an absolute count
+            if not os.path.exists(f"{d}/pf_start.json"):
+                # a restart during the first chunk: <pre>.state holds a mid-chunk checkpoint and the
+                # start was never recorded; warm starts begin on a CHUNK boundary, so round down
+                json.dump({"start": last_iter(pre) // CHUNK * CHUNK}, open(f"{d}/pf_start.json", "w"))
             base = json.load(open(f"{d}/pf_start.json"))["start"]
             sh(f"{BIN}/preflop work2 {base + n_done + CHUNK} {pre} {rfile} 4{RK_ARGS}")
         w = report(pre, f"{d}/chunk{len(hist) + 1}.json")
