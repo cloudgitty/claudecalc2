@@ -132,3 +132,9 @@
   limp_STR_vs_BB, 3bp_HJ_vs_CO; limp_SB_vs_BB is 3-way). In each the caller has no flat-call combos. To check for the report.
 - Round 5 took 14.3 h. Elapsed 84 h. Likely total ~295 h (about 24 Dec); worst case (every remaining preflop solve
   at the 10-chunk cap) ~445 h, over the 410 h limit: the user will be asked if the variants trend that way.
+
+### 15 Dec, 15:14 UTC: round 6 done
+- Postflop pass 1.3 h (09:19-10:36): limp_STR_vs_BB is no longer reached (BB range empty), so its slow job solved nothing.
+- Preflop 2 chunks (36,000 iterations), last move 0.18. RFI 10.6/13.0/15.9/20.3/24.8/37.8/38.3/64.2;
+  largest move from round 5 1.46 (SB 65.7 -> 64.2). Round moves 58.3 / 1.87 / 2.62 / 2.21 / 4.32 / 1.46.
+- Round 6 took 6 h. Elapsed 90 h.
