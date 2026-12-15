@@ -121,3 +121,14 @@
 - RFI 11.1/13.0/16.3/20.9/25.6/39.0/41.3/70.0; largest move from round 3 2.21 (SB 72.2 -> 70.0; CO +1.1, STR -1.2).
   Round moves so far 58.3 / 1.87 / 2.62 / 2.21: not yet shrinking; the loop stops at 8 rounds at the latest.
 - Round 4 took 9 h.
+
+### 15 Dec, 09:19 UTC: round 5 done
+- Postflop pass ~2.25 h (18:59-21:14). Preflop 6 chunks (34,000 iterations), moves 99 / 0.74 / 0.28 / 0.27 / 0.25 / 0.17.
+  All four containers restarted at least once overnight (this one at ~00:31, during chunk 3); resumed from the saved
+  chunk, nothing lost. Chunks took ~2.1 h after the restart (1.7 h before).
+- RFI 10.6/13.3/16.1/20.5/25.1/38.4/38.8/65.7; largest move from round 4 4.32 (SB 70.0 -> 65.7; BTN -2.5).
+  Round moves 58.3 / 1.87 / 2.62 / 2.21 / 4.32: not shrinking; SB RFI has fallen 72.2 -> 70.0 -> 65.7 in two rounds.
+- Round 6 spots: 8 not reached heads-up (srp_BTN_vs_BB, srp_BTN_vs_SB, srp_CO_vs_BTN, srp_SB_vs_BB, srp_UTG1_vs_BTN,
+  limp_STR_vs_BB, 3bp_HJ_vs_CO; limp_SB_vs_BB is 3-way). In each the caller has no flat-call combos. To check for the report.
+- Round 5 took 14.3 h. Elapsed 84 h. Likely total ~295 h (about 24 Dec); worst case (every remaining preflop solve
+  at the 10-chunk cap) ~445 h, over the 410 h limit: the user will be asked if the variants trend that way.
