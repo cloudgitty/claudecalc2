@@ -138,3 +138,20 @@
 - Preflop 2 chunks (36,000 iterations), last move 0.18. RFI 10.6/13.0/15.9/20.3/24.8/37.8/38.3/64.2;
   largest move from round 5 1.46 (SB 65.7 -> 64.2). Round moves 58.3 / 1.87 / 2.62 / 2.21 / 4.32 / 1.46.
 - Round 6 took 6 h. Elapsed 90 h.
+
+### 16 Dec, 00:51 UTC: round 7 done
+- Postflop pass 1.1 h (15:15-16:21); 3bp_SB_vs_BB newly unreached (8 heads-up spots skipped, plus 3-way limp_SB_vs_BB).
+- Preflop 4 chunks (40,000 iterations), moves 99 / 0.57 / 0.28 / 0.12. RFI 10.4/13.0/16.0/20.1/24.7/39.6/37.5/63.3;
+  largest move from round 6 1.74 (CO 37.8 -> 39.6; BTN -0.8, SB -0.9). Round moves 58.3 / 1.87 / 2.62 / 2.21 / 4.32 / 1.46 / 1.74.
+- Round 7 took 9.6 h. Elapsed 99 h. Round 8 is the last main round (cap); then the rake variants.
+
+### 16 Dec, 07:13 UTC: round 8 done, main loop ended at the round cap
+- Postflop pass 0.9 h (00:51-01:54; three of the four containers restarted mid-pass at ~01:13 and resumed).
+  Two srp_UTG1_vs_BB solves (QcTc2d, QcTc7d) hit the 2,000 cap at ~5% for one player (BB range ~2 combos); all others <= 0.5%.
+- Preflop 3 chunks (43,000 iterations), moves 99 / 0.80 / 0.11 (this container restarted at ~05:30, between chunks).
+  RFI 10.7/12.9/16.0/20.1/24.7/39.1/36.7/62.0; largest move from round 7 1.31 (SB 63.3 -> 62.0).
+- Round moves 58.3 / 1.87 / 2.62 / 2.21 / 4.32 / 1.46 / 1.74 / 1.31: the stability test (2 rounds <= 0.5) was not met;
+  the loop stopped at the 8-round cap and work2/p3_r8/pre is the main result. The report will say so.
+- Round 8 took 6.4 h. Main loop 12 Dec 09:41 - 16 Dec 07:13 (93.5 h); elapsed since the start 105.7 h.
+- Deleted the preflop solver state of rounds 1-6 (~18 GB); their fits stay (they are pooled). Disk 30%.
+- Rake variants (rake0, cap3, pct5; 4 rounds each, preflop stop 0.3) started 07:13 by chain_str.sh.
