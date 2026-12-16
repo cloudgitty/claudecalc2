@@ -155,3 +155,8 @@
 - Round 8 took 6.4 h. Main loop 12 Dec 09:41 - 16 Dec 07:13 (93.5 h); elapsed since the start 105.7 h.
 - Deleted the preflop solver state of rounds 1-6 (~18 GB); their fits stay (they are pooled). Disk 30%.
 - Rake variants (rake0, cap3, pct5; 4 rounds each, preflop stop 0.3) started 07:13 by chain_str.sh.
+
+### 16 Dec, 16:21 UTC: rake0 round 1 done
+- Postflop 1.3 h (07:13-08:31), then preflop 4 chunks from the p3_r8 state (47,000 iterations), moves 99 / 1.42 / 0.33 / 0.16.
+- RFI 8.0/9.4/11.5/16.4/19.9/38.4/30.5/52.3 (raked main result 10.7/12.9/16.0/20.1/24.7/39.1/36.7/62.0):
+  every position opens tighter without rake; largest move 9.65 (STR). Round took 9.1 h. Elapsed 114.8 h.
