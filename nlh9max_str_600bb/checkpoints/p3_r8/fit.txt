@@ -1,0 +1,20 @@
+srp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 524.69)
+srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 524.69)
+srp_BTN_vs_STR   flops 100 rho 0.183 (rake 2.47bb) OOP STR R 0.871 share 0.351 IP BTN R 1.095 share 0.466 | buckets OOP ['0.93', '0.83', '0.77', '0.89', '0.92'] IP ['1.11', '1.03', '0.95', '1.07', '1.32'] | fit rmse 0.051/0.075 maxexpl 0.50%
+srp_CO_vs_BTN: skipped (a range has under 1 combo: 327.52 / 0.00)
+srp_CO_vs_BB: skipped (a range has under 1 combo: 0.80 / 327.52)
+srp_CO_vs_STR    flops 100 rho 0.183 (rake 2.47bb) OOP STR R 0.827 share 0.344 IP CO R 1.140 share 0.473 | buckets OOP ['0.85', '0.85', '0.78', '0.85', '0.79'] IP ['1.11', '1.11', '1.01', '1.07', '1.42'] | fit rmse 0.053/0.076 maxexpl 0.50%
+srp_HJ_vs_BB     flops 100 rho 0.166 (rake 2.41bb) OOP BB R 0.730 share 0.427 IP HJ R 1.194 share 0.407 | buckets OOP ['0.76', '1.11', '0.66', 'nan', 'nan'] IP ['0.92', '1.22', '1.10', '1.13', '1.70'] | fit rmse 0.000/0.123 maxexpl 0.50%
+srp_UTG1_vs_BB   flops 100 rho 0.144 (rake 2.08bb) OOP BB R 0.447 share 0.293 IP UTG1 R 2.069 share 0.563 | buckets OOP ['0.45', 'nan', 'nan', 'nan', 'nan'] IP ['3.12', '2.23', '1.43', '1.40', '2.11'] | fit rmse 0.000/0.115 maxexpl 5.50%
+srp_SB_vs_BB: skipped (a range has under 1 combo: 497.36 / 0.00)
+srp_UTG1_vs_BTN: skipped (a range has under 1 combo: 137.92 / 0.00)
+limp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 0.00)
+limp_STR_vs_BB: skipped (a range has under 1 combo: 0.00 / 687.59)
+3bp_BTN_vs_BB    flops 100 rho 0.081 (rake 5.09bb) OOP BB R 1.093 share 0.559 IP BTN R 0.792 share 0.360 | buckets OOP ['1.16', '0.97', '1.01', '1.03', '1.31'] IP ['1.12', '0.55', 'nan', '0.79', '1.35'] | fit rmse 0.054/0.057 maxexpl 0.50%
+3bp_BTN_vs_STR   flops 100 rho 0.079 (rake 4.83bb) OOP STR R 0.937 share 0.485 IP BTN R 0.984 share 0.437 | buckets OOP ['0.83', '0.83', '0.72', '0.93', '1.43'] IP ['0.97', '1.08', '0.75', '0.98', '1.13'] | fit rmse 0.083/0.075 maxexpl 0.50%
+3bp_CO_vs_BTN    flops 100 rho 0.107 (rake 4.23bb) OOP CO R 0.573 share 0.254 IP BTN R 1.343 share 0.639 | buckets OOP ['0.65', 'nan', '0.52', 'nan', 'nan'] IP ['1.45', '1.48', '1.25', '1.16', '1.34'] | fit rmse 0.048/0.060 maxexpl 0.50%
+3bp_HJ_vs_CO: skipped (a range has under 1 combo: 0.00 / 113.18)
+3bp_UTG1_vs_BB   flops 100 rho 0.058 (rake 3.65bb) OOP BB R 1.297 share 0.530 IP UTG1 R 0.642 share 0.412 | buckets OOP ['1.23', '1.01', '1.08', '1.13', '2.10'] IP ['1.05', '0.48', 'nan', 'nan', 'nan'] | fit rmse 0.111/0.000 maxexpl 0.50%
+3bp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 218.84)
+4bp_BTN_vs_BB    flops 100 rho 0.036 (rake 5.48bb) OOP BB R 0.798 share 0.345 IP BTN R 1.108 share 0.619 | buckets OOP ['0.75', '0.93', '0.79', '0.68', '0.92'] IP ['1.14', '0.98', '0.92', '1.10', '1.38'] | fit rmse 0.021/0.068 maxexpl 0.50%
+4bp_CO_vs_BTN    flops 100 rho 0.048 (rake 4.99bb) OOP CO R 0.941 share 0.554 IP BTN R 0.994 share 0.398 | buckets OOP ['0.82', '0.79', '0.84', '0.99', '1.39'] IP ['0.88', '0.95', '1.03', '0.93', '1.21'] | fit rmse 0.053/0.069 maxexpl 0.50%
