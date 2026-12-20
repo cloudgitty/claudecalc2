@@ -1,0 +1,443 @@
+{
+ "srp_BTN_vs_BB": {
+  "node": 2288,
+  "oop": "BB",
+  "ip": "BTN",
+  "pot": 14.5,
+  "stack": 394.0,
+  "spr": 27.17241379310345,
+  "donk": 1,
+  "aggressor": "BTN",
+  "pot_type": "srp",
+  "oop_combos": 0.0,
+  "ip_combos": 405.7764892578125,
+  "trimmed_mass": [
+   1.0,
+   0.009057086337353804
+  ],
+  "live": [
+   0,
+   546
+  ],
+  "status": "flop"
+ },
+ "srp_BTN_vs_SB": {
+  "node": 2400,
+  "oop": "SB",
+  "ip": "BTN",
+  "pot": 15.0,
+  "stack": 394.0,
+  "spr": 26.266666666666666,
+  "donk": 1,
+  "aggressor": "BTN",
+  "pot_type": "srp",
+  "oop_combos": 0.6442895531654358,
+  "ip_combos": 405.7764892578125,
+  "trimmed_mass": [
+   0.21330272182826826,
+   0.009057086337353804
+  ],
+  "live": [
+   12,
+   546
+  ],
+  "status": "flop"
+ },
+ "srp_BTN_vs_STR": {
+  "node": 2277,
+  "oop": "STR",
+  "ip": "BTN",
+  "pot": 13.5,
+  "stack": 394.0,
+  "spr": 29.185185185185187,
+  "donk": 1,
+  "aggressor": "BTN",
+  "pot_type": "srp",
+  "oop_combos": 167.60353088378906,
+  "ip_combos": 405.7764892578125,
+  "trimmed_mass": [
+   0.006879971559828779,
+   0.009057086337353804
+  ],
+  "live": [
+   290,
+   546
+  ],
+  "status": "flop"
+ },
+ "srp_CO_vs_BTN": {
+  "node": 11883,
+  "oop": "CO",
+  "ip": "BTN",
+  "pot": 15.5,
+  "stack": 394.0,
+  "spr": 25.419354838709676,
+  "donk": 0,
+  "aggressor": "CO",
+  "pot_type": "srp",
+  "oop_combos": 294.79803466796875,
+  "ip_combos": 0.0,
+  "trimmed_mass": [
+   0.0205589265107905,
+   1.0
+  ],
+  "live": [
+   570,
+   0
+  ],
+  "status": "flop"
+ },
+ "srp_CO_vs_BB": {
+  "node": 11167,
+  "oop": "BB",
+  "ip": "CO",
+  "pot": 14.5,
+  "stack": 394.0,
+  "spr": 27.17241379310345,
+  "donk": 1,
+  "aggressor": "CO",
+  "pot_type": "srp",
+  "oop_combos": 41.34895324707031,
+  "ip_combos": 294.79803466796875,
+  "trimmed_mass": [
+   0.014704047564018219,
+   0.0205589265107905
+  ],
+  "live": [
+   44,
+   570
+  ],
+  "status": "flop"
+ },
+ "srp_CO_vs_STR": {
+  "node": 11156,
+  "oop": "STR",
+  "ip": "CO",
+  "pot": 13.5,
+  "stack": 394.0,
+  "spr": 29.185185185185187,
+  "donk": 1,
+  "aggressor": "CO",
+  "pot_type": "srp",
+  "oop_combos": 108.60124206542969,
+  "ip_combos": 294.79803466796875,
+  "trimmed_mass": [
+   0.009959447890156792,
+   0.0205589265107905
+  ],
+  "live": [
+   168,
+   570
+  ],
+  "status": "flop"
+ },
+ "srp_HJ_vs_BB": {
+  "node": 41448,
+  "oop": "BB",
+  "ip": "HJ",
+  "pot": 14.5,
+  "stack": 394.0,
+  "spr": 27.17241379310345,
+  "donk": 1,
+  "aggressor": "HJ",
+  "pot_type": "srp",
+  "oop_combos": 4.788043022155762,
+  "ip_combos": 259.0474853515625,
+  "trimmed_mass": [
+   0.0724804959941574,
+   0.0
+  ],
+  "live": [
+   18,
+   1326
+  ],
+  "status": "flop"
+ },
+ "srp_UTG1_vs_BB": {
+  "node": 837043,
+  "oop": "BB",
+  "ip": "UTG1",
+  "pot": 14.5,
+  "stack": 394.0,
+  "spr": 27.17241379310345,
+  "donk": 1,
+  "aggressor": "UTG1",
+  "pot_type": "srp",
+  "oop_combos": 18.2803955078125,
+  "ip_combos": 134.61331176757812,
+  "trimmed_mass": [
+   0.046216025872191424,
+   0.049947017639950464
+  ],
+  "live": [
+   28,
+   318
+  ],
+  "status": "flop"
+ },
+ "srp_SB_vs_BB": {
+  "node": 314,
+  "oop": "SB",
+  "ip": "BB",
+  "pot": 16.0,
+  "stack": 393.0,
+  "spr": 24.5625,
+  "donk": 0,
+  "aggressor": "SB",
+  "pot_type": "srp",
+  "oop_combos": 464.05450439453125,
+  "ip_combos": 0.0,
+  "trimmed_mass": [
+   0.006296968673549341,
+   1.0
+  ],
+  "live": [
+   666,
+   0
+  ],
+  "status": "flop"
+ },
+ "srp_UTG1_vs_BTN": {
+  "node": 837759,
+  "oop": "UTG1",
+  "ip": "BTN",
+  "pot": 15.5,
+  "stack": 394.0,
+  "spr": 25.419354838709676,
+  "donk": 0,
+  "aggressor": "UTG1",
+  "pot_type": "srp",
+  "oop_combos": 134.61331176757812,
+  "ip_combos": 0.09745980054140091,
+  "trimmed_mass": [
+   0.049947017639950464,
+   0.7764174748057435
+  ],
+  "live": [
+   318,
+   6
+  ],
+  "status": "flop"
+ },
+ "limp_SB_vs_BB": {
+  "node": 51,
+  "oop": "SB",
+  "ip": "STR",
+  "pot": 6.0,
+  "stack": 398.0,
+  "spr": 66.33333333333333,
+  "donk": 0,
+  "aggressor": null,
+  "pot_type": "limp",
+  "oop_combos": 0.0,
+  "ip_combos": 0.0,
+  "trimmed_mass": [
+   0.0,
+   0.0
+  ],
+  "live": [
+   0,
+   0
+  ],
+  "status": "structurally 3-way (not heads-up)",
+  "note": "structurally 3-way (not heads-up)"
+ },
+ "limp_STR_vs_BB": {
+  "node": 10,
+  "oop": "BB",
+  "ip": "STR",
+  "pot": 4.5,
+  "stack": 398.0,
+  "spr": 88.44444444444444,
+  "donk": 0,
+  "aggressor": null,
+  "pot_type": "limp",
+  "oop_combos": 149.31785583496094,
+  "ip_combos": 673.8812255859375,
+  "trimmed_mass": [
+   0.007774769874997256,
+   0.0014205898860604194
+  ],
+  "live": [
+   236,
+   876
+  ],
+  "status": "flop"
+ },
+ "3bp_BTN_vs_BB": {
+  "node": 2347,
+  "oop": "BB",
+  "ip": "BTN",
+  "pot": 62.5,
+  "stack": 370.0,
+  "spr": 5.92,
+  "donk": 0,
+  "aggressor": "BB",
+  "pot_type": "3bp",
+  "oop_combos": 141.1309814453125,
+  "ip_combos": 22.542194366455078,
+  "trimmed_mass": [
+   0.039815563104681706,
+   0.009434611656317204
+  ],
+  "live": [
+   236,
+   50
+  ],
+  "status": "flop"
+ },
+ "3bp_BTN_vs_STR": {
+  "node": 2280,
+  "oop": "STR",
+  "ip": "BTN",
+  "pot": 61.5,
+  "stack": 370.0,
+  "spr": 6.016260162601626,
+  "donk": 0,
+  "aggressor": "STR",
+  "pot_type": "3bp",
+  "oop_combos": 179.6751708984375,
+  "ip_combos": 40.55178451538086,
+  "trimmed_mass": [
+   0.015656898682739562,
+   0.004328112353626956
+  ],
+  "live": [
+   268,
+   60
+  ],
+  "status": "flop"
+ },
+ "3bp_CO_vs_BTN": {
+  "node": 13416,
+  "oop": "CO",
+  "ip": "BTN",
+  "pot": 39.5,
+  "stack": 382.0,
+  "spr": 9.670886075949367,
+  "donk": 1,
+  "aggressor": "BTN",
+  "pot_type": "3bp",
+  "oop_combos": 25.690658569335938,
+  "ip_combos": 130.20860290527344,
+  "trimmed_mass": [
+   0.007393847590937086,
+   0.03849875500138289
+  ],
+  "live": [
+   94,
+   166
+  ],
+  "status": "flop"
+ },
+ "3bp_HJ_vs_CO": {
+  "node": 48347,
+  "oop": "HJ",
+  "ip": "CO",
+  "pot": 39.5,
+  "stack": 382.0,
+  "spr": 9.670886075949367,
+  "donk": 1,
+  "aggressor": "CO",
+  "pot_type": "3bp",
+  "oop_combos": 26.153684616088867,
+  "ip_combos": 99.87934112548828,
+  "trimmed_mass": [
+   0.01337976359580928,
+   0.06138316993724324
+  ],
+  "live": [
+   90,
+   406
+  ],
+  "status": "flop"
+ },
+ "3bp_UTG1_vs_BB": {
+  "node": 837102,
+  "oop": "BB",
+  "ip": "UTG1",
+  "pot": 62.5,
+  "stack": 370.0,
+  "spr": 5.92,
+  "donk": 0,
+  "aggressor": "BB",
+  "pot_type": "3bp",
+  "oop_combos": 59.1292610168457,
+  "ip_combos": 5.996583938598633,
+  "trimmed_mass": [
+   0.07592184832257443,
+   0.019890149078766517
+  ],
+  "live": [
+   150,
+   18
+  ],
+  "status": "flop"
+ },
+ "3bp_SB_vs_BB": {
+  "node": 373,
+  "oop": "SB",
+  "ip": "BB",
+  "pot": 44.0,
+  "stack": 379.0,
+  "spr": 8.613636363636363,
+  "donk": 1,
+  "aggressor": "BB",
+  "pot_type": "3bp",
+  "oop_combos": 39.941627502441406,
+  "ip_combos": 201.40797424316406,
+  "trimmed_mass": [
+   0.007762465141773367,
+   0.019193609613584295
+  ],
+  "live": [
+   60,
+   286
+  ],
+  "status": "flop"
+ },
+ "4bp_BTN_vs_BB": {
+  "node": 2350,
+  "oop": "BB",
+  "ip": "BTN",
+  "pot": 152.5,
+  "stack": 325.0,
+  "spr": 2.1311475409836067,
+  "donk": 1,
+  "aggressor": "BTN",
+  "pot_type": "4bp",
+  "oop_combos": 7.740527629852295,
+  "ip_combos": 74.47330474853516,
+  "trimmed_mass": [
+   0.00784130346344647,
+   0.02129047300492981
+  ],
+  "live": [
+   20,
+   120
+  ],
+  "status": "flop"
+ },
+ "4bp_CO_vs_BTN": {
+  "node": 13419,
+  "oop": "CO",
+  "ip": "BTN",
+  "pot": 104.3,
+  "stack": 349.6,
+  "spr": 3.3518696069031644,
+  "donk": 0,
+  "aggressor": "CO",
+  "pot_type": "4bp",
+  "oop_combos": 78.89803314208984,
+  "ip_combos": 31.72994041442871,
+  "trimmed_mass": [
+   0.012030476069470164,
+   0.0018294182441288553
+  ],
+  "live": [
+   122,
+   50
+  ],
+  "status": "flop"
+ }
+}
