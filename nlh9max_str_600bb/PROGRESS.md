@@ -171,3 +171,9 @@
 - Preflop chunks to 53,000 iterations, moves 99 / 0.61 / 0.28 (stop at 0.3).
 - RFI 7.6/11.3/15.0/19.5/22.2/36.2/34.9/55.2; largest move 3.03 (round 2: 5.23). Round 4 starts now.
 - Elapsed since the run began (11 Dec 21:32 UTC): 204.7 h. The 146 h figure in an earlier note was miscounted; 114.8 h at 16 Dec 16:21 is the right anchor.
+
+### 20 Dec, 17:55 UTC: rake0 round 4 done (rake0 variant complete, 4 rounds)
+- Postflop pass 13:01 UTC (250 solves + 25 limp_STR_vs_BB solves; 0 cap hits, worst 0.500%).
+- Preflop chunks to 56,000 iterations, moves 99 / 1.09 / 0.24 (stop at 0.3).
+- RFI 8.2/11.5/15.4/20.6/23.0/37.3/36.5/59.5; largest move 4.27 (round 3: 3.03). Round 4 moved more than round 3, so the variant hit the 4-round cap before the stability test.
+- cap3 (round 1) started 17:55 UTC. Elapsed since the run began (11 Dec 21:32 UTC): 212.4 h.
