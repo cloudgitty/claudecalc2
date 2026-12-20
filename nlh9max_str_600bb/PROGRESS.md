@@ -165,3 +165,9 @@
 - Postflop pass 21:21 16 Dec (325 solves, ~68k-node trees). Container restart and idle gap; preflop resumed 19 Dec 23:31 UTC.
 - Preflop chunks to 50,000 iterations, moves 99 / 0.74 / 0.26 (stop at 0.3).
 - RFI 7.9/10.4/14.2/17.1/21.4/33.2/32.6/54.0; largest move 5.23 vs round 1. Round 3 starts now.
+
+### 20 Dec, 10:12 UTC: rake0 round 3 done
+- Postflop pass 05:21 UTC (325 + 25 solves over helpers 1-3 and this machine, 0 cap hits, worst 0.500%; limp_STR_vs_BB reached again, 25/25). Helper 2 finished its last share at 05:02 UTC.
+- Preflop chunks to 53,000 iterations, moves 99 / 0.61 / 0.28 (stop at 0.3).
+- RFI 7.6/11.3/15.0/19.5/22.2/36.2/34.9/55.2; largest move 3.03 (round 2: 5.23). Round 4 starts now.
+- Elapsed since the run began (11 Dec 21:32 UTC): 204.7 h. The 146 h figure in an earlier note was miscounted; 114.8 h at 16 Dec 16:21 is the right anchor.
