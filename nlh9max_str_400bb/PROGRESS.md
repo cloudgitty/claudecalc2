@@ -39,3 +39,13 @@
 - Expected: variants ~110-125 h in parallel instead of ~320 h one after another. Meanwhile the main
   session runs the delivery's full postflop pass. 400bb total ~340-380 h instead of ~550-600 h.
 - pipeline2.commit now pulls (merge) before pushing; variant progress goes to PROGRESS3_<tag>.md.
+
+## Rake-variant helpers (Dec 20, 21:15 UTC)
+
+- Hand-off `handoff/` committed and pushed at 21:13 UTC (main loop ended at its round-8 cap).
+- Helper sessions, all on part-b-solver, each following HELPER.md:
+  - rake0 (0 0): session_01Xh1SLDNUhPUKtfbGLF9Vp7
+  - cap3 (0.10 3): session_01Xh1SLFvXKipQBHFJFmzhEr
+  - pct5 (0.05 5): session_01Xh1SLE8YpUpo5QbYhr3h1d
+- HELPER.md estimate: about 110–125 h per variant in parallel, so the rake step is expected around Dec 25–26.
+  The main session runs the delivery's full postflop pass meanwhile.
