@@ -160,3 +160,8 @@
 - Postflop 1.3 h (07:13-08:31), then preflop 4 chunks from the p3_r8 state (47,000 iterations), moves 99 / 1.42 / 0.33 / 0.16.
 - RFI 8.0/9.4/11.5/16.4/19.9/38.4/30.5/52.3 (raked main result 10.7/12.9/16.0/20.1/24.7/39.1/36.7/62.0):
   every position opens tighter without rake; largest move 9.65 (STR). Round took 9.1 h. Elapsed 114.8 h.
+
+### 20 Dec, 01:34 UTC: rake0 round 2 done
+- Postflop pass 21:21 16 Dec (325 solves, ~68k-node trees). Container restart and idle gap; preflop resumed 19 Dec 23:31 UTC.
+- Preflop chunks to 50,000 iterations, moves 99 / 0.74 / 0.26 (stop at 0.3).
+- RFI 7.9/10.4/14.2/17.1/21.4/33.2/32.6/54.0; largest move 5.23 vs round 1. Round 3 starts now.
