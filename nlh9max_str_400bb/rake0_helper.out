@@ -7,3 +7,12 @@
    ('flop', 'srp', 2) 450
    ('flop', 'srp', 3) 756
 4-bet sizes turned all-in by the 40% rule: 0 nodes {}
+restored work2/p3_r1: fit.json, spots_used.json
+restored work2/p3_r2: fit.json, spots_used.json
+restored work2/p3_r3: fit.json, spots_used.json
+restored work2/p3_r4: fit.json, spots_used.json
+restored work2/p3_r5: fit.json, spots_used.json
+restored work2/p3_r6: fit.json, spots_used.json
+restored work2/p3_r7: fit.json, spots_used.json
+restored work2/p3_r8: fit.json, pre.log, pre.strat, spots_used.json, summary.json
+import done; start the variant from work2/p3_r8
