@@ -1,12 +1,3 @@
-926138 nodes: {'dec': 542747, 'fold': 110471, 'flop': 51613, 'allin': 221307}
-   ('allin', '5bp', 2) 221307
-   ('flop', '3bp', 2) 6744
-   ('flop', '4bp', 2) 43627
-   ('flop', 'limp', 2) 8
-   ('flop', 'limp', 3) 28
-   ('flop', 'srp', 2) 450
-   ('flop', 'srp', 3) 756
-4-bet sizes turned all-in by the 40% rule: 0 nodes {}
 restored work2/p3_r1: fit.json, spots_used.json
 restored work2/p3_r2: fit.json, spots_used.json
 restored work2/p3_r3: fit.json, spots_used.json
