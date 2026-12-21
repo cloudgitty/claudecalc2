@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/user/claudecalc2/nlh_straddle/src/fit_r.py", line 172, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/claudecalc2/nlh_straddle/src/fit_r.py", line 151, in main
+    E, P = load_eq()
+           ~~~~~~~^^
+  File "/home/user/claudecalc2/nlh_straddle/src/fit_r.py", line 33, in load_eq
+    E = np.fromfile(f"{work}/eq169.bin", np.float64, 169 * 169).reshape(169, 169)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/eq169.bin'
+srp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 430.68)
+srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 430.68)
+srp_BTN_vs_STR   flops 100 rho -0.002 (rake -0.03bb) OOP STR R 0.851 share 0.405 IP BTN R 1.105 share 0.597 | buckets OOP ['0.92', '0.83', '0.75', '0.88', '0.89'] IP ['1.06', '1.02', '1.05', '1.09', '1.32'] | fit rmse 0.062/0.087 maxexpl 0.50%
+srp_CO_vs_BTN: skipped (a range has under 1 combo: 294.85 / 0.00)
+srp_CO_vs_BB     flops 100 rho -0.001 (rake -0.02bb) OOP BB R 0.875 share 0.548 IP CO R 1.054 share 0.453 | buckets OOP ['0.84', 'nan', '0.91', '0.91', 'nan'] IP ['0.80', '1.02', '1.02', '1.05', '1.40'] | fit rmse 0.011/0.158 maxexpl 0.50%
+srp_CO_vs_STR    flops 100 rho -0.002 (rake -0.03bb) OOP STR R 0.829 share 0.418 IP CO R 1.128 share 0.584 | buckets OOP ['0.78', '0.81', '0.82', '0.89', '0.84'] IP ['1.07', '1.10', '1.04', '1.06', '1.38'] | fit rmse 0.070/0.092 maxexpl 0.50%
+srp_HJ_vs_BB     flops 100 rho -0.015 (rake -0.21bb) OOP BB R 0.652 share 0.428 IP HJ R 1.325 share 0.587 | buckets OOP ['0.55', 'nan', 'nan', '1.08', '1.05'] IP ['1.37', '1.23', '1.19', '1.30', '1.53'] | fit rmse 0.000/0.133 maxexpl 0.50%
+srp_UTG1_vs_BB   flops 100 rho -0.004 (rake -0.06bb) OOP BB R 0.785 share 0.481 IP UTG1 R 1.184 share 0.523 | buckets OOP ['0.75', '0.72', 'nan', '0.93', '0.87'] IP ['1.04', '1.04', '1.19', '1.04', '1.71'] | fit rmse 0.077/0.086 maxexpl 0.50%
+srp_SB_vs_BB: skipped (a range has under 1 combo: 496.76 / 0.00)
+srp_UTG1_vs_BTN: skipped (a range has under 1 combo: 141.08 / 0.00)
+limp_SB_vs_BB: skipped (a range has under 1 combo: 0.00 / 0.00)
+limp_STR_vs_BB   flops 100 rho 0.013 (rake 0.06bb) OOP BB R 0.938 share 0.603 IP STR R 1.022 share 0.385 | buckets OOP ['0.75', 'nan', '1.05', '1.14', '1.19'] IP ['0.77', '0.96', '1.05', '1.16', '1.20'] | fit rmse 0.086/0.066 maxexpl 0.70%
+3bp_BTN_vs_BB    flops 100 rho 0.001 (rake 0.04bb) OOP BB R 0.989 share 0.521 IP BTN R 0.927 share 0.478 | buckets OOP ['0.85', '0.86', '0.90', '0.86', '1.56'] IP ['0.95', '0.90', '0.77', '0.85', '1.28'] | fit rmse 0.082/0.029 maxexpl 0.50%
+3bp_BTN_vs_STR   flops 100 rho -0.004 (rake -0.26bb) OOP STR R 0.990 share 0.539 IP BTN R 0.934 share 0.465 | buckets OOP ['0.90', '0.88', '0.82', '0.94', '1.42'] IP ['0.99', '0.91', '0.99', '0.81', '1.00'] | fit rmse 0.085/0.077 maxexpl 0.50%
+3bp_CO_vs_BTN    flops 100 rho 0.002 (rake 0.07bb) OOP CO R 0.741 share 0.352 IP BTN R 1.165 share 0.646 | buckets OOP ['0.85', '0.69', '0.68', 'nan', '0.75'] IP ['1.27', '1.05', '1.05', '1.16', '1.37'] | fit rmse 0.001/0.063 maxexpl 0.50%
+3bp_HJ_vs_CO     flops 100 rho -0.001 (rake -0.04bb) OOP HJ R 0.788 share 0.411 IP CO R 1.138 share 0.590 | buckets OOP ['0.73', 'nan', '0.92', '0.72', '0.94'] IP ['1.03', '0.93', '1.03', '1.15', '1.70'] | fit rmse 0.064/0.087 maxexpl 0.50%
+3bp_UTG1_vs_BB   flops 100 rho -0.030 (rake -1.90bb) OOP BB R 1.276 share 0.666 IP UTG1 R 0.582 share 0.364 | buckets OOP ['0.93', '1.11', '1.10', '1.40', '2.04'] IP ['0.58', 'nan', '0.50', 'nan', '1.19'] | fit rmse 0.094/0.000 maxexpl 0.50%
+3bp_SB_vs_BB     flops 100 rho -0.000 (rake -0.00bb) OOP SB R 0.777 share 0.389 IP BB R 1.174 share 0.611 | buckets OOP ['0.86', '0.76', '0.83', '0.63', '1.01'] IP ['1.14', '1.04', '1.12', '1.13', '1.46'] | fit rmse 0.053/0.078 maxexpl 0.50%
+4bp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 72.39)
+4bp_CO_vs_BTN    flops 100 rho 0.004 (rake 0.45bb) OOP CO R 0.984 share 0.603 IP BTN R 0.935 share 0.393 | buckets OOP ['0.87', '0.76', '0.86', '1.10', '1.48'] IP ['0.87', '0.91', '0.99', '0.87', '1.08'] | fit rmse 0.035/0.047 maxexpl 0.50%
