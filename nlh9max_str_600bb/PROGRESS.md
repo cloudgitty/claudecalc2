@@ -183,3 +183,9 @@
 - Preflop chunks from the p3_r8 state (43,000 iterations) to 46,000, moves 99 / 0.99 / 0.20 (stop at 0.3). Rake 10%, cap 3 bb.
 - RFI 9.9/11.7/15.4/19.4/24.8/39.9/33.5/57.3; largest move 4.66 (the first round of this variant, so it is compared with the raked main-loop state).
 - cap3 round 2 starts now. Elapsed since the run began (11 Dec 21:32 UTC): 218.6 h.
+
+### 21 Dec, 05:44 UTC: cap3 round 2 done
+- Postflop pass 02:31 UTC (250 solves + limp_STR_vs_BB follow-up, 25/25 in this variant). 3 cap hits, all srp_UTG1_vs_BB: QcTd3h 5.144% / 0.001%, QcTc2d 4.712% / 0.001%, QcTc7d 4.983% / 0.003%. limp_STR_vs_BB: 1 cap hit, KcKd5c 0.596% / 0.056%. All others <= 0.5%.
+- Preflop chunks to 48,000 iterations, moves 99 / 0.29 (stop at 0.3).
+- RFI 10.4/12.3/15.2/19.8/26.1/40.6/35.1/62.0; largest move 4.68. Round 3 starts now.
+- Elapsed since the run began (11 Dec 21:32 UTC): 224.2 h.
