@@ -205,3 +205,9 @@
 - cap3_r4 main job: 11 divergence re-solves (all srp_CO_vs_BTN, pot 15.5), worst 2.125% (JcJd6c), 1.578% (Jc4c2d), 1.492% (QcJcTd), 1.369% (Qc8c6d), 1.275% (Kc9c7d), 1.198% (Kc5c5d), 1.045% (Tc6c4d), 1.040% (Jc8c3d), 0.736% (Tc8c3d), 0.720% (Tc6d4h), 0.522% (KcKdJh). No cap hits.
 - Running total of divergence re-solves: rake0_r4 5, cap3_r1 12, cap3_r2 2, cap3_r3 2, cap3_r4 11 = 32 (none in rake0_r1..r3 or the main loop).
 - limp_STR_vs_BB: 25 solves in cap3_r3, 0 in cap3_r4 (empty range). Not yet explained; it was reached in rake0_r2, cap3_r2 and cap3_r3 but skipped from main-loop round 6 on. Likely the same unreached-spot effect as the main loop; to document.
+
+### 21 Dec, 20:40 UTC: cap3 round 4 done (cap3 variant complete, 4 rounds)
+- Postflop pass 14:00 UTC (175 main solves + limp follow-up: 0 solves, empty range in this round). No cap hits; 11 divergence re-solves (srp_CO_vs_BTN, see the open-flag entry above).
+- Preflop chunks to 55,000 iterations: moves 99 / 1.20 / 0.90 / 0.16 (stop at 0.3). The round hit the 4-round cap before meeting the stability test.
+- RFI 10.9/12.8/16.1/20.5/25.7/41.8/36.3/63.6; largest move 2.99 (round 3: 3.44).
+- pct5 (round 1) started 20:40 UTC. Elapsed since the run began (11 Dec 21:32 UTC): 239.1 h.
