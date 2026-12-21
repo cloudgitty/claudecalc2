@@ -200,3 +200,8 @@
 - Preflop chunks to 51,000 iterations, moves 99 / 0.55 / 0.26 (stop at 0.3).
 - RFI 10.9/12.6/15.9/20.1/22.7/40.5/36.0/64.6; largest move 3.44 (round 2: 4.68). Round 4 starts now.
 - Elapsed since the run began (11 Dec 21:32 UTC): 231.1 h.
+
+### 21 Dec, 14:03 UTC: divergence flag updated; limp spot change (open, for REPORT)
+- cap3_r4 main job: 11 divergence re-solves (all srp_CO_vs_BTN, pot 15.5), worst 2.125% (JcJd6c), 1.578% (Jc4c2d), 1.492% (QcJcTd), 1.369% (Qc8c6d), 1.275% (Kc9c7d), 1.198% (Kc5c5d), 1.045% (Tc6c4d), 1.040% (Jc8c3d), 0.736% (Tc8c3d), 0.720% (Tc6d4h), 0.522% (KcKdJh). No cap hits.
+- Running total of divergence re-solves: rake0_r4 5, cap3_r1 12, cap3_r2 2, cap3_r3 2, cap3_r4 11 = 32 (none in rake0_r1..r3 or the main loop).
+- limp_STR_vs_BB: 25 solves in cap3_r3, 0 in cap3_r4 (empty range). Not yet explained; it was reached in rake0_r2, cap3_r2 and cap3_r3 but skipped from main-loop round 6 on. Likely the same unreached-spot effect as the main loop; to document.
