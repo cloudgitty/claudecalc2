@@ -183,3 +183,25 @@
 - Preflop chunks from the p3_r8 state (43,000 iterations) to 46,000, moves 99 / 0.99 / 0.20 (stop at 0.3). Rake 10%, cap 3 bb.
 - RFI 9.9/11.7/15.4/19.4/24.8/39.9/33.5/57.3; largest move 4.66 (the first round of this variant, so it is compared with the raked main-loop state).
 - cap3 round 2 starts now. Elapsed since the run began (11 Dec 21:32 UTC): 218.6 h.
+
+### 21 Dec, 05:44 UTC: cap3 round 2 done
+- Postflop pass 02:31 UTC (250 solves + limp_STR_vs_BB follow-up, 25/25 in this variant). 3 cap hits, all srp_UTG1_vs_BB: QcTd3h 5.144% / 0.001%, QcTc2d 4.712% / 0.001%, QcTc7d 4.983% / 0.003%. limp_STR_vs_BB: 1 cap hit, KcKd5c 0.596% / 0.056%. All others <= 0.5%.
+- Preflop chunks to 48,000 iterations, moves 99 / 0.29 (stop at 0.3).
+- RFI 10.4/12.3/15.2/19.8/26.1/40.6/35.1/62.0; largest move 4.68. Round 3 starts now.
+- Elapsed since the run began (11 Dec 21:32 UTC): 224.2 h.
+
+### 21 Dec, 08:40 UTC: postflop divergence flag (open, for REPORT)
+- Solves with "resolved_after_divergence": 1 (first run diverged at 2000 iterations, re-solved): rake0_r4 5 solves (worst 0.88%), cap3_r1 12 (worst 1.23%), cap3_r2 2 (worst 0.87%), cap3_r3 2 (worst 3.13%: limp_STR_vs_BB AcKc3d, re-solve stopped at 570 iterations, still above 0.5%).
+- Rounds rake0_r1..r3 and p3_r8 have none. Cap hits (srp_UTG1_vs_BB, 2000 iterations) are separate from these.
+- Not fixed in this run. Re-solving them needs an engine change (divergence handling in streetsolver.c), so this is for the user to decide before the report.
+
+### 21 Dec, 12:38 UTC: cap3 round 3 done
+- Postflop pass 07:38 UTC (200 main + 25 limp_STR_vs_BB solves; 0 cap hits in the main job; worst 0.500%; the limp AcKc3d re-solve is the divergence case listed above).
+- Preflop chunks to 51,000 iterations, moves 99 / 0.55 / 0.26 (stop at 0.3).
+- RFI 10.9/12.6/15.9/20.1/22.7/40.5/36.0/64.6; largest move 3.44 (round 2: 4.68). Round 4 starts now.
+- Elapsed since the run began (11 Dec 21:32 UTC): 231.1 h.
+
+### 21 Dec, 14:03 UTC: divergence flag updated; limp spot change (open, for REPORT)
+- cap3_r4 main job: 11 divergence re-solves (all srp_CO_vs_BTN, pot 15.5), worst 2.125% (JcJd6c), 1.578% (Jc4c2d), 1.492% (QcJcTd), 1.369% (Qc8c6d), 1.275% (Kc9c7d), 1.198% (Kc5c5d), 1.045% (Tc6c4d), 1.040% (Jc8c3d), 0.736% (Tc8c3d), 0.720% (Tc6d4h), 0.522% (KcKdJh). No cap hits.
+- Running total of divergence re-solves: rake0_r4 5, cap3_r1 12, cap3_r2 2, cap3_r3 2, cap3_r4 11 = 32 (none in rake0_r1..r3 or the main loop).
+- limp_STR_vs_BB: 25 solves in cap3_r3, 0 in cap3_r4 (empty range). Not yet explained; it was reached in rake0_r2, cap3_r2 and cap3_r3 but skipped from main-loop round 6 on. Likely the same unreached-spot effect as the main loop; to document.
