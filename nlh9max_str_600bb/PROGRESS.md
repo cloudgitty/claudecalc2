@@ -177,3 +177,9 @@
 - Preflop chunks to 56,000 iterations, moves 99 / 1.09 / 0.24 (stop at 0.3).
 - RFI 8.2/11.5/15.4/20.6/23.0/37.3/36.5/59.5; largest move 4.27 (round 3: 3.03). Round 4 moved more than round 3, so the variant hit the 4-round cap before the stability test.
 - cap3 (round 1) started 17:55 UTC. Elapsed since the run began (11 Dec 21:32 UTC): 212.4 h.
+
+### 21 Dec, 00:09 UTC: cap3 round 1 done
+- Postflop pass 19:15 UTC (275 solves + limp_STR_vs_BB follow-up, which was empty in this variant; 2 cap hits in srp_UTG1_vs_BB: QcTd3h 5.171% / 0.000%, QcTc7d 4.967% / 0.001%; the rest <= 0.5%).
+- Preflop chunks from the p3_r8 state (43,000 iterations) to 46,000, moves 99 / 0.99 / 0.20 (stop at 0.3). Rake 10%, cap 3 bb.
+- RFI 9.9/11.7/15.4/19.4/24.8/39.9/33.5/57.3; largest move 4.66 (the first round of this variant, so it is compared with the raked main-loop state).
+- cap3 round 2 starts now. Elapsed since the run began (11 Dec 21:32 UTC): 218.6 h.
