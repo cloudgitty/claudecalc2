@@ -189,3 +189,8 @@
 - Preflop chunks to 48,000 iterations, moves 99 / 0.29 (stop at 0.3).
 - RFI 10.4/12.3/15.2/19.8/26.1/40.6/35.1/62.0; largest move 4.68. Round 3 starts now.
 - Elapsed since the run began (11 Dec 21:32 UTC): 224.2 h.
+
+### 21 Dec, 08:40 UTC: postflop divergence flag (open, for REPORT)
+- Solves with "resolved_after_divergence": 1 (first run diverged at 2000 iterations, re-solved): rake0_r4 5 solves (worst 0.88%), cap3_r1 12 (worst 1.23%), cap3_r2 2 (worst 0.87%), cap3_r3 2 (worst 3.13%: limp_STR_vs_BB AcKc3d, re-solve stopped at 570 iterations, still above 0.5%).
+- Rounds rake0_r1..r3 and p3_r8 have none. Cap hits (srp_UTG1_vs_BB, 2000 iterations) are separate from these.
+- Not fixed in this run. Re-solving them needs an engine change (divergence handling in streetsolver.c), so this is for the user to decide before the report.
