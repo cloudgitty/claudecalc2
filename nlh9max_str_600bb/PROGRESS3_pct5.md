@@ -1,1 +1,2 @@
 - pct5 round 1: RFI 9.2/11.1/14.0/18.8/23.4/38.1/32.7/54.2; largest move 7.78; preflop 3000 it (last chunk move 0.23); |R raw - R used| median 0.000, p95 0.000
+- pct5 round 2: RFI 8.8/11.8/14.4/18.9/22.7/39.6/33.3/56.3; largest move 2.13; preflop 3000 it (last chunk move 0.28); |R raw - R used| median 0.042, p95 0.072
