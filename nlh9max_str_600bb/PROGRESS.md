@@ -211,3 +211,11 @@
 - Preflop chunks to 55,000 iterations: moves 99 / 1.20 / 0.90 / 0.16 (stop at 0.3). The round hit the 4-round cap before meeting the stability test.
 - RFI 10.9/12.8/16.1/20.5/25.7/41.8/36.3/63.6; largest move 2.99 (round 3: 3.44).
 - pct5 (round 1) started 20:40 UTC. Elapsed since the run began (11 Dec 21:32 UTC): 239.1 h.
+
+### 22 Dec, 02:48 UTC: pct5 round 1 done (rake 5% / cap 5 bb)
+- Postflop pass 21:56 UTC 21 Dec (275 main solves in 6 parts from helper 1; all four shares in). Limp follow-up limp_STR_vs_BB: 0 solves, empty range again.
+- 3 cap hits at 2,000 iterations, all srp_UTG1_vs_BB: QcTd3h 4.666%/0.004%, QcTc2d 4.772%/0.001%, QcTc7d 5.044%/0.002% (second value shown). Other solves stayed below 0.671%.
+- Preflop chunks to 46,000 iterations: moves 99 / 1.13 / 0.23 (the last chunk stops at 0.3).
+- RFI 9.2/11.1/14.0/18.8/23.4/38.1/32.7/54.2; largest move vs. the previous state 7.78 (round 2 starts from this state).
+- Elapsed since the run began (11 Dec 21:32 UTC): 269.3 h.
+- Housekeeping: the pipeline had committed checkpoint binaries (about 292 MB over 20 commits) to git. From this commit `nlh9max_str_600bb/checkpoints/` is ignored and untracked; the files stay on disk. The earlier history still holds them; rewriting it would need a force-push, which the rules forbid, so that is left to you.

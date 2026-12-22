@@ -1,2 +1,2 @@
-work/
-work2/
+# Pipeline checkpoints are large binaries: keep them out of git
+checkpoints/
