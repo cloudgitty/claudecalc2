@@ -205,3 +205,17 @@
 - cap3_r4 main job: 11 divergence re-solves (all srp_CO_vs_BTN, pot 15.5), worst 2.125% (JcJd6c), 1.578% (Jc4c2d), 1.492% (QcJcTd), 1.369% (Qc8c6d), 1.275% (Kc9c7d), 1.198% (Kc5c5d), 1.045% (Tc6c4d), 1.040% (Jc8c3d), 0.736% (Tc8c3d), 0.720% (Tc6d4h), 0.522% (KcKdJh). No cap hits.
 - Running total of divergence re-solves: rake0_r4 5, cap3_r1 12, cap3_r2 2, cap3_r3 2, cap3_r4 11 = 32 (none in rake0_r1..r3 or the main loop).
 - limp_STR_vs_BB: 25 solves in cap3_r3, 0 in cap3_r4 (empty range). Not yet explained; it was reached in rake0_r2, cap3_r2 and cap3_r3 but skipped from main-loop round 6 on. Likely the same unreached-spot effect as the main loop; to document.
+
+### 21 Dec, 20:40 UTC: cap3 round 4 done (cap3 variant complete, 4 rounds)
+- Postflop pass 14:00 UTC (175 main solves + limp follow-up: 0 solves, empty range in this round). No cap hits; 11 divergence re-solves (srp_CO_vs_BTN, see the open-flag entry above).
+- Preflop chunks to 55,000 iterations: moves 99 / 1.20 / 0.90 / 0.16 (stop at 0.3). The round hit the 4-round cap before meeting the stability test.
+- RFI 10.9/12.8/16.1/20.5/25.7/41.8/36.3/63.6; largest move 2.99 (round 3: 3.44).
+- pct5 (round 1) started 20:40 UTC. Elapsed since the run began (11 Dec 21:32 UTC): 239.1 h.
+
+### 22 Dec, 02:48 UTC: pct5 round 1 done (rake 5% / cap 5 bb)
+- Postflop pass 21:56 UTC 21 Dec (275 main solves in 6 parts from helper 1; all four shares in). Limp follow-up limp_STR_vs_BB: 0 solves, empty range again.
+- 3 cap hits at 2,000 iterations, all srp_UTG1_vs_BB: QcTd3h 4.666%/0.004%, QcTc2d 4.772%/0.001%, QcTc7d 5.044%/0.002% (second value shown). Other solves stayed below 0.671%.
+- Preflop chunks to 46,000 iterations: moves 99 / 1.13 / 0.23 (the last chunk stops at 0.3).
+- RFI 9.2/11.1/14.0/18.8/23.4/38.1/32.7/54.2; largest move vs. the previous state 7.78 (round 2 starts from this state).
+- Elapsed since the run began (11 Dec 21:32 UTC): 269.3 h.
+- Housekeeping: the pipeline had committed checkpoint binaries (about 292 MB over 20 commits) to git. From this commit `nlh9max_str_600bb/checkpoints/` is ignored and untracked; the files stay on disk. The earlier history still holds them; rewriting it would need a force-push, which the rules forbid, so that is left to you.
