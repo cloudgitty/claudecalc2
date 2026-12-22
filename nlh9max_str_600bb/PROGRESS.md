@@ -219,3 +219,10 @@
 - RFI 9.2/11.1/14.0/18.8/23.4/38.1/32.7/54.2; largest move vs. the previous state 7.78 (round 2 starts from this state).
 - Elapsed since the run began (11 Dec 21:32 UTC): 269.3 h.
 - Housekeeping: the pipeline had committed checkpoint binaries (about 292 MB over 20 commits) to git. From this commit `nlh9max_str_600bb/checkpoints/` is ignored and untracked; the files stay on disk. The earlier history still holds them; rewriting it would need a force-push, which the rules forbid, so that is left to you.
+
+### 22 Dec, 18:05 UTC: pct5 round 2 done
+- Postflop main job c56edc7b79d3 (all 100 flops, 275 solves in 10 parts). The container restart at 03:46 UTC was resumed by the helpers. 3 cap hits at 2,000 iterations, all srp_UTG1_vs_BB: QcTd3h, QcTc2d, QcTc7d (worst 4.922%, QcTc7d; the same spots as round 1). Skips: 8 (srp_BTN_vs_BB, srp_BTN_vs_SB, srp_CO_vs_BB, srp_SB_vs_BB, srp_UTG1_vs_BTN, limp_SB_vs_BB, 3bp_CO_vs_BTN, 3bp_SB_vs_BB). 3bp_HJ_vs_CO now has solves.
+- Limp follow-up job 20fee74e4c5f (limp_STR_vs_BB, 25 solves, all flops): clean, worst 0.500%. This is the first round in which limp_STR_vs_BB has solves in the pct5 variant.
+- Preflop chunks to 49,000 iterations: moves 99 / 0.37 / 0.28 (stop at 0.3). Two container restarts during the preflop solve resumed from the saved chunk.
+- RFI 8.8/11.8/14.4/18.9/22.7/39.6/33.3/56.3; largest move vs. round 1: 2.13.
+- Elapsed since the run began (11 Dec 21:32 UTC): 260.6 h.
