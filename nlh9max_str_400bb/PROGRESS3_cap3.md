@@ -1,0 +1,1 @@
+- cap3 round 1: RFI 10.1/13.2/15.7/21.0/22.1/32.1/35.3/60.4; largest move 6.56; preflop 5000 it (last chunk move 0.17); |R raw - R used| median 0.000, p95 0.000

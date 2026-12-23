@@ -1,2 +1,3 @@
 - rake0 round 1: RFI 9.0/12.3/14.5/20.0/18.7/27.9/33.0/56.0; largest move 10.88; preflop 6000 it (last chunk move 0.14); |R raw - R used| median 0.000, p95 0.000
 - rake0 round 2: RFI 9.0/11.6/13.6/20.8/18.3/31.8/34.7/61.4; largest move 5.39; preflop 6000 it (last chunk move 0.14); |R raw - R used| median 0.054, p95 0.148
+- rake0 round 3: RFI 9.1/12.2/14.1/19.4/20.7/31.3/35.2/62.0; largest move 2.41; preflop 3000 it (last chunk move 0.12); |R raw - R used| median 0.028, p95 0.088
