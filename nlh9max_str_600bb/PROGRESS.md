@@ -217,7 +217,7 @@
 - 3 cap hits at 2,000 iterations, all srp_UTG1_vs_BB: QcTd3h 4.666%/0.004%, QcTc2d 4.772%/0.001%, QcTc7d 5.044%/0.002% (second value shown). Other solves stayed below 0.671%.
 - Preflop chunks to 46,000 iterations: moves 99 / 1.13 / 0.23 (the last chunk stops at 0.3).
 - RFI 9.2/11.1/14.0/18.8/23.4/38.1/32.7/54.2; largest move vs. the previous state 7.78 (round 2 starts from this state).
-- Elapsed since the run began (11 Dec 21:32 UTC): 269.3 h.
+- Elapsed since the run began (11 Dec 21:32 UTC): 245.2 h. (Corrected from 269.3 h; the earlier figure was counted from the wrong day.)
 - Housekeeping: the pipeline had committed checkpoint binaries (about 292 MB over 20 commits) to git. From this commit `nlh9max_str_600bb/checkpoints/` is ignored and untracked; the files stay on disk. The earlier history still holds them; rewriting it would need a force-push, which the rules forbid, so that is left to you.
 
 ### 22 Dec, 18:05 UTC: pct5 round 2 done
@@ -232,4 +232,12 @@
 - Limp follow-up job 4a44de286182 (limp_STR_vs_BB, 25 solves, all flops): clean, worst 0.500%.
 - Preflop chunks to 52,000 iterations: moves 99 / 0.49 / 0.25 (stop at 0.3). Three container restarts during the preflop solve resumed from the saved chunk.
 - RFI 9.2/11.9/15.8/18.8/25.0/38.2/35.4/58.1; largest move vs. round 2: 2.35.
-- Elapsed since the run began (11 Dec 21:32 UTC): 293.3 h.
+- Elapsed since the run began (11 Dec 21:32 UTC): 269.2 h. (Corrected from 293.3 h.)
+
+### 23 Dec, 10:28 UTC: pct5 round 4 done (round cap, 4 rounds; pct5 variant complete)
+- Postflop main job 58d99eb61f26 (all 100 flops, 225 solves in 10 parts; helper 1 restarted at 02:53 UTC and the log has two runs, the solve count is 225). 0 cap hits. Worst exploitability 0.500% (second value 0.499%). The same 10 skips as round 3.
+- Limp follow-up job 95ff933fefa7 (limp_STR_vs_BB): 0 solves; the range is empty this round, as in pct5 rounds 1 and 3. Round 2 was the only pct5 round in which it had solves.
+- Preflop chunks to 55,000 iterations: moves 99 / 0.46 / 0.17 (the round stopped at the 4-round cap before the stability test). Several container restarts during the solve resumed from the saved chunk.
+- RFI 9.0/11.7/16.4/19.8/24.5/38.3/36.2/59.3; largest move vs. round 3: 1.21.
+- Elapsed since the run began (11 Dec 21:32 UTC): 276.9 h.
+- Delivery started at 10:28 UTC (deliver_str.sh 4): full 100-flop postflop pass on the main run's final preflop (work2/p3_r8/pre), 275 solves across the four shares (job 00a360cde8a2).

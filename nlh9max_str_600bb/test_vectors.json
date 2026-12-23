@@ -1,0 +1,9685 @@
+{
+ "note": "expected decoded values for the formats in REPORT.md; percents are in 5% steps",
+ "preflop": [
+  {
+   "id": "STR:vs_HJr6_BBr30",
+   "node": 41504,
+   "hand": "92o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "HJ:vs_UTG1r6_UTG2r18",
+   "node": 920152,
+   "hand": "K4o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_BBr6_STRr18_BBr50.4",
+   "node": 29,
+   "hand": "Q2o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -29.3125
+  },
+  {
+   "id": "BB:vs_UTG1r6_HJr18",
+   "node": 854699,
+   "hand": "A9s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "CO:vs_COr6_BBr30",
+   "node": 11224,
+   "hand": "Q7s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -19.3594
+  },
+  {
+   "id": "BTN:vs_UTG1r6_LJr18",
+   "node": 877082,
+   "hand": "98s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG1r6",
+   "node": 837030,
+   "hand": "A5s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "r": 5
+   },
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_SBr30",
+   "node": 837576,
+   "hand": "K9s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_LJr6_HJr18",
+   "node": 145327,
+   "hand": "T4o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_HJr6_COr18",
+   "node": 48343,
+   "hand": "JTs",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_BTNr18_UTG1r50.4",
+   "node": 839293,
+   "hand": "Q3o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -49.1875
+  },
+  {
+   "id": "SB:vs_HJr6_BTNr18",
+   "node": 43692,
+   "hand": "55",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "SB:vs_LJr6_HJr18",
+   "node": 145329,
+   "hand": "K6s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BB:vs_UTG2r6",
+   "node": 343896,
+   "hand": "A4o",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_SBr30",
+   "node": 837576,
+   "hand": "QQ",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": -0.7109
+  },
+  {
+   "id": "STR:vs_UTG2r6_SBr30",
+   "node": 344443,
+   "hand": "94s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "SB:vs_UTG2r6",
+   "node": 343895,
+   "hand": "JJ",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 0.123
+  },
+  {
+   "id": "LJ:vs_UTG1r6",
+   "node": 837024,
+   "hand": "J3s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_HJr18",
+   "node": 854701,
+   "hand": "K6s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -17.0469
+  },
+  {
+   "id": "SB:vs_SBr7_BBr21_STRr52.5",
+   "node": 403,
+   "hand": "ATo",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -7.0
+  },
+  {
+   "id": "STR:vs_COr6_BTNr18",
+   "node": 13413,
+   "hand": "T8s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "LJ:vs_LJr6_BBr30",
+   "node": 127731,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "HJ:vs_UTG1r6",
+   "node": 837025,
+   "hand": "74o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_UTG2r6",
+   "node": 343896,
+   "hand": "K3s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_BTNr18",
+   "node": 346156,
+   "hand": "75s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_COr6_BBr30",
+   "node": 11223,
+   "hand": "A3s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "SB:vs_UTG1r6_LJr18",
+   "node": 877083,
+   "hand": "J4o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "STR:vs_COr6_BTNr18",
+   "node": 13413,
+   "hand": "93s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_BTNr6_BBr30_STRr75",
+   "node": 2377,
+   "hand": "66",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "CO:vs_UTG2r6",
+   "node": 343893,
+   "hand": "33",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": -0.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_LJr18",
+   "node": 383953,
+   "hand": "K8s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -17.2812
+  },
+  {
+   "id": "SB:vs_HJr6_SBr30_HJr75",
+   "node": 41985,
+   "hand": "J9o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -56.25
+  },
+  {
+   "id": "STR:vs_HJr6_BBr30",
+   "node": 41504,
+   "hand": "T8o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_HJr18",
+   "node": 361567,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_LJr6_HJr18",
+   "node": 145330,
+   "hand": "22",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_LJr6_HJr18",
+   "node": 145331,
+   "hand": "A6s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_SBr30",
+   "node": 344443,
+   "hand": "KQs",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_BTNr18_UTG1r50.4",
+   "node": 839293,
+   "hand": "AJo",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -18.0
+  },
+  {
+   "id": "SB:vs_BTNr6_SBr30_BTNr75",
+   "node": 2825,
+   "hand": "T2o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -61.1562
+  },
+  {
+   "id": "BB:vs_UTG2r6_COr18",
+   "node": 350805,
+   "hand": "AJs",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_HJr18",
+   "node": 361567,
+   "hand": "J7o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_COr6_STRr30",
+   "node": 11157,
+   "hand": "T2o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -25.2812
+  },
+  {
+   "id": "BTN:vs_BTNr6_BBr30",
+   "node": 2345,
+   "hand": "Q3o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -21.6875
+  },
+  {
+   "id": "UTG1:open",
+   "node": 0,
+   "hand": "42o",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_UTG2r6_BTNr18",
+   "node": 346154,
+   "hand": "84o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BB:open",
+   "node": 7,
+   "hand": "99",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 3.166
+  },
+  {
+   "id": "STR:vs_BTNr6",
+   "node": 2275,
+   "hand": "J6s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_HJr18",
+   "node": 854700,
+   "hand": "T5o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_UTG1r6_HJr18",
+   "node": 854699,
+   "hand": "54s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_LJr18",
+   "node": 383953,
+   "hand": "A3o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -16.7812
+  },
+  {
+   "id": "STR:vs_COr6",
+   "node": 11154,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "c": 80,
+    "r": 20
+   },
+   "ev_bb": -1.7002
+  },
+  {
+   "id": "STR:vs_LJr6_HJr18",
+   "node": 145331,
+   "hand": "A7s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_LJr6_HJr18",
+   "node": 145331,
+   "hand": "AQo",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_BTNr6_SBr30",
+   "node": 2822,
+   "hand": "T6o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -24.3125
+  },
+  {
+   "id": "HJ:vs_HJr6_STRr30",
+   "node": 41438,
+   "hand": "Q8o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -22.625
+  },
+  {
+   "id": "BB:vs_SBr7_BBr21_STRr52.5",
+   "node": 404,
+   "hand": "72o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -44.2812
+  },
+  {
+   "id": "HJ:vs_UTG1c",
+   "node": 387478,
+   "hand": "Q7o",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG1:open",
+   "node": 0,
+   "hand": "J6s",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_BTNr18",
+   "node": 839290,
+   "hand": "42s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -18.7656
+  },
+  {
+   "id": "HJ:vs_LJr6_HJr18_LJr50.4",
+   "node": 145335,
+   "hand": "T8o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -39.5312
+  },
+  {
+   "id": "CO:vs_UTG2r6_LJr18",
+   "node": 383948,
+   "hand": "Q6o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_COr6_BTNr18",
+   "node": 13412,
+   "hand": "72o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_SBr7",
+   "node": 301,
+   "hand": "AQs",
+   "actions": [
+    "f",
+    "c",
+    "r21"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 3.9238
+  },
+  {
+   "id": "LJ:vs_UTG2r6",
+   "node": 343891,
+   "hand": "64o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_BBr30",
+   "node": 837099,
+   "hand": "A8o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "SB:vs_HJr6_SBr30_HJr75",
+   "node": 41985,
+   "hand": "J7s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -51.9062
+  },
+  {
+   "id": "STR:vs_LJr6_STRr30_LJr75",
+   "node": 127667,
+   "hand": "22",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -43.125
+  },
+  {
+   "id": "CO:vs_UTG2r6_LJr18",
+   "node": 383948,
+   "hand": "54o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_UTG2r6_HJr18",
+   "node": 361565,
+   "hand": "T9s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_BTNr18",
+   "node": 839290,
+   "hand": "KTs",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "SB:vs_UTG1r6",
+   "node": 837028,
+   "hand": "KTo",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "HJ:vs_LJr6_HJr18_LJr50.4",
+   "node": 145335,
+   "hand": "T3s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -39.0625
+  },
+  {
+   "id": "BTN:vs_UTG1r6_BTNr18_UTG1r50.4",
+   "node": 839293,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -49.3438
+  },
+  {
+   "id": "CO:vs_HJr6",
+   "node": 41431,
+   "hand": "A2s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": -0.0
+  },
+  {
+   "id": "BTN:vs_LJr6_BTNr18_LJr50.4",
+   "node": 129924,
+   "hand": "AQs",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "a": 10
+   },
+   "ev_bb": -18.0
+  },
+  {
+   "id": "SB:vs_LJr6_BTNr18",
+   "node": 129918,
+   "hand": "75s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "STR:vs_BBr6_STRr18_BBr50.4",
+   "node": 29,
+   "hand": "62s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -28.6406
+  },
+  {
+   "id": "BTN:vs_UTG2r6_LJr18",
+   "node": 383949,
+   "hand": "A4o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:open",
+   "node": 4,
+   "hand": "Q2o",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_UTG2r18",
+   "node": 920157,
+   "hand": "K4s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_UTG1c",
+   "node": 387479,
+   "hand": "73s",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_UTG2r6_COr18",
+   "node": 350805,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "LJ:vs_UTG1c",
+   "node": 387477,
+   "hand": "K9o",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_SBr30",
+   "node": 344444,
+   "hand": "44",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -9.9297
+  },
+  {
+   "id": "BTN:vs_HJr6_COr18",
+   "node": 48341,
+   "hand": "QJs",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_SBr7",
+   "node": 301,
+   "hand": "A6s",
+   "actions": [
+    "f",
+    "c",
+    "r21"
+   ],
+   "freqs": {
+    "c": 100
+   },
+   "ev_bb": -1.8311
+  },
+  {
+   "id": "BTN:vs_UTG1r6_LJr18",
+   "node": 877082,
+   "hand": "J2s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:open",
+   "node": 7,
+   "hand": "63o",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BB:vs_LJr6_COr18",
+   "node": 134569,
+   "hand": "QJs",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_COr18",
+   "node": 350807,
+   "hand": "J7s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -17.1562
+  },
+  {
+   "id": "BTN:vs_LJr6_COr18",
+   "node": 134567,
+   "hand": "64s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "LJ:open",
+   "node": 2,
+   "hand": "64o",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_BBr30",
+   "node": 837099,
+   "hand": "T6s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_COr6_STRr30_COr75",
+   "node": 11160,
+   "hand": "KTs",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -30.0
+  },
+  {
+   "id": "BB:vs_UTG2r6",
+   "node": 343896,
+   "hand": "A9s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BB:vs_COr6",
+   "node": 11153,
+   "hand": "J5s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_HJr18",
+   "node": 361567,
+   "hand": "KQo",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_LJr6_HJr18",
+   "node": 145331,
+   "hand": "32o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_UTG1c",
+   "node": 387480,
+   "hand": "Q3o",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "LJ:vs_UTG1r6",
+   "node": 837024,
+   "hand": "Q5s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_HJr6_SBr30",
+   "node": 41981,
+   "hand": "J7s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_UTG2r6_HJr18",
+   "node": 361564,
+   "hand": "J7o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_UTG1r6_HJr18",
+   "node": 854699,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "SB:vs_UTG2r6_LJr18",
+   "node": 383950,
+   "hand": "88",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "CO:vs_UTG1r6_UTG2r18",
+   "node": 920153,
+   "hand": "Q7s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_UTG1r6",
+   "node": 837026,
+   "hand": "76o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG2:vs_UTG1c",
+   "node": 387476,
+   "hand": "T6s",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_UTG2r6",
+   "node": 343893,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_HJr6",
+   "node": 41434,
+   "hand": "53o",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_LJr6_BBr30",
+   "node": 127730,
+   "hand": "73o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "SB:vs_HJr6",
+   "node": 41433,
+   "hand": "A6s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "STR:vs_COr6_STRr30_COr75",
+   "node": 11160,
+   "hand": "JTs",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -30.0
+  },
+  {
+   "id": "CO:vs_COr6_STRr30",
+   "node": 11157,
+   "hand": "55",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "STR:vs_HJr6_BBr30",
+   "node": 41504,
+   "hand": "AJs",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.002
+  },
+  {
+   "id": "HJ:vs_LJr6_HJr18_LJr50.4",
+   "node": 145335,
+   "hand": "76o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -39.4062
+  },
+  {
+   "id": "STR:vs_UTG1r6_BBr30",
+   "node": 837099,
+   "hand": "84o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_UTG1r6",
+   "node": 837029,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "r": 75
+   },
+   "ev_bb": -0.9985
+  },
+  {
+   "id": "STR:vs_UTG2r6_LJr18",
+   "node": 383952,
+   "hand": "J8s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_COr18",
+   "node": 350806,
+   "hand": "Q4o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_HJr18",
+   "node": 361568,
+   "hand": "52s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -17.4844
+  },
+  {
+   "id": "CO:vs_UTG1r6_UTG2r18",
+   "node": 920153,
+   "hand": "K9o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "LJ:vs_LJr6_COr18",
+   "node": 134571,
+   "hand": "96o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -19.375
+  },
+  {
+   "id": "SB:vs_SBr7_BBr21",
+   "node": 371,
+   "hand": "J3o",
+   "actions": [
+    "f",
+    "c",
+    "r58.8"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -23.5469
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_BBr30",
+   "node": 343967,
+   "hand": "T9s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "BB:vs_SBr7_BBr21_STRr52.5",
+   "node": 404,
+   "hand": "T5s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -21.0
+  },
+  {
+   "id": "BB:vs_COr6_BTNr18",
+   "node": 13412,
+   "hand": "JJ",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 2.9668
+  },
+  {
+   "id": "SB:vs_SBr7_BBr21_STRr52.5",
+   "node": 403,
+   "hand": "Q4s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -7.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_HJr18",
+   "node": 854701,
+   "hand": "22",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "BB:vs_SBr7",
+   "node": 300,
+   "hand": "T5o",
+   "actions": [
+    "f",
+    "c",
+    "r21"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_HJr6_BBr30",
+   "node": 41504,
+   "hand": "T4o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_UTG1c",
+   "node": 387479,
+   "hand": "Q8s",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_LJr6",
+   "node": 127658,
+   "hand": "Q3s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_LJr6_COr18",
+   "node": 134568,
+   "hand": "J4o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "STR:vs_BTNr6_STRr30_BTNr75",
+   "node": 2281,
+   "hand": "93s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -50.3438
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_STRr30",
+   "node": 837033,
+   "hand": "JTo",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -19.9531
+  },
+  {
+   "id": "SB:vs_LJr6_COr18",
+   "node": 134568,
+   "hand": "J5s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "STR:vs_LJr6_HJr18",
+   "node": 145331,
+   "hand": "54s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_LJr6_BTNr18",
+   "node": 129919,
+   "hand": "33",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "HJ:vs_UTG1r6",
+   "node": 837025,
+   "hand": "95o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_UTG2r6",
+   "node": 343893,
+   "hand": "A9o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_UTG2r6_COr18",
+   "node": 350803,
+   "hand": "Q8o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_UTG1r6_HJr18",
+   "node": 854696,
+   "hand": "T4s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG2r6",
+   "node": 343897,
+   "hand": "94s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "SB:vs_UTG1r6",
+   "node": 837028,
+   "hand": "A5s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "r": 35
+   },
+   "ev_bb": -0.5054
+  },
+  {
+   "id": "HJ:vs_UTG2r6_HJr18_UTG2r50.4",
+   "node": 361571,
+   "hand": "Q3s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -43.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_LJr18",
+   "node": 877086,
+   "hand": "K6s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -17.3594
+  },
+  {
+   "id": "UTG1:open",
+   "node": 0,
+   "hand": "KQs",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {
+    "r": 55
+   },
+   "ev_bb": 0.0017
+  },
+  {
+   "id": "BTN:vs_HJr6",
+   "node": 41432,
+   "hand": "62s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_UTG2r6_SBr30",
+   "node": 344442,
+   "hand": "J2s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_LJr18",
+   "node": 383953,
+   "hand": "K4s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -17.7656
+  },
+  {
+   "id": "STR:vs_UTG1r6_HJr18",
+   "node": 854700,
+   "hand": "T4s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_SBr30",
+   "node": 837576,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_UTG1r6_UTG2r18",
+   "node": 920153,
+   "hand": "A7s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "LJ:vs_LJr6_STRr30",
+   "node": 127664,
+   "hand": "93o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -26.25
+  },
+  {
+   "id": "SB:vs_COr6",
+   "node": 11152,
+   "hand": "85o",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "CO:vs_LJr6_COr18_LJr50.4",
+   "node": 134574,
+   "hand": "84s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -37.5
+  },
+  {
+   "id": "LJ:open",
+   "node": 2,
+   "hand": "82s",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_UTG1r6_UTG2r18",
+   "node": 920153,
+   "hand": "T9s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_UTG2r6_HJr18_UTG2r50.4",
+   "node": 361571,
+   "hand": "72s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -44.0
+  },
+  {
+   "id": "LJ:vs_LJr6_COr18",
+   "node": 134571,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -21.3594
+  },
+  {
+   "id": "SB:vs_SBr7_BBr21_STRr52.5",
+   "node": 403,
+   "hand": "A3s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -7.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_HJr18",
+   "node": 854697,
+   "hand": "J2s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "LJ:vs_LJr6_BBr30",
+   "node": 127731,
+   "hand": "ATo",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_STRr30",
+   "node": 837033,
+   "hand": "K9s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "BB:vs_COr6_BBr30_COr75",
+   "node": 11227,
+   "hand": "KJs",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -30.0
+  },
+  {
+   "id": "HJ:vs_UTG2r6_HJr18_UTG2r50.4",
+   "node": 361571,
+   "hand": "J6o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -48.9062
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_BTNr18",
+   "node": 346157,
+   "hand": "J8o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -19.0
+  },
+  {
+   "id": "BB:vs_UTG2r6_BTNr18",
+   "node": 346155,
+   "hand": "96o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "SB:vs_SBr7_BBr21",
+   "node": 371,
+   "hand": "K6s",
+   "actions": [
+    "f",
+    "c",
+    "r58.8"
+   ],
+   "freqs": {},
+   "ev_bb": -7.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_BTNr18_UTG1r50.4",
+   "node": 839293,
+   "hand": "42s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -40.5938
+  },
+  {
+   "id": "LJ:vs_UTG1r6_UTG2r18",
+   "node": 920151,
+   "hand": "T9s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_HJr6_BTNr18",
+   "node": 43695,
+   "hand": "A3o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -16.1094
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_BBr30",
+   "node": 837100,
+   "hand": "J3o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -25.1875
+  },
+  {
+   "id": "BTN:vs_HJr6",
+   "node": 41432,
+   "hand": "T7s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_SBr7_BBr21_STRr52.5",
+   "node": 404,
+   "hand": "T7s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -21.0
+  },
+  {
+   "id": "LJ:vs_UTG1c",
+   "node": 387477,
+   "hand": "Q8s",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6",
+   "node": 837027,
+   "hand": "T7o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:open",
+   "node": 4,
+   "hand": "94o",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_UTG1r6_COr18",
+   "node": 843938,
+   "hand": "Q9s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "CO:vs_UTG1r6_LJr18",
+   "node": 877081,
+   "hand": "K3o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_UTG2r6",
+   "node": 343894,
+   "hand": "65s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_SBr7",
+   "node": 300,
+   "hand": "A2s",
+   "actions": [
+    "f",
+    "c",
+    "r21"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "SB:vs_LJr6_BTNr18",
+   "node": 129918,
+   "hand": "92s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BTN:vs_BTNr6_SBr30",
+   "node": 2822,
+   "hand": "AJs",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": -4.2188
+  },
+  {
+   "id": "STR:vs_LJr6_BTNr18",
+   "node": 129920,
+   "hand": "83s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_BTNr6_SBr30",
+   "node": 2821,
+   "hand": "95o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "LJ:vs_UTG1r6_UTG2r18",
+   "node": 920151,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_BBr6_STRr18_BBr50.4",
+   "node": 29,
+   "hand": "K4o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {},
+   "ev_bb": -18.0
+  },
+  {
+   "id": "CO:vs_UTG2r6_HJr18",
+   "node": 361563,
+   "hand": "65o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_UTG2r6",
+   "node": 343892,
+   "hand": "T3o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_LJr6_HJr18_LJr50.4",
+   "node": 145335,
+   "hand": "95s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -39.0625
+  },
+  {
+   "id": "BTN:vs_UTG2r6_LJr18",
+   "node": 383949,
+   "hand": "K2s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_LJr6_BTNr18",
+   "node": 129920,
+   "hand": "K5o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_UTG2r6_HJr18",
+   "node": 361564,
+   "hand": "K3s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_LJr6_BTNr18",
+   "node": 129920,
+   "hand": "A9s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_UTG1r6_COr18",
+   "node": 843938,
+   "hand": "Q4s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "SB:vs_COr6",
+   "node": 11152,
+   "hand": "T3o",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BB:vs_BBr6_STRr18_BBr50.4_STRa600",
+   "node": 32,
+   "hand": "T9o",
+   "actions": [
+    "f",
+    "c"
+   ],
+   "freqs": {
+    "c": 50
+   },
+   "ev_bb": -142.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_BBr30",
+   "node": 343966,
+   "hand": "22",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "SB:vs_UTG1r6_COr18",
+   "node": 843937,
+   "hand": "87o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BTN:vs_LJr6_COr18",
+   "node": 134567,
+   "hand": "KQs",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_HJr6_SBr30",
+   "node": 41982,
+   "hand": "92o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -26.5781
+  },
+  {
+   "id": "CO:vs_LJr6_HJr18",
+   "node": 145327,
+   "hand": "Q6s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_HJr6_COr18",
+   "node": 48341,
+   "hand": "J2s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_COr6_STRr30",
+   "node": 11157,
+   "hand": "Q7s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -18.5312
+  },
+  {
+   "id": "BTN:vs_HJr6",
+   "node": 41432,
+   "hand": "T5s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_BTNr18",
+   "node": 346157,
+   "hand": "T5o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -20.8438
+  },
+  {
+   "id": "STR:vs_BBr6",
+   "node": 23,
+   "hand": "52o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:open",
+   "node": 4,
+   "hand": "22",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 0.0216
+  },
+  {
+   "id": "BB:vs_COr6",
+   "node": 11153,
+   "hand": "A8o",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BB:vs_UTG2r6_COr18",
+   "node": 350805,
+   "hand": "K4s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BB:vs_LJr6_BTNr18",
+   "node": 129919,
+   "hand": "74s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_COr6",
+   "node": 11154,
+   "hand": "K2s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_HJr6_SBr30",
+   "node": 41981,
+   "hand": "83o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_HJr18",
+   "node": 361568,
+   "hand": "32s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -18.0469
+  },
+  {
+   "id": "BB:vs_COr6_SBr30",
+   "node": 11699,
+   "hand": "42s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "HJ:vs_HJr6_STRr30",
+   "node": 41438,
+   "hand": "22",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "SB:vs_LJr6_BTNr18",
+   "node": 129918,
+   "hand": "92o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BTN:open",
+   "node": 5,
+   "hand": "T4s",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_HJr6",
+   "node": 41433,
+   "hand": "82o",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "HJ:vs_HJr6_SBr30",
+   "node": 41982,
+   "hand": "KQo",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "BB:vs_UTG2r6_HJr18",
+   "node": 361566,
+   "hand": "J7o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "HJ:vs_HJr6_STRr30",
+   "node": 41438,
+   "hand": "AJs",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "CO:vs_COr6_BBr30",
+   "node": 11224,
+   "hand": "64o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -22.0469
+  },
+  {
+   "id": "BTN:vs_BTNr6_BBr30_STRr75",
+   "node": 2377,
+   "hand": "43s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -34.0
+  },
+  {
+   "id": "BB:vs_UTG1r6_HJr18",
+   "node": 854699,
+   "hand": "T2s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_LJr6_COr18",
+   "node": 134570,
+   "hand": "55",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "LJ:vs_UTG1r6_UTG2r18",
+   "node": 920151,
+   "hand": "86o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_LJr6",
+   "node": 127660,
+   "hand": "KJs",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": -0.8657
+  },
+  {
+   "id": "HJ:vs_HJr6_BTNr18",
+   "node": 43695,
+   "hand": "Q9o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -18.25
+  },
+  {
+   "id": "SB:vs_LJr6_HJr18",
+   "node": 145329,
+   "hand": "J5o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "CO:vs_UTG1r6_HJr18",
+   "node": 854696,
+   "hand": "86o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_UTG2r18",
+   "node": 920154,
+   "hand": "A9s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_UTG1r6_LJr18",
+   "node": 877080,
+   "hand": "52o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "HJ:vs_UTG1r6_UTG2r18",
+   "node": 920152,
+   "hand": "T6o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_HJr18",
+   "node": 854701,
+   "hand": "Q5o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -20.7656
+  },
+  {
+   "id": "SB:vs_UTG1r6_UTG2r18",
+   "node": 920155,
+   "hand": "75s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "SB:vs_UTG1r6_COr18",
+   "node": 843937,
+   "hand": "93o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "CO:vs_UTG2r6_LJr18",
+   "node": 383948,
+   "hand": "T8o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_COr6_SBr30",
+   "node": 11701,
+   "hand": "75o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -22.3594
+  },
+  {
+   "id": "BTN:vs_UTG1r6_COr18",
+   "node": 843936,
+   "hand": "KJo",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_UTG1r6_LJr18",
+   "node": 877083,
+   "hand": "87o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "HJ:vs_HJr6_SBr30",
+   "node": 41982,
+   "hand": "97s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "BTN:vs_BTNr6_STRr30",
+   "node": 2278,
+   "hand": "A3s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "SB:vs_UTG1r6_LJr18",
+   "node": 877083,
+   "hand": "A4o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BTN:vs_LJr6",
+   "node": 127658,
+   "hand": "KTs",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 0.014
+  },
+  {
+   "id": "STR:vs_LJr6_SBr30",
+   "node": 128207,
+   "hand": "74s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_UTG2r6_LJr18",
+   "node": 383948,
+   "hand": "95s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_UTG2r18",
+   "node": 920154,
+   "hand": "Q2o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_LJr6_SBr30",
+   "node": 128207,
+   "hand": "JTs",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_SBr30",
+   "node": 344443,
+   "hand": "K9o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "HJ:vs_UTG1r6_HJr18_UTG1r50.4",
+   "node": 854704,
+   "hand": "32s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -37.7812
+  },
+  {
+   "id": "BB:vs_COr6_BBr30_COr75",
+   "node": 11227,
+   "hand": "98o",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -50.8125
+  },
+  {
+   "id": "BB:vs_LJr6",
+   "node": 127660,
+   "hand": "Q2s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "UTG2:vs_UTG1r6_UTG2r18_UTG1r50.4",
+   "node": 920161,
+   "hand": "64s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -34.5312
+  },
+  {
+   "id": "STR:vs_LJr6",
+   "node": 127661,
+   "hand": "KQo",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": -1.8721
+  },
+  {
+   "id": "LJ:vs_UTG1r6_UTG2r18",
+   "node": 920151,
+   "hand": "T3o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_UTG1r6_COr18",
+   "node": 843937,
+   "hand": "A7o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BTN:vs_UTG2r6_LJr18",
+   "node": 383949,
+   "hand": "96o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_HJr6_BTNr18",
+   "node": 43692,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "HJ:vs_UTG2r6_LJr18",
+   "node": 383947,
+   "hand": "98s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BB:vs_COr6_SBr30",
+   "node": 11699,
+   "hand": "T2o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BB:vs_UTG1r6_UTG2r18",
+   "node": 920156,
+   "hand": "Q6o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BB:vs_LJr6_HJr18",
+   "node": 145330,
+   "hand": "J2o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_COr18",
+   "node": 350806,
+   "hand": "K4o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_HJr6_BTNr18_HJr50.4",
+   "node": 43698,
+   "hand": "Q8s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -30.3594
+  },
+  {
+   "id": "STR:vs_UTG2r6_BBr30",
+   "node": 343966,
+   "hand": "Q2s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "CO:vs_UTG2r6_HJr18",
+   "node": 361563,
+   "hand": "Q7o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_LJr6_HJr18",
+   "node": 145329,
+   "hand": "77",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "LJ:open",
+   "node": 2,
+   "hand": "K2s",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_HJr6",
+   "node": 41432,
+   "hand": "Q9s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_LJr6",
+   "node": 127661,
+   "hand": "A4s",
+   "actions": [
+    "f",
+    "c",
+    "r30"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "STR:vs_SBr7",
+   "node": 301,
+   "hand": "A7o",
+   "actions": [
+    "f",
+    "c",
+    "r21"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_BTNr6_SBr30",
+   "node": 2820,
+   "hand": "A8o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "BTN:vs_LJr6",
+   "node": 127658,
+   "hand": "K4s",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "CO:vs_COr6_BBr30",
+   "node": 11224,
+   "hand": "Q6s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -19.0938
+  },
+  {
+   "id": "HJ:open",
+   "node": 3,
+   "hand": "J2o",
+   "actions": [
+    "f",
+    "c",
+    "r6"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG2r6_BBr30",
+   "node": 343966,
+   "hand": "A7s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "HJ:vs_LJr6",
+   "node": 127656,
+   "hand": "Q2o",
+   "actions": [
+    "f",
+    "c",
+    "r18"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_COr18",
+   "node": 843936,
+   "hand": "AQo",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "STR:vs_UTG1r6_SBr30",
+   "node": 837576,
+   "hand": "Q6s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BB:vs_LJr6_COr18",
+   "node": 134569,
+   "hand": "J5s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  },
+  {
+   "id": "SB:vs_HJr6_COr18",
+   "node": 48342,
+   "hand": "76s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "SB:vs_UTG1r6_COr18",
+   "node": 843937,
+   "hand": "K8o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "BTN:vs_UTG2r6_HJr18",
+   "node": 361564,
+   "hand": "64o",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "UTG2:vs_UTG2r6_COr18",
+   "node": 350807,
+   "hand": "64s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -16.2344
+  },
+  {
+   "id": "STR:vs_BTNr6_SBr30",
+   "node": 2821,
+   "hand": "K3o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_COr18",
+   "node": 843940,
+   "hand": "Q5o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -20.9844
+  },
+  {
+   "id": "SB:vs_LJr6_BTNr18",
+   "node": 129918,
+   "hand": "A4o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "LJ:vs_UTG1r6_LJr18_UTG1r50.4",
+   "node": 877089,
+   "hand": "T7s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -35.2188
+  },
+  {
+   "id": "BTN:vs_BTNr6_BBr30",
+   "node": 2345,
+   "hand": "JTs",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "CO:vs_HJr6_COr18_HJr50.4",
+   "node": 48348,
+   "hand": "76s",
+   "actions": [
+    "f",
+    "c",
+    "a"
+   ],
+   "freqs": {
+    "c": 35,
+    "a": 30
+   },
+   "ev_bb": -27.2656
+  },
+  {
+   "id": "STR:vs_LJr6_BTNr18",
+   "node": 129920,
+   "hand": "A5s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "BTN:vs_BTNr6_SBr30",
+   "node": 2822,
+   "hand": "T8s",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -6.0
+  },
+  {
+   "id": "BTN:vs_UTG1r6_LJr18",
+   "node": 877082,
+   "hand": "A9s",
+   "actions": [
+    "f",
+    "c",
+    "r45"
+   ],
+   "freqs": {},
+   "ev_bb": 0.0
+  },
+  {
+   "id": "SB:vs_UTG1r6_HJr18",
+   "node": 854698,
+   "hand": "T8o",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -0.5
+  },
+  {
+   "id": "STR:vs_UTG2r6_BBr30",
+   "node": 343966,
+   "hand": "83o",
+   "actions": [
+    "f",
+    "c",
+    "r75"
+   ],
+   "freqs": {},
+   "ev_bb": -2.0
+  },
+  {
+   "id": "UTG1:vs_UTG1r6_COr18",
+   "node": 843940,
+   "hand": "J3s",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {
+    "c": 35,
+    "r": 30
+   },
+   "ev_bb": -18.8594
+  },
+  {
+   "id": "HJ:vs_UTG1c",
+   "node": 387478,
+   "hand": "AJs",
+   "actions": [
+    "f",
+    "c",
+    "r8"
+   ],
+   "freqs": {
+    "r": 100
+   },
+   "ev_bb": 0.3616
+  },
+  {
+   "id": "BB:vs_UTG2r6_HJr18",
+   "node": 361566,
+   "hand": "33",
+   "actions": [
+    "f",
+    "c",
+    "r50.4"
+   ],
+   "freqs": {},
+   "ev_bb": -1.0
+  }
+ ],
+ "postflop": [
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 10,
+   "flop": "Qc8d6h",
+   "node": "ip_vs_check",
+   "combo": "Qc8d",
+   "combo_index": 805,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 19,
+   "flop": "Tc6c4d",
+   "node": "ip_vs_check",
+   "combo": "KcJc",
+   "combo_index": 982,
+   "freq_indices": [
+    0,
+    7,
+    9,
+    4
+   ],
+   "percents": [
+    0,
+    35,
+    45,
+    20
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 77,
+   "flop": "KcQc2d",
+   "node": "oop_root",
+   "combo": "Th6s",
+   "combo_index": 580,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 35,
+   "flop": "JcTc8d",
+   "node": "ip_vs_check",
+   "combo": "6h2c",
+   "combo_index": 153,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 37,
+   "flop": "9c5d2h",
+   "node": "ip_vs_check",
+   "combo": "Jd2h",
+   "combo_index": 668,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 97,
+   "flop": "QcTc7d",
+   "node": "oop_root",
+   "combo": "5s5c",
+   "combo_index": 117,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 48,
+   "flop": "QcTc6d",
+   "node": "ip_vs_check",
+   "combo": "6d5h",
+   "combo_index": 150,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 53,
+   "flop": "Kc5c5d",
+   "node": "ip_vs_check",
+   "combo": "Ks2h",
+   "combo_index": 1083,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 4,
+   "flop": "Jc8c5d",
+   "node": "oop_vs_checkbet",
+   "combo": "KdKc",
+   "combo_index": 1034,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 90,
+   "flop": "Tc9c7d",
+   "node": "ip_vs_check",
+   "combo": "KsQc",
+   "combo_index": 1121,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 49,
+   "flop": "QcTd3h",
+   "node": "ip_vs_bet",
+   "combo": "KcTh",
+   "combo_index": 980,
+   "freq_indices": [
+    0,
+    9,
+    11,
+    0
+   ],
+   "percents": [
+    0,
+    45,
+    55,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 5,
+   "flop": "Ac9c5c",
+   "node": "oop_root",
+   "combo": "Kc4h",
+   "combo_index": 956,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 47,
+   "flop": "QcTc4d",
+   "node": "oop_vs_checkbet",
+   "combo": "Jh6c",
+   "combo_index": 719,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 75,
+   "flop": "Kc9c7d",
+   "node": "oop_vs_checkbet",
+   "combo": "9s7h",
+   "combo_index": 487,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 37,
+   "flop": "9c5d2h",
+   "node": "ip_vs_check",
+   "combo": "7c4h",
+   "combo_index": 200,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 70,
+   "flop": "Tc3c3d",
+   "node": "ip_vs_bet",
+   "combo": "9s6d",
+   "combo_index": 482,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 49,
+   "flop": "QcTd3h",
+   "node": "oop_root",
+   "combo": "KsQs",
+   "combo_index": 1124,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 76,
+   "flop": "KcKd4h",
+   "node": "ip_vs_check",
+   "combo": "6d5d",
+   "combo_index": 149,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 13,
+   "flop": "6c3d3h",
+   "node": "ip_vs_bet",
+   "combo": "Qc2s",
+   "combo_index": 783,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 80,
+   "flop": "9c7d2h",
+   "node": "ip_vs_check",
+   "combo": "Td8h",
+   "combo_index": 554,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 77,
+   "flop": "KcQc2d",
+   "node": "ip_vs_bet",
+   "combo": "QdJc",
+   "combo_index": 856,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 20,
+   "flop": "Qc7d3h",
+   "node": "ip_vs_check",
+   "combo": "Ts8h",
+   "combo_index": 621,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 72,
+   "flop": "Ac9c7d",
+   "node": "ip_vs_bet",
+   "combo": "9c7h",
+   "combo_index": 400,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "oop_root",
+   "combo": "7s4h",
+   "combo_index": 263,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 82,
+   "flop": "9c8d6h",
+   "node": "ip_vs_bet",
+   "combo": "9c3c",
+   "combo_index": 382,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 66,
+   "flop": "Ac6d3h",
+   "node": "oop_vs_checkbet",
+   "combo": "Qd8h",
+   "combo_index": 846,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 77,
+   "flop": "KcQc2d",
+   "node": "ip_vs_check",
+   "combo": "7h2h",
+   "combo_index": 233,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 58,
+   "flop": "Tc6d4h",
+   "node": "oop_root",
+   "combo": "Jd9s",
+   "combo_index": 697,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 54,
+   "flop": "Kc5d5h",
+   "node": "ip_vs_check",
+   "combo": "Jd6h",
+   "combo_index": 684,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 2,
+   "flop": "Kc8d6h",
+   "node": "ip_vs_bet",
+   "combo": "Qc8h",
+   "combo_index": 806,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 39,
+   "flop": "6c4c2d",
+   "node": "oop_vs_checkbet",
+   "combo": "4h4d",
+   "combo_index": 54,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    100
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 89,
+   "flop": "QcTc2d",
+   "node": "oop_root",
+   "combo": "Ad2s",
+   "combo_index": 1179,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 96,
+   "flop": "KcTc9c",
+   "node": "oop_vs_checkbet",
+   "combo": "KdQs",
+   "combo_index": 1033,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 7,
+   "flop": "7c6c4d",
+   "node": "ip_vs_bet",
+   "combo": "9s5c",
+   "combo_index": 477,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 89,
+   "flop": "QcTc2d",
+   "node": "ip_vs_check",
+   "combo": "7c2c",
+   "combo_index": 190,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 12,
+   "flop": "8c8d5c",
+   "node": "oop_root",
+   "combo": "Td3d",
+   "combo_index": 533,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 13,
+   "flop": "6c3d3h",
+   "node": "oop_root",
+   "combo": "Qs7d",
+   "combo_index": 924,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 53,
+   "flop": "Kc5c5d",
+   "node": "ip_vs_check",
+   "combo": "Ks2d",
+   "combo_index": 1082,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 14,
+   "flop": "AcJc3d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ac8d",
+   "combo_index": 1153,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 57,
+   "flop": "QcTd9h",
+   "node": "ip_vs_bet",
+   "combo": "Kc2c",
+   "combo_index": 946,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 27,
+   "flop": "KcQdTh",
+   "node": "oop_root",
+   "combo": "6c2d",
+   "combo_index": 121,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 42,
+   "flop": "AcJd7h",
+   "node": "oop_vs_checkbet",
+   "combo": "9c5d",
+   "combo_index": 391,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "ip_vs_check",
+   "combo": "Js4h",
+   "combo_index": 751,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 56,
+   "flop": "QcTd6h",
+   "node": "ip_vs_check",
+   "combo": "Qs9c",
+   "combo_index": 931,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 7,
+   "flop": "7c6c4d",
+   "node": "ip_vs_check",
+   "combo": "KcJh",
+   "combo_index": 984,
+   "freq_indices": [
+    15,
+    0,
+    0,
+    5
+   ],
+   "percents": [
+    75,
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 0,
+   "flop": "AcJc8d",
+   "node": "oop_vs_checkbet",
+   "combo": "Qc7d",
+   "combo_index": 801,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 75,
+   "flop": "Kc9c7d",
+   "node": "ip_vs_check",
+   "combo": "7d2d",
+   "combo_index": 211,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "ip_vs_bet",
+   "combo": "Ad4s",
+   "combo_index": 1187,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 53,
+   "flop": "Kc5c5d",
+   "node": "ip_vs_bet",
+   "combo": "JsTd",
+   "combo_index": 774,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 48,
+   "flop": "QcTc6d",
+   "node": "ip_vs_check",
+   "combo": "Qc5h",
+   "combo_index": 794,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 15,
+   "flop": "Jc4c2d",
+   "node": "oop_root",
+   "combo": "9d3c",
+   "combo_index": 410,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 45,
+   "flop": "Kc5c3d",
+   "node": "oop_root",
+   "combo": "Th7c",
+   "combo_index": 581,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 94,
+   "flop": "Ac5d3h",
+   "node": "oop_root",
+   "combo": "AhAd",
+   "combo_index": 1274,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "ip_vs_check",
+   "combo": "7h3c",
+   "combo_index": 235,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 74,
+   "flop": "AcQcJd",
+   "node": "ip_vs_check",
+   "combo": "QhTd",
+   "combo_index": 894,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "ip_vs_check",
+   "combo": "9h2c",
+   "combo_index": 435,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 37,
+   "flop": "9c5d2h",
+   "node": "ip_vs_bet",
+   "combo": "Td9s",
+   "combo_index": 559,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 87,
+   "flop": "Kc4c2d",
+   "node": "oop_root",
+   "combo": "Jh5c",
+   "combo_index": 715,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "oop_vs_checkbet",
+   "combo": "Qc6h",
+   "combo_index": 798,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 64,
+   "flop": "JcJd4h",
+   "node": "oop_root",
+   "combo": "8d8c",
+   "combo_index": 324,
+   "freq_indices": [
+    3,
+    17
+   ],
+   "percents": [
+    15,
+    85
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "ip_vs_bet",
+   "combo": "Kd5s",
+   "combo_index": 1005,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 86,
+   "flop": "Jc9c8d",
+   "node": "ip_vs_check",
+   "combo": "AcJc",
+   "combo_index": 1164,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 65,
+   "flop": "5c4d2h",
+   "node": "ip_vs_bet",
+   "combo": "As5s",
+   "combo_index": 1290,
+   "freq_indices": [
+    0,
+    11,
+    9,
+    0
+   ],
+   "percents": [
+    0,
+    55,
+    45,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 63,
+   "flop": "Jc8c3d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ad4s",
+   "combo_index": 1187,
+   "freq_indices": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    100,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 93,
+   "flop": "Ac4d2h",
+   "node": "oop_root",
+   "combo": "8c2h",
+   "combo_index": 278,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 97,
+   "flop": "QcTc7d",
+   "node": "oop_vs_checkbet",
+   "combo": "Tc8c",
+   "combo_index": 520,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 63,
+   "flop": "Jc8c3d",
+   "node": "ip_vs_check",
+   "combo": "Jh3h",
+   "combo_index": 709,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 76,
+   "flop": "KcKd4h",
+   "node": "ip_vs_bet",
+   "combo": "Kd7s",
+   "combo_index": 1013,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 73,
+   "flop": "AcKc3d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ts4c",
+   "combo_index": 603,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "ip_vs_bet",
+   "combo": "4c3d",
+   "combo_index": 33,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 35,
+   "flop": "JcTc8d",
+   "node": "ip_vs_bet",
+   "combo": "Qh4s",
+   "combo_index": 872,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 93,
+   "flop": "Ac4d2h",
+   "node": "oop_vs_checkbet",
+   "combo": "Qh3h",
+   "combo_index": 867,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 4,
+   "flop": "Jc8c5d",
+   "node": "ip_vs_bet",
+   "combo": "KhQh",
+   "combo_index": 1077,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 87,
+   "flop": "Kc4c2d",
+   "node": "oop_root",
+   "combo": "Qh6h",
+   "combo_index": 879,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 82,
+   "flop": "9c8d6h",
+   "node": "oop_root",
+   "combo": "Qc2d",
+   "combo_index": 781,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 5,
+   "flop": "Ac9c5c",
+   "node": "oop_vs_checkbet",
+   "combo": "Tc8h",
+   "combo_index": 522,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "oop_vs_checkbet",
+   "combo": "Qc5c",
+   "combo_index": 792,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 96,
+   "flop": "KcTc9c",
+   "node": "oop_root",
+   "combo": "AcJc",
+   "combo_index": 1164,
+   "freq_indices": [
+    14,
+    1,
+    5,
+    0
+   ],
+   "percents": [
+    70,
+    5,
+    25,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 66,
+   "flop": "Ac6d3h",
+   "node": "oop_vs_checkbet",
+   "combo": "3c2d",
+   "combo_index": 7,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "ip_vs_bet",
+   "combo": "3c2c",
+   "combo_index": 6,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 97,
+   "flop": "QcTc7d",
+   "node": "ip_vs_bet",
+   "combo": "8s8h",
+   "combo_index": 377,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 73,
+   "flop": "AcKc3d",
+   "node": "oop_vs_checkbet",
+   "combo": "8d3c",
+   "combo_index": 304,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 72,
+   "flop": "Ac9c7d",
+   "node": "ip_vs_bet",
+   "combo": "Ac8d",
+   "combo_index": 1153,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 46,
+   "flop": "KcKdJh",
+   "node": "ip_vs_bet",
+   "combo": "4h3h",
+   "combo_index": 51,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 7,
+   "flop": "7c6c4d",
+   "node": "ip_vs_bet",
+   "combo": "Ad7c",
+   "combo_index": 1196,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 1,
+   "flop": "Jc7c4c",
+   "node": "oop_vs_checkbet",
+   "combo": "Tc8s",
+   "combo_index": 523,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "oop_root",
+   "combo": "7h4c",
+   "combo_index": 239,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "ip_vs_check",
+   "combo": "KsKc",
+   "combo_index": 1125,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 4,
+   "flop": "Jc8c5d",
+   "node": "ip_vs_check",
+   "combo": "9d7s",
+   "combo_index": 429,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 12,
+   "flop": "8c8d5c",
+   "node": "ip_vs_bet",
+   "combo": "7s3c",
+   "combo_index": 257,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 76,
+   "flop": "KcKd4h",
+   "node": "ip_vs_check",
+   "combo": "9c6c",
+   "combo_index": 394,
+   "freq_indices": [
+    1,
+    5,
+    13,
+    1
+   ],
+   "percents": [
+    5,
+    25,
+    65,
+    5
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 63,
+   "flop": "Jc8c3d",
+   "node": "ip_vs_bet",
+   "combo": "AcJd",
+   "combo_index": 1165,
+   "freq_indices": [
+    0,
+    18,
+    2,
+    0
+   ],
+   "percents": [
+    0,
+    90,
+    10,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 21,
+   "flop": "6c3c3d",
+   "node": "oop_root",
+   "combo": "Qh9c",
+   "combo_index": 889,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "oop_root",
+   "combo": "Ks4c",
+   "combo_index": 1089,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 29,
+   "flop": "Tc8c3d",
+   "node": "oop_vs_checkbet",
+   "combo": "9s4c",
+   "combo_index": 473,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 93,
+   "flop": "Ac4d2h",
+   "node": "oop_root",
+   "combo": "Jc3d",
+   "combo_index": 635,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 80,
+   "flop": "9c7d2h",
+   "node": "ip_vs_bet",
+   "combo": "4h2h",
+   "combo_index": 47,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 0,
+   "flop": "AcJc8d",
+   "node": "ip_vs_bet",
+   "combo": "Qd7h",
+   "combo_index": 842,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "oop_root",
+   "combo": "8c5h",
+   "combo_index": 290,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 97,
+   "flop": "QcTc7d",
+   "node": "oop_root",
+   "combo": "Tc6h",
+   "combo_index": 514,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 78,
+   "flop": "Qc8c4d",
+   "node": "ip_vs_check",
+   "combo": "Qd5c",
+   "combo_index": 832,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 23,
+   "flop": "8c6c2d",
+   "node": "oop_vs_checkbet",
+   "combo": "As7d",
+   "combo_index": 1296,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 72,
+   "flop": "Ac9c7d",
+   "node": "ip_vs_bet",
+   "combo": "Tc5c",
+   "combo_index": 508,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 11,
+   "flop": "8c8d5h",
+   "node": "ip_vs_bet",
+   "combo": "Qc3c",
+   "combo_index": 784,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 59,
+   "flop": "AcKc6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Kc6h",
+   "combo_index": 964,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 0,
+   "flop": "AcJc8d",
+   "node": "ip_vs_check",
+   "combo": "AdJd",
+   "combo_index": 1213,
+   "freq_indices": [
+    2,
+    3,
+    6,
+    9
+   ],
+   "percents": [
+    10,
+    15,
+    30,
+    45
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 74,
+   "flop": "AcQcJd",
+   "node": "ip_vs_check",
+   "combo": "Tc9d",
+   "combo_index": 525,
+   "freq_indices": [
+    4,
+    9,
+    2,
+    5
+   ],
+   "percents": [
+    20,
+    45,
+    10,
+    25
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 58,
+   "flop": "Tc6d4h",
+   "node": "ip_vs_bet",
+   "combo": "Jc4s",
+   "combo_index": 641,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 54,
+   "flop": "Kc5d5h",
+   "node": "ip_vs_check",
+   "combo": "Ah3c",
+   "combo_index": 1229,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 74,
+   "flop": "AcQcJd",
+   "node": "ip_vs_bet",
+   "combo": "Kc5d",
+   "combo_index": 959,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "oop_root",
+   "combo": "8h4c",
+   "combo_index": 333,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 39,
+   "flop": "6c4c2d",
+   "node": "oop_root",
+   "combo": "KcTc",
+   "combo_index": 978,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    100
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 66,
+   "flop": "Ac6d3h",
+   "node": "ip_vs_bet",
+   "combo": "KdQh",
+   "combo_index": 1032,
+   "freq_indices": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    100,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 34,
+   "flop": "JcJd9h",
+   "node": "ip_vs_bet",
+   "combo": "9h7c",
+   "combo_index": 455,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 15,
+   "flop": "Jc4c2d",
+   "node": "oop_vs_checkbet",
+   "combo": "AcQc",
+   "combo_index": 1168,
+   "freq_indices": [
+    0,
+    0,
+    2,
+    18
+   ],
+   "percents": [
+    0,
+    0,
+    10,
+    90
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 73,
+   "flop": "AcKc3d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ks5s",
+   "combo_index": 1096,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 95,
+   "flop": "KcTc2d",
+   "node": "ip_vs_bet",
+   "combo": "AhKd",
+   "combo_index": 1270,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 51,
+   "flop": "7c5d3h",
+   "node": "oop_root",
+   "combo": "AhAd",
+   "combo_index": 1274,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 87,
+   "flop": "Kc4c2d",
+   "node": "ip_vs_check",
+   "combo": "4s2s",
+   "combo_index": 58,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 37,
+   "flop": "9c5d2h",
+   "node": "ip_vs_check",
+   "combo": "6s5s",
+   "combo_index": 186,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 10,
+   "flop": "Qc8d6h",
+   "node": "ip_vs_bet",
+   "combo": "8d4d",
+   "combo_index": 309,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 44,
+   "flop": "Jc4d4h",
+   "node": "ip_vs_check",
+   "combo": "7s5s",
+   "combo_index": 268,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 31,
+   "flop": "AcJd8h",
+   "node": "oop_root",
+   "combo": "8h8c",
+   "combo_index": 349,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 92,
+   "flop": "Jc9c8c",
+   "node": "oop_root",
+   "combo": "QdQc",
+   "combo_index": 860,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 51,
+   "flop": "7c5d3h",
+   "node": "ip_vs_bet",
+   "combo": "Jh5c",
+   "combo_index": 715,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 28,
+   "flop": "Qc7c3d",
+   "node": "oop_root",
+   "combo": "AhKs",
+   "combo_index": 1272,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 52,
+   "flop": "8c6d5h",
+   "node": "ip_vs_bet",
+   "combo": "6h3d",
+   "combo_index": 158,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 51,
+   "flop": "7c5d3h",
+   "node": "ip_vs_bet",
+   "combo": "Ah6c",
+   "combo_index": 1241,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 47,
+   "flop": "QcTc4d",
+   "node": "oop_root",
+   "combo": "7d2h",
+   "combo_index": 212,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 17,
+   "flop": "KcJc6d",
+   "node": "ip_vs_bet",
+   "combo": "Td5c",
+   "combo_index": 540,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 60,
+   "flop": "AcQcTd",
+   "node": "oop_vs_checkbet",
+   "combo": "Tc4c",
+   "combo_index": 504,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 54,
+   "flop": "Kc5d5h",
+   "node": "ip_vs_check",
+   "combo": "Th9h",
+   "combo_index": 591,
+   "freq_indices": [
+    0,
+    5,
+    14,
+    1
+   ],
+   "percents": [
+    0,
+    25,
+    70,
+    5
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ac8d",
+   "combo_index": 1153,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 48,
+   "flop": "QcTc6d",
+   "node": "oop_root",
+   "combo": "Js8h",
+   "combo_index": 767,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 83,
+   "flop": "AcKd5h",
+   "node": "ip_vs_check",
+   "combo": "9s5d",
+   "combo_index": 478,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 59,
+   "flop": "AcKc6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ts3c",
+   "combo_index": 599,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 44,
+   "flop": "Jc4d4h",
+   "node": "oop_vs_checkbet",
+   "combo": "5s4d",
+   "combo_index": 114,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 44,
+   "flop": "Jc4d4h",
+   "node": "oop_vs_checkbet",
+   "combo": "8h6c",
+   "combo_index": 341,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 52,
+   "flop": "8c6d5h",
+   "node": "oop_root",
+   "combo": "Jh3c",
+   "combo_index": 707,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 43,
+   "flop": "AcTc5d",
+   "node": "oop_vs_checkbet",
+   "combo": "AdTs",
+   "combo_index": 1211,
+   "freq_indices": [
+    0,
+    0,
+    18,
+    2
+   ],
+   "percents": [
+    0,
+    0,
+    90,
+    10
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 42,
+   "flop": "AcJd7h",
+   "node": "oop_vs_checkbet",
+   "combo": "Qs6c",
+   "combo_index": 919,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 22,
+   "flop": "8c4c2d",
+   "node": "oop_root",
+   "combo": "Qc5s",
+   "combo_index": 795,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 17,
+   "flop": "KcJc6d",
+   "node": "ip_vs_check",
+   "combo": "7s4d",
+   "combo_index": 262,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 75,
+   "flop": "Kc9c7d",
+   "node": "oop_root",
+   "combo": "9s7d",
+   "combo_index": 486,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "oop_vs_checkbet",
+   "combo": "9s3d",
+   "combo_index": 470,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 1,
+   "flop": "Jc7c4c",
+   "node": "oop_root",
+   "combo": "9d2d",
+   "combo_index": 407,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 59,
+   "flop": "AcKc6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Kd8c",
+   "combo_index": 1014,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "ip_vs_bet",
+   "combo": "4c2c",
+   "combo_index": 28,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 67,
+   "flop": "Ac9d3h",
+   "node": "oop_vs_checkbet",
+   "combo": "7h5c",
+   "combo_index": 243,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 39,
+   "flop": "6c4c2d",
+   "node": "ip_vs_check",
+   "combo": "JdJc",
+   "combo_index": 702,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 59,
+   "flop": "AcKc6d",
+   "node": "oop_root",
+   "combo": "KcQc",
+   "combo_index": 986,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 25,
+   "flop": "Ac8c4d",
+   "node": "oop_vs_checkbet",
+   "combo": "ThTd",
+   "combo_index": 594,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 73,
+   "flop": "AcKc3d",
+   "node": "ip_vs_bet",
+   "combo": "7d6d",
+   "combo_index": 227,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "ip_vs_bet",
+   "combo": "Jh7c",
+   "combo_index": 723,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 90,
+   "flop": "Tc9c7d",
+   "node": "ip_vs_bet",
+   "combo": "Tc7d",
+   "combo_index": 517,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 40,
+   "flop": "Ac4c3d",
+   "node": "ip_vs_check",
+   "combo": "2s2d",
+   "combo_index": 4,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 77,
+   "flop": "KcQc2d",
+   "node": "ip_vs_check",
+   "combo": "7d2s",
+   "combo_index": 213,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 42,
+   "flop": "AcJd7h",
+   "node": "ip_vs_check",
+   "combo": "Tc8d",
+   "combo_index": 521,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 92,
+   "flop": "Jc9c8c",
+   "node": "ip_vs_check",
+   "combo": "9c8c",
+   "combo_index": 402,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 92,
+   "flop": "Jc9c8c",
+   "node": "oop_vs_checkbet",
+   "combo": "Ad2s",
+   "combo_index": 1179,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 38,
+   "flop": "Tc8d7h",
+   "node": "oop_vs_checkbet",
+   "combo": "Kd2d",
+   "combo_index": 991,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 35,
+   "flop": "JcTc8d",
+   "node": "oop_root",
+   "combo": "8s8h",
+   "combo_index": 377,
+   "freq_indices": [
+    1,
+    0,
+    1,
+    18
+   ],
+   "percents": [
+    5,
+    0,
+    5,
+    90
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 90,
+   "flop": "Tc9c7d",
+   "node": "oop_vs_checkbet",
+   "combo": "Kh5h",
+   "combo_index": 1049,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 4,
+   "flop": "Jc8c5d",
+   "node": "ip_vs_bet",
+   "combo": "7h3s",
+   "combo_index": 238,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 56,
+   "flop": "QcTd6h",
+   "node": "oop_root",
+   "combo": "Td9d",
+   "combo_index": 557,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 88,
+   "flop": "KcJc9d",
+   "node": "ip_vs_bet",
+   "combo": "3d2d",
+   "combo_index": 11,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 36,
+   "flop": "Kc7c6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Kd3c",
+   "combo_index": 994,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 51,
+   "flop": "7c5d3h",
+   "node": "ip_vs_check",
+   "combo": "KhQs",
+   "combo_index": 1078,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 51,
+   "flop": "7c5d3h",
+   "node": "ip_vs_bet",
+   "combo": "3d2d",
+   "combo_index": 11,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 94,
+   "flop": "Ac5d3h",
+   "node": "ip_vs_check",
+   "combo": "Tc5d",
+   "combo_index": 509,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 89,
+   "flop": "QcTc2d",
+   "node": "oop_root",
+   "combo": "9d6c",
+   "combo_index": 422,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 24,
+   "flop": "9c7c6d",
+   "node": "oop_root",
+   "combo": "Jd8c",
+   "combo_index": 690,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 93,
+   "flop": "Ac4d2h",
+   "node": "oop_vs_checkbet",
+   "combo": "Qd2h",
+   "combo_index": 822,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 12,
+   "flop": "8c8d5c",
+   "node": "ip_vs_bet",
+   "combo": "6h2c",
+   "combo_index": 153,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 67,
+   "flop": "Ac9d3h",
+   "node": "ip_vs_bet",
+   "combo": "Ah2c",
+   "combo_index": 1225,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 66,
+   "flop": "Ac6d3h",
+   "node": "oop_root",
+   "combo": "Jc3h",
+   "combo_index": 636,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 1,
+   "flop": "Jc7c4c",
+   "node": "ip_vs_check",
+   "combo": "9s2d",
+   "combo_index": 466,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 5,
+   "flop": "Ac9c5c",
+   "node": "ip_vs_check",
+   "combo": "7h5s",
+   "combo_index": 246,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 30,
+   "flop": "Tc8d4h",
+   "node": "ip_vs_check",
+   "combo": "Js8d",
+   "combo_index": 766,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 35,
+   "flop": "JcTc8d",
+   "node": "ip_vs_check",
+   "combo": "AhJc",
+   "combo_index": 1261,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 24,
+   "flop": "9c7c6d",
+   "node": "ip_vs_check",
+   "combo": "Ks6h",
+   "combo_index": 1099,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 15,
+   "flop": "Jc4c2d",
+   "node": "oop_root",
+   "combo": "Qc9d",
+   "combo_index": 809,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 6,
+   "flop": "AcJd3h",
+   "node": "oop_vs_checkbet",
+   "combo": "9h2h",
+   "combo_index": 437,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 54,
+   "flop": "Kc5d5h",
+   "node": "ip_vs_check",
+   "combo": "Tc6c",
+   "combo_index": 512,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "ip_vs_check",
+   "combo": "5d3d",
+   "combo_index": 83,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 36,
+   "flop": "Kc7c6d",
+   "node": "ip_vs_check",
+   "combo": "Td2d",
+   "combo_index": 529,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "oop_root",
+   "combo": "8s5s",
+   "combo_index": 366,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 84,
+   "flop": "Kc4d2h",
+   "node": "oop_root",
+   "combo": "Qd7c",
+   "combo_index": 840,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 38,
+   "flop": "Tc8d7h",
+   "node": "ip_vs_check",
+   "combo": "6h4d",
+   "combo_index": 162,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "ip_vs_check",
+   "combo": "4d2c",
+   "combo_index": 36,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 6,
+   "flop": "AcJd3h",
+   "node": "ip_vs_bet",
+   "combo": "8c6d",
+   "combo_index": 293,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 69,
+   "flop": "KcKd5c",
+   "node": "ip_vs_check",
+   "combo": "As6c",
+   "combo_index": 1291,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 91,
+   "flop": "7c5c4c",
+   "node": "ip_vs_bet",
+   "combo": "AdKc",
+   "combo_index": 1220,
+   "freq_indices": [
+    0,
+    11,
+    9,
+    0
+   ],
+   "percents": [
+    0,
+    55,
+    45,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "ip_vs_bet",
+   "combo": "Kd5h",
+   "combo_index": 1004,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 13,
+   "flop": "6c3d3h",
+   "node": "ip_vs_check",
+   "combo": "Qc9c",
+   "combo_index": 808,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 44,
+   "flop": "Jc4d4h",
+   "node": "ip_vs_bet",
+   "combo": "Qs5d",
+   "combo_index": 916,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "ip_vs_check",
+   "combo": "Td7s",
+   "combo_index": 551,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 36,
+   "flop": "Kc7c6d",
+   "node": "ip_vs_check",
+   "combo": "Ts8c",
+   "combo_index": 619,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 44,
+   "flop": "Jc4d4h",
+   "node": "ip_vs_bet",
+   "combo": "AcTs",
+   "combo_index": 1163,
+   "freq_indices": [
+    17,
+    3,
+    0,
+    0
+   ],
+   "percents": [
+    85,
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 76,
+   "flop": "KcKd4h",
+   "node": "ip_vs_check",
+   "combo": "9s2c",
+   "combo_index": 465,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "ip_vs_bet",
+   "combo": "Jh8h",
+   "combo_index": 729,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 80,
+   "flop": "9c7d2h",
+   "node": "oop_vs_checkbet",
+   "combo": "9s7s",
+   "combo_index": 488,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 92,
+   "flop": "Jc9c8c",
+   "node": "ip_vs_bet",
+   "combo": "AsTd",
+   "combo_index": 1308,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "ip_vs_bet",
+   "combo": "8c3d",
+   "combo_index": 281,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 21,
+   "flop": "6c3c3d",
+   "node": "ip_vs_bet",
+   "combo": "Ac3s",
+   "combo_index": 1135,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 30,
+   "flop": "Tc8d4h",
+   "node": "oop_vs_checkbet",
+   "combo": "Jc5c",
+   "combo_index": 642,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 34,
+   "flop": "JcJd9h",
+   "node": "ip_vs_check",
+   "combo": "8h8d",
+   "combo_index": 350,
+   "freq_indices": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    100,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 26,
+   "flop": "Kc7d3h",
+   "node": "oop_root",
+   "combo": "7c6c",
+   "combo_index": 206,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "ip_vs_bet",
+   "combo": "9h6d",
+   "combo_index": 452,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 63,
+   "flop": "Jc8c3d",
+   "node": "oop_vs_checkbet",
+   "combo": "6s5h",
+   "combo_index": 185,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 4,
+   "flop": "Jc8c5d",
+   "node": "ip_vs_bet",
+   "combo": "Qc7s",
+   "combo_index": 803,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 55,
+   "flop": "KcKdJc",
+   "node": "oop_vs_checkbet",
+   "combo": "KcTc",
+   "combo_index": 978,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 7,
+   "flop": "7c6c4d",
+   "node": "ip_vs_check",
+   "combo": "QcTh",
+   "combo_index": 814,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "oop_vs_checkbet",
+   "combo": "9h7h",
+   "combo_index": 457,
+   "freq_indices": [
+    16,
+    0,
+    4,
+    0
+   ],
+   "percents": [
+    80,
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 18,
+   "flop": "Qc8c6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Th2c",
+   "combo_index": 561,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 2,
+   "flop": "Kc8d6h",
+   "node": "oop_root",
+   "combo": "AhJh",
+   "combo_index": 1263,
+   "freq_indices": [
+    15,
+    5
+   ],
+   "percents": [
+    75,
+    25
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 30,
+   "flop": "Tc8d4h",
+   "node": "ip_vs_check",
+   "combo": "7h6h",
+   "combo_index": 249,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 24,
+   "flop": "9c7c6d",
+   "node": "oop_vs_checkbet",
+   "combo": "AcTs",
+   "combo_index": 1163,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "oop_root",
+   "combo": "Qs5s",
+   "combo_index": 918,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 15,
+   "flop": "Jc4c2d",
+   "node": "ip_vs_bet",
+   "combo": "Js3s",
+   "combo_index": 748,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 42,
+   "flop": "AcJd7h",
+   "node": "oop_root",
+   "combo": "8d5h",
+   "combo_index": 314,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 34,
+   "flop": "JcJd9h",
+   "node": "ip_vs_bet",
+   "combo": "Js6h",
+   "combo_index": 759,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 90,
+   "flop": "Tc9c7d",
+   "node": "ip_vs_check",
+   "combo": "Kc6s",
+   "combo_index": 965,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 23,
+   "flop": "8c6c2d",
+   "node": "ip_vs_bet",
+   "combo": "5c4s",
+   "combo_index": 77,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 42,
+   "flop": "AcJd7h",
+   "node": "oop_root",
+   "combo": "Kc9d",
+   "combo_index": 975,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 69,
+   "flop": "KcKd5c",
+   "node": "oop_vs_checkbet",
+   "combo": "4h2h",
+   "combo_index": 47,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 9,
+   "flop": "JcJd6c",
+   "node": "oop_root",
+   "combo": "Kh6h",
+   "combo_index": 1053,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 50,
+   "flop": "7c5d2h",
+   "node": "oop_root",
+   "combo": "6s5d",
+   "combo_index": 184,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 20,
+   "flop": "Qc7d3h",
+   "node": "ip_vs_bet",
+   "combo": "2s2c",
+   "combo_index": 3,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 50,
+   "flop": "7c5d2h",
+   "node": "ip_vs_check",
+   "combo": "Jd9d",
+   "combo_index": 695,
+   "freq_indices": [
+    12,
+    0,
+    0,
+    8
+   ],
+   "percents": [
+    60,
+    0,
+    0,
+    40
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 84,
+   "flop": "Kc4d2h",
+   "node": "oop_root",
+   "combo": "KhTs",
+   "combo_index": 1070,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 15,
+   "flop": "Jc4c2d",
+   "node": "oop_root",
+   "combo": "7s4s",
+   "combo_index": 264,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 38,
+   "flop": "Tc8d7h",
+   "node": "ip_vs_bet",
+   "combo": "Js5c",
+   "combo_index": 753,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 57,
+   "flop": "QcTd9h",
+   "node": "ip_vs_check",
+   "combo": "AcQh",
+   "combo_index": 1170,
+   "freq_indices": [
+    15,
+    4,
+    1,
+    0
+   ],
+   "percents": [
+    75,
+    20,
+    5,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 29,
+   "flop": "Tc8c3d",
+   "node": "ip_vs_check",
+   "combo": "9h6d",
+   "combo_index": 452,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 98,
+   "flop": "8c8d8h",
+   "node": "ip_vs_check",
+   "combo": "8c2d",
+   "combo_index": 277,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 22,
+   "flop": "8c4c2d",
+   "node": "ip_vs_check",
+   "combo": "Td2c",
+   "combo_index": 528,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 82,
+   "flop": "9c8d6h",
+   "node": "oop_vs_checkbet",
+   "combo": "5d2c",
+   "combo_index": 78,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 3,
+   "flop": "9c6c3d",
+   "node": "ip_vs_check",
+   "combo": "Jh6s",
+   "combo_index": 722,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 18,
+   "flop": "Qc8c6d",
+   "node": "ip_vs_bet",
+   "combo": "Th5s",
+   "combo_index": 576,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 43,
+   "flop": "AcTc5d",
+   "node": "oop_root",
+   "combo": "9s2c",
+   "combo_index": 465,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 11,
+   "flop": "8c8d5h",
+   "node": "ip_vs_bet",
+   "combo": "9d4h",
+   "combo_index": 416,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 77,
+   "flop": "KcQc2d",
+   "node": "oop_vs_checkbet",
+   "combo": "5h2s",
+   "combo_index": 94,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 45,
+   "flop": "Kc5c3d",
+   "node": "ip_vs_bet",
+   "combo": "As5c",
+   "combo_index": 1287,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 67,
+   "flop": "Ac9d3h",
+   "node": "oop_vs_checkbet",
+   "combo": "9c3c",
+   "combo_index": 382,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "oop_root",
+   "combo": "5h4s",
+   "combo_index": 102,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 79,
+   "flop": "Tc8c6d",
+   "node": "ip_vs_check",
+   "combo": "7c6c",
+   "combo_index": 206,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 45,
+   "flop": "Kc5c3d",
+   "node": "ip_vs_bet",
+   "combo": "8s7s",
+   "combo_index": 374,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "ip_vs_bet",
+   "combo": "Js5d",
+   "combo_index": 754,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 50,
+   "flop": "7c5d2h",
+   "node": "ip_vs_check",
+   "combo": "8d4h",
+   "combo_index": 310,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 63,
+   "flop": "Jc8c3d",
+   "node": "oop_root",
+   "combo": "9c2c",
+   "combo_index": 378,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 94,
+   "flop": "Ac5d3h",
+   "node": "oop_root",
+   "combo": "9h9d",
+   "combo_index": 464,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 94,
+   "flop": "Ac5d3h",
+   "node": "oop_vs_checkbet",
+   "combo": "Js6h",
+   "combo_index": 759,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 81,
+   "flop": "9c7d4h",
+   "node": "oop_root",
+   "combo": "9h3c",
+   "combo_index": 439,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 45,
+   "flop": "Kc5c3d",
+   "node": "oop_root",
+   "combo": "6c3h",
+   "combo_index": 126,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 97,
+   "flop": "QcTc7d",
+   "node": "oop_root",
+   "combo": "KsJc",
+   "combo_index": 1117,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 56,
+   "flop": "QcTd6h",
+   "node": "oop_root",
+   "combo": "Qs4h",
+   "combo_index": 913,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 48,
+   "flop": "QcTc6d",
+   "node": "ip_vs_check",
+   "combo": "AsKh",
+   "combo_index": 1321,
+   "freq_indices": [
+    6,
+    3,
+    3,
+    8
+   ],
+   "percents": [
+    30,
+    15,
+    15,
+    40
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 89,
+   "flop": "QcTc2d",
+   "node": "ip_vs_check",
+   "combo": "Qc9h",
+   "combo_index": 810,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 33,
+   "flop": "KcJd5h",
+   "node": "oop_vs_checkbet",
+   "combo": "Jc9s",
+   "combo_index": 661,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 90,
+   "flop": "Tc9c7d",
+   "node": "oop_vs_checkbet",
+   "combo": "7h3s",
+   "combo_index": 238,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 31,
+   "flop": "AcJd8h",
+   "node": "oop_vs_checkbet",
+   "combo": "Kd3h",
+   "combo_index": 996,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 48,
+   "flop": "QcTc6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Qc2s",
+   "combo_index": 783,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 78,
+   "flop": "Qc8c4d",
+   "node": "ip_vs_check",
+   "combo": "AhQh",
+   "combo_index": 1267,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 56,
+   "flop": "QcTd6h",
+   "node": "oop_root",
+   "combo": "7c5c",
+   "combo_index": 202,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 65,
+   "flop": "5c4d2h",
+   "node": "oop_vs_checkbet",
+   "combo": "9d2h",
+   "combo_index": 408,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "ip_vs_bet",
+   "combo": "8s7c",
+   "combo_index": 371,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 51,
+   "flop": "7c5d3h",
+   "node": "oop_root",
+   "combo": "9s5c",
+   "combo_index": 477,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 9,
+   "flop": "JcJd6c",
+   "node": "ip_vs_check",
+   "combo": "7s6d",
+   "combo_index": 270,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 93,
+   "flop": "Ac4d2h",
+   "node": "ip_vs_bet",
+   "combo": "QhJd",
+   "combo_index": 898,
+   "freq_indices": [
+    14,
+    5,
+    1,
+    0
+   ],
+   "percents": [
+    70,
+    25,
+    5,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 65,
+   "flop": "5c4d2h",
+   "node": "oop_vs_checkbet",
+   "combo": "4d2h",
+   "combo_index": 38,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 28,
+   "flop": "Qc7c3d",
+   "node": "oop_vs_checkbet",
+   "combo": "AdKh",
+   "combo_index": 1222,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 52,
+   "flop": "8c6d5h",
+   "node": "ip_vs_bet",
+   "combo": "9c2c",
+   "combo_index": 378,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 94,
+   "flop": "Ac5d3h",
+   "node": "oop_root",
+   "combo": "Kc8c",
+   "combo_index": 970,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_STR",
+   "flop_index": 26,
+   "flop": "Kc7d3h",
+   "node": "oop_root",
+   "combo": "QsQh",
+   "combo_index": 945,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 88,
+   "flop": "KcJc9d",
+   "node": "ip_vs_bet",
+   "combo": "KcTh",
+   "combo_index": 980,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_BTN_vs_STR",
+   "flop_index": 25,
+   "flop": "Ac8c4d",
+   "node": "ip_vs_bet",
+   "combo": "Kd3d",
+   "combo_index": 995,
+   "freq_indices": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    100,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 30,
+   "flop": "Tc8d4h",
+   "node": "ip_vs_bet",
+   "combo": "4h2h",
+   "combo_index": 47,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 82,
+   "flop": "9c8d6h",
+   "node": "ip_vs_bet",
+   "combo": "Ad9h",
+   "combo_index": 1206,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 96,
+   "flop": "KcTc9c",
+   "node": "oop_vs_checkbet",
+   "combo": "Td7d",
+   "combo_index": 549,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 61,
+   "flop": "Jc5c2d",
+   "node": "ip_vs_bet",
+   "combo": "QsQh",
+   "combo_index": 945,
+   "freq_indices": [
+    0,
+    12,
+    8,
+    0
+   ],
+   "percents": [
+    0,
+    60,
+    40,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 27,
+   "flop": "KcQdTh",
+   "node": "oop_root",
+   "combo": "9c8d",
+   "combo_index": 403,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 16,
+   "flop": "Kc8c3d",
+   "node": "ip_vs_bet",
+   "combo": "Js9s",
+   "combo_index": 772,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 17,
+   "flop": "KcJc6d",
+   "node": "oop_vs_checkbet",
+   "combo": "8s4s",
+   "combo_index": 362,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 94,
+   "flop": "Ac5d3h",
+   "node": "ip_vs_bet",
+   "combo": "KdTd",
+   "combo_index": 1023,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 62,
+   "flop": "Jc6c2d",
+   "node": "oop_root",
+   "combo": "Jc3h",
+   "combo_index": 636,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 46,
+   "flop": "KcKdJh",
+   "node": "ip_vs_bet",
+   "combo": "AsAh",
+   "combo_index": 1325,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 21,
+   "flop": "6c3c3d",
+   "node": "oop_root",
+   "combo": "7s5d",
+   "combo_index": 266,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_BTN_vs_BB",
+   "flop_index": 99,
+   "flop": "QcJcTd",
+   "node": "ip_vs_check",
+   "combo": "KsQc",
+   "combo_index": 1121,
+   "freq_indices": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "percents": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "spot": "3bp_CO_vs_BTN",
+   "flop_index": 0,
+   "flop": "AcJc8d",
+   "node": "oop_root",
+   "combo": "9h9c",
+   "combo_index": 463,
+   "freq_indices": [
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 57,
+   "flop": "QcTd9h",
+   "node": "oop_root",
+   "combo": "6h4c",
+   "combo_index": 161,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 18,
+   "flop": "Qc8c6d",
+   "node": "oop_vs_checkbet",
+   "combo": "Qd3s",
+   "combo_index": 827,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_STR",
+   "flop_index": 36,
+   "flop": "Kc7c6d",
+   "node": "oop_root",
+   "combo": "Jc4s",
+   "combo_index": 641,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_CO_vs_BTN",
+   "flop_index": 52,
+   "flop": "8c6d5h",
+   "node": "oop_vs_checkbet",
+   "combo": "Js2c",
+   "combo_index": 741,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 96,
+   "flop": "KcTc9c",
+   "node": "oop_root",
+   "combo": "6c4h",
+   "combo_index": 130,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_UTG1_vs_BB",
+   "flop_index": 97,
+   "flop": "QcTc7d",
+   "node": "oop_vs_checkbet",
+   "combo": "Ac4c",
+   "combo_index": 1136,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_BTN_vs_BB",
+   "flop_index": 3,
+   "flop": "9c6c3d",
+   "node": "ip_vs_check",
+   "combo": "3d2d",
+   "combo_index": 11,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "srp_HJ_vs_BB",
+   "flop_index": 1,
+   "flop": "Jc7c4c",
+   "node": "oop_vs_checkbet",
+   "combo": "9h3d",
+   "combo_index": 440,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "3bp_UTG1_vs_BB",
+   "flop_index": 74,
+   "flop": "AcQcJd",
+   "node": "oop_vs_checkbet",
+   "combo": "Kd2s",
+   "combo_index": 993,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "spot": "4bp_CO_vs_BTN",
+   "flop_index": 43,
+   "flop": "AcTc5d",
+   "node": "oop_vs_checkbet",
+   "combo": "Jd9d",
+   "combo_index": 695,
+   "freq_indices": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "percents": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
