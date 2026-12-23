@@ -64,3 +64,20 @@ Preflop solution `work2/p3_r8/pre`, outputs in `.`.
 - test_vectors.json: 300 preflop and 300 postflop entries
 
 **4 check(s) FAILED**
+
+## 7 Loop and model checks
+
+- **FAIL** payoff conservation (rake 0, R = 1, 300 iterations): sum of the 9 seats' EVs -0.0743 bb per hand (tolerance 0.02)
+- **FAIL** convergence of converging loop `p3` (delivered): 8 rounds, largest RFI moves 58.28, 1.87, 2.62, 2.21, 4.32, 1.46, 1.74, 1.31
+- **FAIL** convergence of `rake0`: 4 rounds, largest RFI moves 9.65, 5.23, 3.03, 4.27
+- **FAIL** convergence of `cap3`: 4 rounds, largest RFI moves 4.66, 4.68, 3.44, 2.99
+- **FAIL** convergence of `pct5`: 4 rounds, largest RFI moves 7.78, 2.13, 2.35, 1.21
+  - 3bp_BTN_vs_BB BB: mean correction 1.028, buckets 1.05 / 1.01 / 1.07 / 0.96 / 1.06; realised share turn-end 0.416 river 0.429
+  - 3bp_BTN_vs_BB BTN: mean correction 0.978, buckets 1.17 / 0.94 / 1.02 / 0.86 / 1.07; realised share turn-end 0.515 river 0.496
+  - 3bp_CO_vs_BTN CO: mean correction 0.945, buckets 1.08 / 0.74 / 1.08 / 0.85 / 1.00; realised share turn-end 0.372 river 0.342
+  - 3bp_CO_vs_BTN BTN: mean correction 1.039, buckets 1.03 / 1.07 / 1.01 / 1.02 / 1.10; realised share turn-end 0.535 river 0.563
+  - 3bp_SB_vs_BB SB: mean correction 0.868, buckets 0.99 / 0.77 / 1.00 / 0.82 / 0.85; realised share turn-end 0.396 river 0.345
+  - 3bp_SB_vs_BB BB: mean correction 1.117, buckets 1.21 / 1.14 / 1.12 / 1.04 / 1.07; realised share turn-end 0.510 river 0.561
+  - srp_BTN_vs_STR STR: mean correction 0.912, buckets 0.98 / 0.97 / 0.88 / 0.86 / 0.87; realised share turn-end 0.399 river 0.360
+  - srp_BTN_vs_STR BTN: mean correction 1.096, buckets 1.15 / 1.15 / 1.09 / 1.05 / 1.05; realised share turn-end 0.427 river 0.455
+- river error on the root strategies: mean 21.7 points, worst node 69.1 points of frequency moved between the turn-end and the river solves (96 first decisions: OOP root and IP after a check); the stored strategies are turn-end solves
