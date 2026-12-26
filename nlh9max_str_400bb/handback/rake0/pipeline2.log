@@ -1,0 +1,37 @@
+05:05 work2/rake0_r1: 100-flop pass done
+05:07 work2/rake0_r1: R regression on the pooled fits of rounds 1..1: 17 spots
+07:21 work2/rake0_r1: preflop 1000 it, RFI 8.2/11.0/13.3/17.5/17.5/26.5/32.2/57.2, chunk move 99.00
+09:34 work2/rake0_r1: preflop 2000 it, RFI 8.8/12.2/14.0/20.0/18.9/27.2/32.2/55.9, chunk move 2.42
+11:47 work2/rake0_r1: preflop 3000 it, RFI 8.9/12.2/14.3/20.2/18.7/27.3/32.7/56.1, chunk move 0.46
+14:02 work2/rake0_r1: preflop 4000 it, RFI 9.0/12.3/14.4/20.2/18.7/27.6/32.8/56.2, chunk move 0.27
+16:23 work2/rake0_r1: preflop 5000 it, RFI 9.0/12.3/14.5/20.1/18.7/27.8/32.9/56.2, chunk move 0.20
+18:33 work2/rake0_r1: preflop 6000 it, RFI 9.0/12.3/14.5/20.0/18.7/27.9/33.0/56.0, chunk move 0.14
+18:33 rake0 round 1: largest RFI move 10.88 (stable rounds 0)
+02:08 work2/rake0_r2: 100-flop pass done
+02:08 work2/rake0_r2: R regression on the pooled fits of rounds 1..2: 18 spots
+03:29 rake0 round 1: largest RFI move 10.88 (stable rounds 0)
+04:17 work2/rake0_r2: preflop 7000 it, RFI 9.0/11.6/14.0/20.1/18.6/30.6/33.0/58.5, chunk move 99.00
+06:37 work2/rake0_r2: preflop 8000 it, RFI 9.0/11.6/13.8/20.3/18.3/31.3/34.0/60.1, chunk move 1.57
+09:01 work2/rake0_r2: preflop 9000 it, RFI 9.0/11.6/13.7/20.5/18.3/31.6/34.3/60.7, chunk move 0.64
+11:26 work2/rake0_r2: preflop 10000 it, RFI 9.0/11.6/13.7/20.6/18.3/31.6/34.4/61.1, chunk move 0.32
+13:47 work2/rake0_r2: preflop 11000 it, RFI 9.0/11.6/13.7/20.7/18.2/31.7/34.6/61.3, chunk move 0.22
+16:03 work2/rake0_r2: preflop 12000 it, RFI 9.0/11.6/13.6/20.8/18.3/31.8/34.7/61.4, chunk move 0.14
+16:04 rake0 round 2: largest RFI move 5.39 (stable rounds 0)
+01:49 rake0 round 1: largest RFI move 10.88 (stable rounds 0)
+01:49 rake0 round 2: largest RFI move 5.39 (stable rounds 0)
+01:57 work2/rake0_r3: 100-flop pass done
+01:57 work2/rake0_r3: R regression on the pooled fits of rounds 1..3: 18 spots
+03:29 rake0 round 1: largest RFI move 10.88 (stable rounds 0)
+03:29 rake0 round 2: largest RFI move 5.39 (stable rounds 0)
+03:56 work2/rake0_r3: preflop 13000 it, RFI 9.1/11.9/13.9/19.8/20.3/31.4/35.1/62.2, chunk move 99.00
+05:44 work2/rake0_r3: preflop 14000 it, RFI 9.1/12.1/14.1/19.4/20.6/31.3/35.2/62.0, chunk move 0.34
+07:37 work2/rake0_r3: preflop 15000 it, RFI 9.1/12.2/14.1/19.4/20.7/31.3/35.2/62.0, chunk move 0.12
+07:37 rake0 round 3: largest RFI move 2.41 (stable rounds 0)
+15:34 work2/rake0_r4: 100-flop pass done
+15:35 work2/rake0_r4: R regression on the pooled fits of rounds 1..4: 18 spots
+17:13 work2/rake0_r4: preflop 16000 it, RFI 9.5/12.8/14.4/19.8/20.8/31.0/35.4/63.5, chunk move 99.00
+18:51 work2/rake0_r4: preflop 17000 it, RFI 9.6/12.9/14.5/20.0/21.0/30.6/35.6/63.7, chunk move 0.42
+20:47 work2/rake0_r4: preflop 18000 it, RFI 9.6/12.8/14.5/20.0/21.2/30.3/35.6/63.8, chunk move 0.30
+22:44 work2/rake0_r4: preflop 19000 it, RFI 9.5/12.8/14.6/20.0/21.3/30.2/35.5/63.8, chunk move 0.07
+22:45 rake0 round 4: largest RFI move 1.82 (stable rounds 0)
+22:45 P3_DONE rake0 work2/rake0_r4/pre at the round cap

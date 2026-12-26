@@ -7,3 +7,4 @@ restored work2/p3_r6: fit.json, spots_used.json
 restored work2/p3_r7: fit.json, spots_used.json
 restored work2/p3_r8: fit.json, pre.log, pre.strat, spots_used.json, summary.json
 import done; start the variant from work2/p3_r8
+handback rake0: work2/rake0_r4
