@@ -110,7 +110,7 @@ Passes: strategy sums, quantisation, packer match, RFI width ordering, BB defenc
 ## Alternative solver run (alpha 1.0), not delivered
 - Setting: DCFR alpha 1.0 (default 1.5), everything else as the main run. Scratch build only; the parameter is not exposed in the committed `src/tools/postflop.c`.
 - Result on all 1,100 solves: 1,065 at or below 0.5%, against 1,086 for the delivered set. The worst solve fell from 5.362% to 2.677%.
-- 29 solves that were at or below 0.5% under the delivered set are now above it. Three spots (srp_CO_vs_BTN, srp_UTG1_vs_BB, and the rest of the set) are reported per spot in the run log.
+- 29 solves that were at or below 0.5% under the delivered set are now above it, almost all in srp_CO_vs_BTN (and a few in srp_UTG1_vs_BB). Per-solve results are in the scratch run folder work2/altC_full/.
 - CPU-hours for the alpha 1.0 run: 36.5 h (solver timings on disk).
 - Decision: keep the delivered set. Mixing the two settings would make the delivery internally inconsistent.
 - Container restarts stopped the run four times; each time it resumed from finished solves.
