@@ -1,3 +1,14 @@
+Traceback (most recent call last):
+  File "/home/user/claudecalc2/nlh_straddle/src/fit_r.py", line 172, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/claudecalc2/nlh_straddle/src/fit_r.py", line 151, in main
+    E, P = load_eq()
+           ~~~~~~~^^
+  File "/home/user/claudecalc2/nlh_straddle/src/fit_r.py", line 33, in load_eq
+    E = np.fromfile(f"{work}/eq169.bin", np.float64, 169 * 169).reshape(169, 169)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/eq169.bin'
 srp_BTN_vs_BB: skipped (a range has under 1 combo: 0.00 / 430.68)
 srp_BTN_vs_SB: skipped (a range has under 1 combo: 0.00 / 430.68)
 srp_BTN_vs_STR   flops 100 rho 0.150 (rake 2.03bb) OOP STR R 0.837 share 0.337 IP BTN R 1.119 share 0.512 | buckets OOP ['0.91', '0.83', '0.73', '0.86', '0.87'] IP ['1.09', '1.04', '1.07', '1.09', '1.33'] | fit rmse 0.055/0.076 maxexpl 0.50%
