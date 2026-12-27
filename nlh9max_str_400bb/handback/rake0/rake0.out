@@ -36,3 +36,4 @@ step failed (1): python3 /home/user/claudecalc2/nlh_straddle/src/fit_r.py work2/
 22:44 work2/rake0_r4: preflop 19000 it, RFI 9.5/12.8/14.6/20.0/21.3/30.2/35.5/63.8, chunk move 0.07
 22:45 rake0 round 4: largest RFI move 1.82 (stable rounds 0)
 22:45 P3_DONE rake0 work2/rake0_r4/pre at the round cap
+HELPER_DONE rake0
