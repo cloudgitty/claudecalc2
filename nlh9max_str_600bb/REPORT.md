@@ -1,6 +1,6 @@
 # NLH 9-max, 600bb, straddle: report
 
-Status: solves and delivery are complete; the divergence re-solve was not run. The 2,000-iteration results stand and are reported as unconverged, as decided (stop at the cap).
+Status: the delivered postflop solves are the original 1,100-solve set (11 spots x 100 flops, default DCFR alpha 1.5). Of these, 1,086 are at or below the 0.5% target and 14 are above it. An alpha 1.0 variant was also run on all 1,100 solves; it was not adopted (see Alternative solver run).
 
 ## Method
 - Engine: `nlh_straddle/` (MCCFR preflop over 9 seats; discounted CFR postflop, heads-up tree with turn-end solves).
@@ -106,3 +106,49 @@ Passes: strategy sums, quantisation, packer match, RFI width ordering, BB defenc
 - 32 (now {len(ufl)} on disk) unconverged solves reported as they are.
 - 40% 4-bet count not measured.
 - Helpers' `xfer600-*` branches (`xfer600-jobs`, `xfer600-s1`, `xfer600-s2`, `xfer600-s3`, `xfer600-test`) must be deleted by hand.
+
+## Alternative solver run (alpha 1.0), not delivered
+- Setting: DCFR alpha 1.0 (default 1.5), everything else as the main run. Scratch build only; the parameter is not exposed in the committed `src/tools/postflop.c`.
+- Result on all 1,100 solves: 1,065 at or below 0.5%, against 1,086 for the delivered set. The worst solve fell from 5.362% to 2.677%.
+- 29 solves that were at or below 0.5% under the delivered set are now above it, almost all in srp_CO_vs_BTN (and a few in srp_UTG1_vs_BB). Per-solve results are in the scratch run folder work2/altC_full/.
+- CPU-hours for the alpha 1.0 run: 36.5 h (solver timings on disk).
+- Decision: keep the delivered set. Mixing the two settings would make the delivery internally inconsistent.
+- Container restarts stopped the run four times; each time it resumed from finished solves.
+
+## Corrections
+- The delivery pass covers 1,100 solves (11 spots x 100 flops). An earlier line in this report and in PROGRESS.md said 275; 275 was the count the final delivery pass ran fresh, the rest came from earlier runs.
+- Checkpointing does not change results (checked on one spot). A scratch build of the solver gave a different trajectory from the production binary with identical settings, so the divergence is sensitive to rounding. Treat single-spot comparisons with caution.
+
+## Final decision: delivered set kept (option 2)
+The delivered postflop set (1,100 solves, default DCFR alpha 1.5, gamma 2) is final. The 14 solves listed below are above the 0.5% target and are reported as unconverged. They are not re-solved.
+
+| Spot | Flop | Expl. % (worse side) | Iterations | Re-solved after divergence |
+|---|---|---|---|---|
+| srp_CO_vs_BTN | 018 Qc8c6d | 0.861 | 400 | yes |
+| srp_CO_vs_BTN | 028 Qc7c3d | 0.909 | 440 | yes |
+| srp_CO_vs_BTN | 029 Tc8c3d | 0.590 | 490 | yes |
+| srp_CO_vs_BTN | 067 Ac9d3h | 1.163 | 930 | yes |
+| srp_CO_vs_BTN | 077 KcQc2d | 0.665 | 370 | yes |
+| srp_CO_vs_BTN | 078 Qc8c4d | 0.732 | 430 | yes |
+| srp_CO_vs_BTN | 096 KcTc9c | 1.919 | 250 | yes |
+| srp_UTG1_vs_BB | 010 Qc8d6h | 1.282 | 2000 | no |
+| srp_UTG1_vs_BB | 020 Qc7d3h | 0.778 | 2000 | no |
+| srp_UTG1_vs_BB | 028 Qc7c3d | 2.246 | 2000 | no |
+| srp_UTG1_vs_BB | 047 QcTc4d | 4.774 | 2000 | no |
+| srp_UTG1_vs_BB | 048 QcTc6d | 4.848 | 2000 | no |
+| srp_UTG1_vs_BB | 049 QcTd3h | 5.301 | 2000 | no |
+| srp_UTG1_vs_BB | 056 QcTd6h | 5.362 | 2000 | no |
+
+## Variant grid on the 14 unconverged solves (not adopted)
+Same tree, 2,000-iteration cap. Count of solves at or below 0.5%, out of 14:
+- Delivered (alpha 1.5, gamma 2): 0
+- gamma 1.0: 5
+- alpha 1.0, gamma 1.0: 6
+- alpha 1.0, gamma 3.0: 8, but several solves that were fine in the delivered set get worse (e.g. 0.86% to 2.4%)
+
+No setting dominates, so none was adopted.
+
+## Not finished
+- 40% 4-bet firing count: not measured.
+- Turn-only spot list: see the Method section; the river correction covers six spots.
+- Solver-precision (float vs double) test: not done; it would need a code change and a full re-run.
