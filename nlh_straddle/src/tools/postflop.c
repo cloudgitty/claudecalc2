@@ -116,9 +116,11 @@ static void write_node(FILE *f, ss_solver *S, int node)
     fwrite(&nact, 4, 1, f);
     for (int i = 0; i < nact; i++) { int32_t a = ss_node_action(S, ss_node_child(S, node, i)); fwrite(&a, 4, 1, f); }
     for (int i = 0; i < nact; i++) { float x = (float)ss_node_amount(S, ss_node_child(S, node, i)); fwrite(&x, 4, 1, f); }
-    float *st = malloc(sizeof(float) * 1326 * (size_t)nact);
+    double *st = malloc(sizeof(double) * 1326 * (size_t)nact);
+    float *stf = malloc(sizeof(float) * 1326 * (size_t)nact);
     ss_node_strategy(S, node, st);
-    fwrite(st, sizeof(float), 1326 * (size_t)nact, f);
+    for (size_t i = 0; i < 1326 * (size_t)nact; i++) stf[i] = (float)st[i];
+    fwrite(stf, sizeof(float), 1326 * (size_t)nact, f);
     free(st);
 }
 
@@ -138,8 +140,10 @@ int main(int argc, char **argv)
     c.pot = atof(argv[2]);
     c.stack = atof(argv[3]);
     float *r0 = read_range(argv[4]), *r1 = read_range(argv[5]);
-    c.range[0] = r0;
-    c.range[1] = r1;
+    static double dr0[1326], dr1[1326];
+    for (int i = 0; i < 1326; i++) { dr0[i] = r0[i]; dr1[i] = r1[i]; }
+    c.range[0] = dr0;
+    c.range[1] = dr1;
     const char *prefix = argv[6];
     c.num_bet_sizes = 3;
     c.bet_sizes[0] = 0.33; c.bet_sizes[1] = 0.66; c.bet_sizes[2] = 1.25;
@@ -250,12 +254,11 @@ int main(int argc, char **argv)
     write_node(f, S, n1);
     write_node(f, S, bet0);
     write_node(f, S, ipbet);
-    float *ev = malloc(sizeof(float) * 1326), *br = malloc(sizeof(float) * 1326);
+    double *ev = malloc(sizeof(double) * 1326), *br = malloc(sizeof(double) * 1326);
     float evs[2][1326], brs[2][1326];
     for (int p = 0; p < 2; p++) {
         ss_root_combo_values(S, p, ev, br);
-        memcpy(evs[p], ev, sizeof(float) * 1326);
-        memcpy(brs[p], br, sizeof(float) * 1326);
+        for (int i = 0; i < 1326; i++) { evs[p][i] = (float)ev[i]; brs[p][i] = (float)br[i]; }
     }
     fwrite(evs, sizeof(float), 2 * 1326, f);
     fwrite(brs, sizeof(float), 2 * 1326, f);

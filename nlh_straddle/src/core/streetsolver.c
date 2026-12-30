@@ -43,13 +43,13 @@ typedef struct {
     uint8_t pad[2];
     int32_t child;       /* first child */
     int32_t util;        /* terminal payoff entry */
-    float amount;        /* actor's street investment after the action */
-    float pot;           /* chips in the middle at this node */
-    int64_t data;        /* decision: float offset into store; chance: offset into cmaps */
+    double amount;        /* actor's street investment after the action */
+    double pot;           /* chips in the middle at this node */
+    int64_t data;        /* decision: double offset into store; chance: offset into cmaps */
 } Node;
 
 typedef struct {
-    float u[2][3];       /* [player][win, lose, tie], payoff units, shifted by baseline */
+    double u[2][3];       /* [player][win, lose, tie], payoff units, shifted by baseline */
     double key0, key1;
 } Util;
 
@@ -61,7 +61,7 @@ typedef struct {
 } SortedCombo;
 
 typedef struct {
-    float *base;
+    double *base;
     size_t cap, top;     /* in floats */
 } Arena;
 
@@ -85,16 +85,16 @@ struct ss_solver {
     int n[2];
     uint16_t *combo[2];
     uint8_t *c1[2], *c2[2];
-    float *w[2];
+    double *w[2];
     int16_t *same[2];        /* index of the same combo in the other player's list, or -1 */
     int16_t *live_of[2];     /* combo index -> live index or -1 (1326 entries) */
 
     /* tree */
     Node *nodes;
     size_t nnodes, cap_nodes;
-    float *store;            /* float32 storage, or NULL when compact */
+    double *store;            /* float32 storage, or NULL when compact */
     uint16_t *cstore;        /* 16-bit storage (compact mode) */
-    float *scales;           /* compact mode: 2 per decision node (regrets, strategy sums) */
+    double *scales;           /* compact mode: 2 per decision node (regrets, strategy sums) */
     size_t nstore;           /* values per array set (regrets + strategy sums) */
     size_t ndecisions;
     int compact;
@@ -131,7 +131,7 @@ struct ss_solver {
     tp_pool *pool;
     int iter;
     int warm;                /* first iteration keeps the regrets (warm start) */
-    float disc_pos, disc_neg, disc_strat;
+    double disc_pos, disc_neg, disc_strat;
     atomic_int cancel;
     atomic_int progress_iter;
     _Atomic double progress_expl;
@@ -189,14 +189,14 @@ static void set_err(char *err, size_t len, const char *fmt, ...)
 /* ------------------------------------------------------------------------ */
 /* Scratch arenas (one per worker thread)                                   */
 
-static float *arena_alloc(Arena *a, size_t n)
+static double *arena_alloc(Arena *a, size_t n)
 {
     size_t need = (n + 15) & ~(size_t)15;
     if (a->top + need > a->cap) {
         fprintf(stderr, "streetsolver: scratch arena overflow (%zu + %zu > %zu)\n", a->top, need, a->cap);
         abort();
     }
-    float *p = a->base + a->top;
+    double *p = a->base + a->top;
     a->top += need;
     return p;
 }
@@ -282,9 +282,9 @@ static int util_get(ss_solver *S, double ti0, double ti1)
     outcome_values(S, ti0, ti1, 1, v[1]);
     outcome_values(S, ti0, ti1, 2, v[2]);
     for (int p = 0; p < 2; p++) {
-        u->u[p][0] = (float)(v[p][p] - S->baseline[p]);          /* p wins */
-        u->u[p][1] = (float)(v[1 - p][p] - S->baseline[p]);      /* other wins */
-        u->u[p][2] = (float)(v[2][p] - S->baseline[p]);
+        u->u[p][0] = (double)(v[p][p] - S->baseline[p]);          /* p wins */
+        u->u[p][1] = (double)(v[1 - p][p] - S->baseline[p]);      /* other wins */
+        u->u[p][2] = (double)(v[2][p] - S->baseline[p]);
     }
     S->util_hash[h] = S->nutils;
     return S->nutils++;
@@ -533,7 +533,7 @@ static int build_chance(ss_solver *S, int64_t idx, const BuildState *next)
         Node *ch = &S->nodes[first + s];
         ch->act = SS_ACT_DEAL;
         ch->card = slot_card[s];
-        ch->pot = (float)(cs.pot_start);
+        ch->pot = (double)(cs.pot_start);
         if (build_decision(S, first + s, &cs)) return -1;
     }
     return 0;
@@ -645,7 +645,7 @@ static int build_decision(ss_solver *S, int64_t idx, const BuildState *bs)
         nd->street_len = (uint8_t)bs->street_len;
         nd->data = (int64_t)S->nstore;
         nd->util = (int32_t)S->ndecisions++;   /* decision ordinal (scales in compact mode) */
-        if (!nd->pot) nd->pot = (float)pot_now;
+        if (!nd->pot) nd->pot = (double)pot_now;
     }
     S->nstore += 2 * (size_t)na * (size_t)me_n;
 
@@ -656,9 +656,9 @@ static int build_decision(ss_solver *S, int64_t idx, const BuildState *bs)
         {
             Node *ch = &S->nodes[ci];
             ch->act = (uint8_t)acts[a].act;
-            ch->amount = (float)acts[a].amount;
+            ch->amount = (double)acts[a].amount;
             ch->street_len = (uint8_t)bs->street_len;
-            ch->pot = (float)(bs->pot_start + nx.inv[0] + nx.inv[1]);
+            ch->pot = (double)(bs->pot_start + nx.inv[0] + nx.inv[1]);
         }
         int r;
         switch (acts[a].act) {
@@ -719,7 +719,7 @@ static int setup_ranges(ss_solver *S)
         for (int ci = 0; ci < NUM_COMBOS; ci++) {
             int hi, lo;
             combo_cards(ci, &hi, &lo);
-            float wt = S->cfg.range[p][ci];
+            double wt = S->cfg.range[p][ci];
             if (!(wt >= 0.0f) || wt > 1.0f) return -1;
             if (wt > 0.0f && !on_board[hi] && !on_board[lo]) cnt++;
         }
@@ -728,7 +728,7 @@ static int setup_ranges(ss_solver *S)
         S->combo[p] = xcalloc(S, (size_t)cnt, sizeof(uint16_t));
         S->c1[p] = xcalloc(S, (size_t)cnt, 1);
         S->c2[p] = xcalloc(S, (size_t)cnt, 1);
-        S->w[p] = xcalloc(S, (size_t)cnt, sizeof(float));
+        S->w[p] = xcalloc(S, (size_t)cnt, sizeof(double));
         S->same[p] = xcalloc(S, (size_t)cnt, sizeof(int16_t));
         S->live_of[p] = xcalloc(S, NUM_COMBOS, sizeof(int16_t));
         if (!S->combo[p] || !S->c1[p] || !S->c2[p] || !S->w[p] || !S->same[p] || !S->live_of[p]) return -1;
@@ -736,7 +736,7 @@ static int setup_ranges(ss_solver *S)
         for (int ci = 0; ci < NUM_COMBOS; ci++) {
             int hi, lo;
             combo_cards(ci, &hi, &lo);
-            float wt = S->cfg.range[p][ci];
+            double wt = S->cfg.range[p][ci];
             S->live_of[p][ci] = -1;
             if (wt > 0.0f && !on_board[hi] && !on_board[lo]) {
                 S->combo[p][k] = (uint16_t)ci;
@@ -754,13 +754,13 @@ static int setup_ranges(ss_solver *S)
 }
 
 /* Sum over opponent combos compatible with each own combo of reach (fold-style). */
-static void compat_mass(const ss_solver *S, int me, const float *reach, float *out)
+static void compat_mass(const ss_solver *S, int me, const double *reach, double *out)
 {
     int op = 1 - me;
-    float cs[52] = { 0 }, tot = 0.0f;
+    double cs[52] = { 0 }, tot = 0.0f;
     const uint8_t *a = S->c1[op], *b = S->c2[op];
     for (int v = 0; v < S->n[op]; v++) {
-        float r = reach[v];
+        double r = reach[v];
         tot += r;
         cs[a[v]] += r;
         cs[b[v]] += r;
@@ -768,7 +768,7 @@ static void compat_mass(const ss_solver *S, int me, const float *reach, float *o
     const uint8_t *x = S->c1[me], *y = S->c2[me];
     const int16_t *sm = S->same[me];
     for (int h = 0; h < S->n[me]; h++) {
-        float m = tot - cs[x[h]] - cs[y[h]];
+        double m = tot - cs[x[h]] - cs[y[h]];
         if (sm[h] >= 0) m += reach[sm[h]];
         out[h] = m;
     }
@@ -918,7 +918,7 @@ ss_solver *ss_create(const ss_config *cfg, char *err, size_t err_len)
     bs.stack = cfg->stack;
     int64_t root = new_nodes(S, 1);
     if (root != 0) { set_err(err, err_len, "out of memory"); ss_destroy(S); return NULL; }
-    S->nodes[0].pot = (float)cfg->pot;
+    S->nodes[0].pot = (double)cfg->pot;
     S->nodes[0].street_len = (uint8_t)S->root_len;
     if (cfg->stack <= 0.0) {
         if (make_terminal(S, 0, SS_NODE_SHOWDOWN, 0, 0, 0)) { set_err(err, err_len, "tree build failed"); ss_destroy(S); return NULL; }
@@ -934,10 +934,10 @@ ss_solver *ss_create(const ss_config *cfg, char *err, size_t err_len)
 
     /* Memory check before the large allocations. */
     size_t sb_bytes = (size_t)S->nboards * (size_t)(S->n[0] + S->n[1]) * sizeof(SortedCombo);
-    size_t fixed = S->mem_cur + sb_bytes + (size_t)S->nworkers * S->scratch_floats * sizeof(float);
-    size_t need = fixed + S->nstore * sizeof(float);
-    size_t need_compact = fixed + S->nstore * sizeof(uint16_t) + 2 * S->ndecisions * sizeof(float) +
-                          (size_t)S->nworkers * 8 * (N + 16) * sizeof(float);
+    size_t fixed = S->mem_cur + sb_bytes + (size_t)S->nworkers * S->scratch_floats * sizeof(double);
+    size_t need = fixed + S->nstore * sizeof(double);
+    size_t need_compact = fixed + S->nstore * sizeof(uint16_t) + 2 * S->ndecisions * sizeof(double) +
+                          (size_t)S->nworkers * 8 * (N + 16) * sizeof(double);
     S->compact = cfg->compact_storage == 1 || (cfg->compact_storage == 2 && cfg->memory_limit && need > cfg->memory_limit);
     if (S->compact) {
         /* room to decode two arrays per decision level */
@@ -952,9 +952,9 @@ ss_solver *ss_create(const ss_config *cfg, char *err, size_t err_len)
 
     if (S->compact) {
         S->cstore = xcalloc(S, S->nstore, sizeof(uint16_t));
-        S->scales = xcalloc(S, 2 * S->ndecisions, sizeof(float));
+        S->scales = xcalloc(S, 2 * S->ndecisions, sizeof(double));
     } else {
-        S->store = xcalloc(S, S->nstore, sizeof(float));
+        S->store = xcalloc(S, S->nstore, sizeof(double));
     }
     S->arena = xcalloc(S, (size_t)S->nworkers, sizeof(Arena));
     if ((!S->store && !S->cstore) || (S->compact && !S->scales) || !S->arena) {
@@ -963,7 +963,7 @@ ss_solver *ss_create(const ss_config *cfg, char *err, size_t err_len)
         return NULL;
     }
     for (int i = 0; i < S->nworkers; i++) {
-        S->arena[i].base = xcalloc(S, S->scratch_floats, sizeof(float));
+        S->arena[i].base = xcalloc(S, S->scratch_floats, sizeof(double));
         S->arena[i].cap = S->scratch_floats;
         if (!S->arena[i].base) { set_err(err, err_len, "out of memory"); ss_destroy(S); return NULL; }
     }
@@ -976,12 +976,12 @@ ss_solver *ss_create(const ss_config *cfg, char *err, size_t err_len)
 
     /* Normaliser: weight of all compatible starting combo pairs. */
     {
-        float *m = xcalloc(S, (size_t)S->n[0], sizeof(float));
+        double *m = xcalloc(S, (size_t)S->n[0], sizeof(double));
         if (!m) { set_err(err, err_len, "out of memory"); ss_destroy(S); return NULL; }
         compat_mass(S, 0, S->w[1], m);
         double z = 0.0;
         for (int h = 0; h < S->n[0]; h++) z += (double)S->w[0][h] * m[h];
-        xfree(S, m, (size_t)S->n[0], sizeof(float));
+        xfree(S, m, (size_t)S->n[0], sizeof(double));
         if (!(z > 0)) { set_err(err, err_len, "the ranges have no compatible combos"); ss_destroy(S); return NULL; }
         S->norm = z;
     }
@@ -1000,7 +1000,7 @@ void ss_destroy(ss_solver *S)
         xfree(S, S->combo[p], (size_t)S->n[p], sizeof(uint16_t));
         xfree(S, S->c1[p], (size_t)S->n[p], 1);
         xfree(S, S->c2[p], (size_t)S->n[p], 1);
-        xfree(S, S->w[p], (size_t)S->n[p], sizeof(float));
+        xfree(S, S->w[p], (size_t)S->n[p], sizeof(double));
         xfree(S, S->same[p], (size_t)S->n[p], sizeof(int16_t));
         xfree(S, S->live_of[p], NUM_COMBOS, sizeof(int16_t));
         for (int k = 0; k < 24; k++) xfree(S, S->permc[p][k], (size_t)S->n[p], sizeof(int16_t));
@@ -1010,15 +1010,15 @@ void ss_destroy(ss_solver *S)
     for (int t = 0; t < 52; t++)
         if (S->tq[t]) xfree(S, S->tq[t], (size_t)S->n[0] * (size_t)S->n[1], 1);
     xfree(S, S->nodes, S->cap_nodes, sizeof(Node));
-    if (S->store) xfree(S, S->store, S->nstore, sizeof(float));
+    if (S->store) xfree(S, S->store, S->nstore, sizeof(double));
     if (S->cstore) xfree(S, S->cstore, S->nstore, sizeof(uint16_t));
-    if (S->scales) xfree(S, S->scales, 2 * S->ndecisions, sizeof(float));
+    if (S->scales) xfree(S, S->scales, 2 * S->ndecisions, sizeof(double));
     xfree(S, S->cmaps, S->cap_cmaps, 1);
     xfree(S, S->utils, (size_t)S->cap_utils, sizeof(Util));
     xfree(S, S->board_id, 52 * 52, sizeof(int32_t));
     xfree(S, S->sb, S->nsb, sizeof(SortedCombo));
     if (S->arena) {
-        for (int i = 0; i < S->nworkers; i++) xfree(S, S->arena[i].base, S->arena[i].cap, sizeof(float));
+        for (int i = 0; i < S->nworkers; i++) xfree(S, S->arena[i].base, S->arena[i].cap, sizeof(double));
         xfree(S, S->arena, (size_t)S->nworkers, sizeof(Arena));
     }
     free(S);
@@ -1033,31 +1033,31 @@ typedef struct {
     ss_solver *S;
     int mode, trav;
     int64_t node;
-    const float *reach;
-    float *bufs;          /* nslots * stride */
+    const double *reach;
+    double *bufs;          /* nslots * stride */
     size_t stride;
     Path path;
 } ChanceJob;
 
-static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const float *reach, float *out,
+static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const double *reach, double *out,
                  Path path, int allow_par);
 
 /* Regret matching (current strategy) or normalised strategy sum (average). */
-static void strategy_from(const float *src, int k, int n, int positive_part, float *sig, float *tmp)
+static void strategy_from(const double *src, int k, int n, int positive_part, double *sig, double *tmp)
 {
     for (int h = 0; h < n; h++) tmp[h] = 0.0f;
     for (int a = 0; a < k; a++) {
-        const float *r = src + (size_t)a * n;
-        float *s = sig + (size_t)a * n;
+        const double *r = src + (size_t)a * n;
+        double *s = sig + (size_t)a * n;
         if (positive_part)
-            for (int h = 0; h < n; h++) { float x = r[h] > 0.0f ? r[h] : 0.0f; s[h] = x; tmp[h] += x; }
+            for (int h = 0; h < n; h++) { double x = r[h] > 0.0f ? r[h] : 0.0f; s[h] = x; tmp[h] += x; }
         else
             for (int h = 0; h < n; h++) { s[h] = r[h]; tmp[h] += r[h]; }
     }
     for (int h = 0; h < n; h++) tmp[h] = tmp[h] > 0.0f ? 1.0f / tmp[h] : 0.0f;
-    float uni = 1.0f / (float)k;
+    double uni = 1.0f / (double)k;
     for (int a = 0; a < k; a++) {
-        float *s = sig + (size_t)a * n;
+        double *s = sig + (size_t)a * n;
         for (int h = 0; h < n; h++) s[h] = tmp[h] > 0.0f ? s[h] * tmp[h] : uni;
     }
 }
@@ -1071,17 +1071,17 @@ static void strategy_from(const float *src, int k, int n, int positive_part, flo
  * opponent's sorted list for W, a short pass over each group of equal strength
  * for Q, and per-card sums to remove blocked combos.
  */
-static void showdown(const ss_solver *S, int id, int trav, const float *reach, const float *u, float scale, float *out)
+static void showdown(const ss_solver *S, int id, int trav, const double *reach, const double *u, double scale, double *out)
 {
     int op = 1 - trav;
     const SortedCombo *T = S->sb + S->sb_off[trav][id];
     const SortedCombo *O = S->sb + S->sb_off[op][id];
     int nt = S->sb_cnt[trav][id], no = S->sb_cnt[op][id];
-    float uw = u[0] * scale, ul = u[1] * scale, ut = u[2] * scale;
-    float dw = uw - ul, dq = ut - ul;
+    double uw = u[0] * scale, ul = u[1] * scale, ut = u[2] * scale;
+    double dw = uw - ul, dq = ut - ul;
     /* cumulative sums kept in two interleaved halves to shorten dependency chains */
-    float cs0[52], cs1[52], cs_eq[52];
-    float t0 = 0.0f, t1 = 0.0f;
+    double cs0[52], cs1[52], cs_eq[52];
+    double t0 = 0.0f, t1 = 0.0f;
     memset(cs0, 0, sizeof(cs0));
     memset(cs1, 0, sizeof(cs1));
     memset(cs_eq, 0, sizeof(cs_eq));
@@ -1089,60 +1089,60 @@ static void showdown(const ss_solver *S, int id, int trav, const float *reach, c
     while (i < nt) {
         uint16_t st = T[i].str;
         while (jl + 1 < no && O[jl + 1].str < st) {
-            float r0 = reach[O[jl].idx], r1 = reach[O[jl + 1].idx];
+            double r0 = reach[O[jl].idx], r1 = reach[O[jl + 1].idx];
             t0 += r0; cs0[O[jl].a] += r0; cs0[O[jl].b] += r0;
             t1 += r1; cs1[O[jl + 1].a] += r1; cs1[O[jl + 1].b] += r1;
             jl += 2;
         }
         if (jl < no && O[jl].str < st) {
-            float r0 = reach[O[jl].idx];
+            double r0 = reach[O[jl].idx];
             t0 += r0; cs0[O[jl].a] += r0; cs0[O[jl].b] += r0;
             jl++;
         }
         int je = jl;
-        float tot_eq = 0.0f;
+        double tot_eq = 0.0f;
         while (je < no && O[je].str == st) {
-            float r = reach[O[je].idx];
+            double r = reach[O[je].idx];
             tot_eq += r; cs_eq[O[je].a] += r; cs_eq[O[je].b] += r;
             je++;
         }
-        float tot = t0 + t1;
+        double tot = t0 + t1;
         for (; i < nt && T[i].str == st; i++) {
             int x = T[i].a, y = T[i].b;
-            float rs = T[i].same >= 0 ? reach[T[i].same] : 0.0f;   /* the identical combo ties */
-            float W = tot - (cs0[x] + cs1[x]) - (cs0[y] + cs1[y]);
-            float Q = tot_eq - cs_eq[x] - cs_eq[y] + rs;
+            double rs = T[i].same >= 0 ? reach[T[i].same] : 0.0f;   /* the identical combo ties */
+            double W = tot - (cs0[x] + cs1[x]) - (cs0[y] + cs1[y]);
+            double Q = tot_eq - cs_eq[x] - cs_eq[y] + rs;
             out[T[i].idx] += dw * W + dq * Q;
         }
         for (int j = jl; j < je; j++) { cs_eq[O[j].a] = 0.0f; cs_eq[O[j].b] = 0.0f; }
     }
     /* finish the cumulative sums: they now cover every opponent combo -> ul * C */
     for (; jl < no; jl++) {
-        float r = reach[O[jl].idx];
+        double r = reach[O[jl].idx];
         t0 += r; cs0[O[jl].a] += r; cs0[O[jl].b] += r;
     }
-    float tot = t0 + t1;
+    double tot = t0 + t1;
     for (int c = 0; c < 52; c++) cs0[c] += cs1[c];
     for (i = 0; i < nt; i++) {
         int x = T[i].a, y = T[i].b;
-        float rs = T[i].same >= 0 ? reach[T[i].same] : 0.0f;
+        double rs = T[i].same >= 0 ? reach[T[i].same] : 0.0f;
         out[T[i].idx] += ul * (tot - cs0[x] - cs0[y] + rs);
     }
 }
 
-static void terminal(const ss_solver *S, const Node *nd, int trav, const float *reach, float *out, const Path *path)
+static void terminal(const ss_solver *S, const Node *nd, int trav, const double *reach, double *out, const Path *path)
 {
     int nt = S->n[trav];
     const Util *U = &S->utils[nd->util];
-    memset(out, 0, sizeof(float) * (size_t)nt);
+    memset(out, 0, sizeof(double) * (size_t)nt);
     if (nd->kind == SS_NODE_FOLD) {
-        float u = nd->player == trav ? U->u[trav][1] : U->u[trav][0];
+        double u = nd->player == trav ? U->u[trav][1] : U->u[trav][0];
         compat_mass(S, trav, reach, out);
         for (int h = 0; h < nt; h++) out[h] *= u;
         return;
     }
     int known = S->root_len + path->ndealt;
-    const float *u = U->u[trav];
+    const double *u = U->u[trav];
     if (known == 5) {
         showdown(S, board_index(S, path->dealt, path->ndealt), trav, reach, u, 1.0f, out);
         return;
@@ -1156,24 +1156,24 @@ static void terminal(const ss_solver *S, const Node *nd, int trav, const float *
            or u_win m - (u_win - u_lose) Q^T r (player 1), m = compatible opponent mass */
         const uint8_t *Q = S->tq[path->dealt[0]];
         int n0 = S->n[0], n1 = S->n[1];
-        float uw = u[0], ul = u[1];
-        const float q88 = 1.0f / 88.0f;
+        double uw = u[0], ul = u[1];
+        const double q88 = 1.0f / 88.0f;
         compat_mass(S, trav, reach, out);
         if (trav == 0) {
             for (int h = 0; h < n0; h++) {
                 const uint8_t *row = Q + (size_t)h * n1;
-                float acc = 0.0f;
+                double acc = 0.0f;
 #pragma omp simd reduction(+ : acc)
-                for (int v = 0; v < n1; v++) acc += (float)row[v] * reach[v];
+                for (int v = 0; v < n1; v++) acc += (double)row[v] * reach[v];
                 out[h] = ul * out[h] + (uw - ul) * q88 * acc;
             }
         } else {
             for (int v = 0; v < n1; v++) out[v] *= uw;
             for (int h = 0; h < n0; h++) {
-                float rh = reach[h];
+                double rh = reach[h];
                 if (rh == 0.0f) continue;
                 const uint8_t *row = Q + (size_t)h * n1;
-                float k = (uw - ul) * rh * q88;
+                double k = (uw - ul) * rh * q88;
 #pragma omp simd
                 for (int v = 0; v < n1; v++) out[v] -= k * row[v];
             }
@@ -1203,15 +1203,15 @@ static void terminal(const ss_solver *S, const Node *nd, int trav, const float *
     }
 }
 
-static void chance_child(ss_solver *S, int w, int mode, const Node *nd, int slot, int trav, const float *reach,
-                         float *out, Path path)
+static void chance_child(ss_solver *S, int w, int mode, const Node *nd, int slot, int trav, const double *reach,
+                         double *out, Path path)
 {
     int op = 1 - trav;
     Arena *A = &S->arena[w];
     size_t mark = A->top;
     const Node *ch = &S->nodes[nd->child + slot];
     int card = ch->card;
-    float *nr = arena_alloc(A, (size_t)S->n[op]);
+    double *nr = arena_alloc(A, (size_t)S->n[op]);
     const uint8_t *oa = S->c1[op], *ob = S->c2[op];
     for (int v = 0; v < S->n[op]; v++) nr[v] = (oa[v] == card || ob[v] == card) ? 0.0f : reach[v];
     path.dealt[path.ndealt++] = (uint8_t)card;
@@ -1227,8 +1227,8 @@ static void chance_task(void *ctx, int slot, int worker)
 }
 
 /* Adds the contribution of every dealt card that maps to this slot. */
-static void chance_combine(const ss_solver *S, const Node *nd, int slot, int trav, const float *child,
-                           float scale, float *out)
+static void chance_combine(const ss_solver *S, const Node *nd, int slot, int trav, const double *child,
+                           double scale, double *out)
 {
     const uint8_t *map = S->cmaps + nd->data;
     int nt = S->n[trav];
@@ -1247,37 +1247,37 @@ static void chance_combine(const ss_solver *S, const Node *nd, int slot, int tra
 }
 
 /* Compact storage: regrets as int16 and strategy sums as uint16, each array of a
-   node scaled by one float (its largest magnitude maps to the integer range). */
-static void decode_block(const ss_solver *S, const Node *nd, int which, size_t count, float *dst)
+   node scaled by one double (its largest magnitude maps to the integer range). */
+static void decode_block(const ss_solver *S, const Node *nd, int which, size_t count, double *dst)
 {
     const uint16_t *src = S->cstore + nd->data + (which ? count : 0);
-    float scale = S->scales[2 * (size_t)nd->util + (size_t)which];
+    double scale = S->scales[2 * (size_t)nd->util + (size_t)which];
     if (which == 0)
-        for (size_t i = 0; i < count; i++) dst[i] = (float)(int16_t)src[i] * scale;
+        for (size_t i = 0; i < count; i++) dst[i] = (double)(int16_t)src[i] * scale;
     else
-        for (size_t i = 0; i < count; i++) dst[i] = (float)src[i] * scale;
+        for (size_t i = 0; i < count; i++) dst[i] = (double)src[i] * scale;
 }
 
-static void encode_block(ss_solver *S, const Node *nd, int which, size_t count, const float *src)
+static void encode_block(ss_solver *S, const Node *nd, int which, size_t count, const double *src)
 {
     uint16_t *dst = S->cstore + nd->data + (which ? count : 0);
-    float m = 0.0f;
-    for (size_t i = 0; i < count; i++) { float a = fabsf(src[i]); m = a > m ? a : m; }
-    float full = which == 0 ? 32767.0f : 65535.0f;
-    float scale = m > 0.0f ? m / full : 0.0f;
-    float inv = m > 0.0f ? full / m : 0.0f;
+    double m = 0.0f;
+    for (size_t i = 0; i < count; i++) { double a = fabsf(src[i]); m = a > m ? a : m; }
+    double full = which == 0 ? 32767.0f : 65535.0f;
+    double scale = m > 0.0f ? m / full : 0.0f;
+    double inv = m > 0.0f ? full / m : 0.0f;
     S->scales[2 * (size_t)nd->util + (size_t)which] = scale;
     /* round half away from zero; plain arithmetic so the loops vectorise */
     if (which == 0)
         for (size_t i = 0; i < count; i++) {
-            float x = src[i] * inv;
+            double x = src[i] * inv;
             dst[i] = (uint16_t)(int16_t)(int32_t)(x + (x >= 0.0f ? 0.5f : -0.5f));
         }
     else
         for (size_t i = 0; i < count; i++) dst[i] = (uint16_t)(uint32_t)(src[i] * inv + 0.5f);
 }
 
-static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const float *reach, float *out,
+static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const double *reach, double *out,
                  Path path, int allow_par)
 {
     const Node *nd = &S->nodes[idx];
@@ -1289,7 +1289,7 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
 
     if (nd->kind == SS_NODE_FOLD || nd->kind == SS_NODE_SHOWDOWN) {
         terminal(S, nd, trav, reach, out, &path);
-        if (width == 2) memcpy(out + nt, out, sizeof(float) * (size_t)nt);
+        if (width == 2) memcpy(out + nt, out, sizeof(double) * (size_t)nt);
         return;
     }
 
@@ -1297,8 +1297,8 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
     int k = nd->nchild;
 
     if (nd->kind == SS_NODE_CHANCE) {
-        memset(out, 0, sizeof(float) * W);
-        float scale = 1.0f / (float)(52 - (S->root_len + path.ndealt) - 4);
+        memset(out, 0, sizeof(double) * W);
+        double scale = 1.0f / (double)(52 - (S->root_len + path.ndealt) - 4);
         if (allow_par && S->pool && k > 1) {
             size_t stride = (W + 15) & ~(size_t)15;
             ChanceJob J = { S, mode, trav, idx, reach, arena_alloc(A, stride * (size_t)k), stride, path };
@@ -1307,7 +1307,7 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
                 for (int ch = 0; ch < width; ch++)
                     chance_combine(S, nd, s, trav, J.bufs + (size_t)s * stride + (size_t)ch * nt, scale, out + (size_t)ch * nt);
         } else {
-            float *tmp = arena_alloc(A, W);
+            double *tmp = arena_alloc(A, W);
             for (int s = 0; s < k; s++) {
                 chance_child(S, w, mode, nd, s, trav, reach, tmp, path);
                 for (int ch = 0; ch < width; ch++)
@@ -1322,7 +1322,7 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
     int actor = nd->player;
     int na_ = S->n[actor];
     size_t kn = (size_t)k * (size_t)na_;
-    float *reg, *ssum;
+    double *reg, *ssum;
     int need_reg = mode == WALK_CFR, need_ssum = mode != WALK_CFR || actor != trav;
     if (!S->compact) {
         reg = S->store + nd->data;
@@ -1335,39 +1335,39 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
     }
 
     if (actor == trav) {
-        float *cb = arena_alloc(A, (size_t)k * W);
+        double *cb = arena_alloc(A, (size_t)k * W);
         for (int a = 0; a < k; a++) walk(S, w, mode, nd->child + a, trav, reach, cb + (size_t)a * W, path, allow_par);
         if (mode == WALK_BREV) {
             for (int h = 0; h < nt; h++) out[h] = cb[h];
             for (int a = 1; a < k; a++) {
-                const float *c = cb + (size_t)a * W;
+                const double *c = cb + (size_t)a * W;
                 for (int h = 0; h < nt; h++) if (c[h] > out[h]) out[h] = c[h];
             }
-            float *sig = arena_alloc(A, (size_t)k * nt);
-            float *tmp = arena_alloc(A, (size_t)nt);
+            double *sig = arena_alloc(A, (size_t)k * nt);
+            double *tmp = arena_alloc(A, (size_t)nt);
             strategy_from(ssum, k, nt, 0, sig, tmp);
-            float *ev = out + nt;
-            memset(ev, 0, sizeof(float) * (size_t)nt);
+            double *ev = out + nt;
+            memset(ev, 0, sizeof(double) * (size_t)nt);
             for (int a = 0; a < k; a++) {
-                const float *sa = sig + (size_t)a * nt, *c = cb + (size_t)a * W + nt;
+                const double *sa = sig + (size_t)a * nt, *c = cb + (size_t)a * W + nt;
                 for (int h = 0; h < nt; h++) ev[h] += sa[h] * c[h];
             }
         } else {
-            float *sig = arena_alloc(A, (size_t)k * nt);
-            float *tmp = arena_alloc(A, (size_t)nt);
+            double *sig = arena_alloc(A, (size_t)k * nt);
+            double *tmp = arena_alloc(A, (size_t)nt);
             strategy_from(mode == WALK_CFR ? reg : ssum, k, nt, mode == WALK_CFR, sig, tmp);
-            memset(out, 0, sizeof(float) * (size_t)nt);
+            memset(out, 0, sizeof(double) * (size_t)nt);
             for (int a = 0; a < k; a++) {
-                const float *s = sig + (size_t)a * nt, *c = cb + (size_t)a * nt;
+                const double *s = sig + (size_t)a * nt, *c = cb + (size_t)a * nt;
                 for (int h = 0; h < nt; h++) out[h] += s[h] * c[h];
             }
             if (mode == WALK_CFR) {
-                float dp = S->disc_pos, dn = S->disc_neg;
+                double dp = S->disc_pos, dn = S->disc_neg;
                 for (int a = 0; a < k; a++) {
-                    float *r = reg + (size_t)a * nt;
-                    const float *c = cb + (size_t)a * nt;
+                    double *r = reg + (size_t)a * nt;
+                    const double *c = cb + (size_t)a * nt;
                     for (int h = 0; h < nt; h++) {
-                        float old = r[h];
+                        double old = r[h];
                         r[h] = old * (old > 0.0f ? dp : dn) + (c[h] - out[h]);
                     }
                 }
@@ -1375,24 +1375,24 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
             }
         }
     } else {
-        float *sig = arena_alloc(A, (size_t)k * no);
-        float *nr = arena_alloc(A, (size_t)no);
-        float *tmp = arena_alloc(A, W);
+        double *sig = arena_alloc(A, (size_t)k * no);
+        double *nr = arena_alloc(A, (size_t)no);
+        double *tmp = arena_alloc(A, W);
         strategy_from(mode == WALK_CFR ? reg : ssum, k, no, mode == WALK_CFR, sig, nr);
-        memset(out, 0, sizeof(float) * W);
+        memset(out, 0, sizeof(double) * W);
         for (int a = 0; a < k; a++) {
-            const float *s = sig + (size_t)a * no;
-            float sum = 0.0f;
+            const double *s = sig + (size_t)a * no;
+            double sum = 0.0f;
             for (int v = 0; v < no; v++) { nr[v] = reach[v] * s[v]; sum += nr[v]; }
             if (sum <= 0.0f) continue;
             walk(S, w, mode, nd->child + a, trav, nr, tmp, path, allow_par);
             for (size_t h = 0; h < W; h++) out[h] += tmp[h];
         }
         if (mode == WALK_CFR) {
-            float ds = S->disc_strat;
+            double ds = S->disc_strat;
             for (int a = 0; a < k; a++) {
-                float *q = ssum + (size_t)a * no;
-                const float *s = sig + (size_t)a * no;
+                double *q = ssum + (size_t)a * no;
+                const double *s = sig + (size_t)a * no;
                 for (int v = 0; v < no; v++) q[v] = q[v] * ds + reach[v] * s[v];
             }
             if (S->compact) encode_block(S, nd, 1, kn, ssum);
@@ -1408,7 +1408,7 @@ static void walk(ss_solver *S, int w, int mode, int64_t idx, int trav, const flo
 static void root_values(ss_solver *S, int p, double *br, double *ev)
 {
     int n = S->n[p];
-    float *out = arena_alloc(&S->arena[0], 2 * (size_t)n);
+    double *out = arena_alloc(&S->arena[0], 2 * (size_t)n);
     Path path = { { 0, 0 }, 0 };
     walk(S, 0, WALK_BREV, 0, p, S->w[1 - p], out, path, 1);
     double b = 0.0, e = 0.0;
@@ -1421,21 +1421,21 @@ static void root_values(ss_solver *S, int p, double *br, double *ev)
     *ev = e / S->norm;
 }
 
-int ss_root_combo_values(ss_solver *S, int p, float *out1326, float *br1326)
+int ss_root_combo_values(ss_solver *S, int p, double *out1326, double *br1326)
 {
     if (!S || p < 0 || p > 1) return -1;
     int n = S->n[p];
-    float *out = arena_alloc(&S->arena[0], 2 * (size_t)n);
-    float *mass = arena_alloc(&S->arena[0], (size_t)n);
+    double *out = arena_alloc(&S->arena[0], 2 * (size_t)n);
+    double *mass = arena_alloc(&S->arena[0], (size_t)n);
     Path path = { { 0, 0 }, 0 };
     walk(S, 0, WALK_BREV, 0, p, S->w[1 - p], out, path, 1);
     compat_mass(S, p, S->w[1 - p], mass);
     for (int c = 0; c < 1326; c++) { out1326[c] = 0.0f; if (br1326) br1326[c] = 0.0f; }
     const uint16_t *combos = S->combo[p];
     for (int h = 0; h < n; h++) {
-        float m = mass[h] > 1e-12f ? mass[h] : 1.0f;
-        out1326[combos[h]] = (float)(out[n + h] / m + S->baseline[p]);
-        if (br1326) br1326[combos[h]] = (float)(out[h] / m + S->baseline[p]);
+        double m = mass[h] > 1e-12f ? mass[h] : 1.0f;
+        out1326[combos[h]] = (double)(out[n + h] / m + S->baseline[p]);
+        if (br1326) br1326[combos[h]] = (double)(out[h] / m + S->baseline[p]);
     }
     S->arena[0].top = 0;
     return n;
@@ -1464,12 +1464,12 @@ static void cfr_iteration(ss_solver *S)
     } else {
         double tp = pow((double)(t - 1), c->dcfr_alpha);
         double tn = pow((double)(t - 1), c->dcfr_beta);
-        S->disc_pos = (float)(tp / (tp + 1.0));
-        S->disc_neg = (float)(tn / (tn + 1.0));
-        S->disc_strat = (float)pow((double)(t - 1) / (double)t, c->dcfr_gamma);
+        S->disc_pos = (double)(tp / (tp + 1.0));
+        S->disc_neg = (double)(tn / (tn + 1.0));
+        S->disc_strat = (double)pow((double)(t - 1) / (double)t, c->dcfr_gamma);
     }
     for (int p = 0; p < 2; p++) {
-        float *out = arena_alloc(&S->arena[0], (size_t)S->n[p]);
+        double *out = arena_alloc(&S->arena[0], (size_t)S->n[p]);
         Path path = { { 0, 0 }, 0 };
         walk(S, 0, WALK_CFR, 0, p, S->w[1 - p], out, path, 1);
         S->arena[0].top = 0;
@@ -1544,9 +1544,9 @@ int ss_copy_strategy(ss_solver *dst, const ss_solver *src)
         if (dst->nodes[i].kind != src->nodes[i].kind || dst->nodes[i].nchild != src->nodes[i].nchild) return -1;
     if (dst->compact) {
         memcpy(dst->cstore, src->cstore, sizeof(uint16_t) * dst->nstore);
-        memcpy(dst->scales, src->scales, sizeof(float) * 2 * dst->ndecisions);
+        memcpy(dst->scales, src->scales, sizeof(double) * 2 * dst->ndecisions);
     } else {
-        memcpy(dst->store, src->store, sizeof(float) * dst->nstore);
+        memcpy(dst->store, src->store, sizeof(double) * dst->nstore);
     }
     dst->iter = src->iter;
     dst->have_expl = 0;
@@ -1556,7 +1556,7 @@ int ss_copy_strategy(ss_solver *dst, const ss_solver *src)
 int ss_restart_average(ss_solver *S, double regret_scale)
 {
     if (!S) return -1;
-    float sc = (float)regret_scale;
+    double sc = (double)regret_scale;
     for (size_t i = 0; i < S->nnodes; i++) {
         const Node *nd = &S->nodes[i];
         if (nd->kind != SS_NODE_DECISION) continue;
@@ -1566,9 +1566,9 @@ int ss_restart_average(ss_solver *S, double regret_scale)
             memset(S->cstore + nd->data + kn, 0, kn * sizeof(uint16_t));
             S->scales[2 * (size_t)nd->util + 1] = 0.0f;
         } else {
-            float *r = S->store + nd->data;
+            double *r = S->store + nd->data;
             for (size_t j = 0; j < kn; j++) r[j] *= sc;
-            memset(r + kn, 0, kn * sizeof(float));
+            memset(r + kn, 0, kn * sizeof(double));
         }
     }
     S->iter = 0;
@@ -1613,9 +1613,9 @@ int ss_save_state(const ss_solver *S, const char *path)
     int ok = fwrite(&h, sizeof(h), 1, f) == 1;
     if (ok && S->compact) {
         ok = fwrite(S->cstore, sizeof(uint16_t), S->nstore, f) == S->nstore &&
-             fwrite(S->scales, sizeof(float), 2 * S->ndecisions, f) == 2 * S->ndecisions;
+             fwrite(S->scales, sizeof(double), 2 * S->ndecisions, f) == 2 * S->ndecisions;
     } else if (ok) {
-        ok = fwrite(S->store, sizeof(float), S->nstore, f) == S->nstore;
+        ok = fwrite(S->store, sizeof(double), S->nstore, f) == S->nstore;
     }
     if (fclose(f) != 0) ok = 0;
     return ok ? 0 : -1;
@@ -1633,9 +1633,9 @@ int ss_load_state(ss_solver *S, const char *path)
              h.compact == want.compact;
     if (ok && S->compact) {
         ok = fread(S->cstore, sizeof(uint16_t), S->nstore, f) == S->nstore &&
-             fread(S->scales, sizeof(float), 2 * S->ndecisions, f) == 2 * S->ndecisions;
+             fread(S->scales, sizeof(double), 2 * S->ndecisions, f) == 2 * S->ndecisions;
     } else if (ok) {
-        ok = fread(S->store, sizeof(float), S->nstore, f) == S->nstore;
+        ok = fread(S->store, sizeof(double), S->nstore, f) == S->nstore;
     }
     fclose(f);
     if (!ok) return -1;
@@ -1686,28 +1686,28 @@ int ss_chance_child(const ss_solver *S, int node, int card, uint8_t perm[4])
     return S->nodes[node].child + map[2 * card];
 }
 
-int ss_node_strategy(const ss_solver *S, int node, float *out)
+int ss_node_strategy(const ss_solver *S, int node, double *out)
 {
     if (!valid_node(S, node) || S->nodes[node].kind != SS_NODE_DECISION || !out) return -1;
     const Node *nd = &S->nodes[node];
     int k = nd->nchild, p = nd->player, n = S->n[p];
-    float *buf = NULL;
-    const float *ssum;
+    double *buf = NULL;
+    const double *ssum;
     if (S->compact) {
-        buf = malloc(sizeof(float) * (size_t)k * (size_t)n);
+        buf = malloc(sizeof(double) * (size_t)k * (size_t)n);
         if (!buf) return -1;
         decode_block(S, nd, 1, (size_t)k * n, buf);
         ssum = buf;
     } else {
         ssum = S->store + nd->data + (size_t)k * n;
     }
-    memset(out, 0, sizeof(float) * (size_t)k * NUM_COMBOS);
+    memset(out, 0, sizeof(double) * (size_t)k * NUM_COMBOS);
     for (int h = 0; h < n; h++) {
         double tot = 0.0;
         for (int a = 0; a < k; a++) tot += ssum[(size_t)a * n + h];
         for (int a = 0; a < k; a++)
             out[(size_t)a * NUM_COMBOS + S->combo[p][h]] =
-                tot > 0.0 ? (float)(ssum[(size_t)a * n + h] / tot) : 1.0f / (float)k;
+                tot > 0.0 ? (double)(ssum[(size_t)a * n + h] / tot) : 1.0f / (double)k;
     }
     free(buf);
     return k;

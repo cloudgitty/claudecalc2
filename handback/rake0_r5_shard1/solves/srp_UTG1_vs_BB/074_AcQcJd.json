@@ -1,0 +1,1 @@
+{"board": "AcQcJd", "pot": 14.5, "stack": 394, "donk": 1, "iterations": 240, "exploitability_pct": [0.4556, 0.4732], "value": [5.0638, 7.0760], "seconds": 25.2, "peak_memory_mb": 48, "tree_nodes": 45975, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}
