@@ -10,7 +10,7 @@ static int fails;
 
 static double solve_value(const char *board, const char *oop, const char *ip, double pot, double stack, int who)
 {
-    static float r0[1326], r1[1326];
+    static double r0[1326], r1[1326];
     memset(r0, 0, sizeof r0);
     memset(r1, 0, sizeof r1);
     uint8_t b[5], h[2];

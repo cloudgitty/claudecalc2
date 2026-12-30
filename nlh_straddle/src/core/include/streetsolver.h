@@ -39,7 +39,7 @@ typedef struct {
 
     /* Range weights (0..1) indexed by combo (cards.h combo_index); 0 = OOP, 1 = IP.
        The arrays are copied by ss_create. */
-    const float *range[2];
+    const double *range[2];
 
     /* Chips in the pot at the start (including dead money) and the effective
        stack each player still has behind. */
@@ -193,13 +193,13 @@ int ss_chance_child(const ss_solver *s, int node, int card, uint8_t perm[4]);
 
 /* Average strategy at a decision node: out[a * 1326 + combo] for each child a.
    Combos outside the acting player's range are 0. Returns the action count. */
-int ss_node_strategy(const ss_solver *s, int node, float *out);
+int ss_node_strategy(const ss_solver *s, int node, double *out);
 
 /* Per-combo values at the root under the average strategies (out1326) and against a
    best response (br1326, may be NULL), conditional on holding the combo: payoff units
    from the start of the solve (chips won minus chips put in after the root, rake
    included). Combos outside the player's range get 0. Returns the live combo count. */
-int ss_root_combo_values(ss_solver *S, int p, float *out1326, float *br1326);
+int ss_root_combo_values(ss_solver *S, int p, double *out1326, double *br1326);
 
 /* Number of live combos and their combo indices for a player. */
 int ss_player_combos(const ss_solver *s, int player, const uint16_t **combos);
