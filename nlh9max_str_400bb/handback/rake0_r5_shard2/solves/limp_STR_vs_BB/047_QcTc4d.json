@@ -1,0 +1,1 @@
+{"board": "QcTc4d", "pot": 4.5, "stack": 398, "donk": 0, "iterations": 700, "exploitability_pct": [0.4961, 0.1237], "value": [2.6722, 0.9351], "seconds": 474.0, "peak_memory_mb": 241, "tree_nodes": 75171, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}

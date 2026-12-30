@@ -1,0 +1,1 @@
+{"board": "Tc8d4h", "pot": 39.5, "stack": 382, "donk": 1, "iterations": 250, "exploitability_pct": [0.4681, 0.3525], "value": [14.1969, 20.7205], "seconds": 53.3, "peak_memory_mb": 53, "tree_nodes": 44616, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}

@@ -1,0 +1,1 @@
+{"board": "Kc7d3h", "pot": 44, "stack": 379, "donk": 1, "iterations": 190, "exploitability_pct": [0.4881, 0.3245], "value": [4.2743, 35.1725], "seconds": 32.4, "peak_memory_mb": 59, "tree_nodes": 42264, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}

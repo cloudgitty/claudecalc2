@@ -1,0 +1,1 @@
+{"board": "Ac6d3h", "pot": 39.5, "stack": 382, "donk": 1, "iterations": 190, "exploitability_pct": [0.4710, 0.3520], "value": [13.2003, 21.9091], "seconds": 27.0, "peak_memory_mb": 49, "tree_nodes": 44616, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}
