@@ -28,7 +28,7 @@ if [ ! -f work2/handoff_ready ]; then
   git add -A handoff
   git commit -qm "$B: hand-off for the rake variants on helper sessions
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Xh1SLG9q2fz5cKSV5JmQFu" || true
   push
   date -u > work2/handoff_ready
