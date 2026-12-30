@@ -18,7 +18,7 @@ python3 "$E/src/handoff.py" handback "$TAG"
 git add -A "handback/$TAG" "checkpoints" "PROGRESS3_$TAG.md" 2>/dev/null || git add -A "handback/$TAG"
 git commit -qm "$(basename "$(pwd)"): rake variant $TAG results (helper)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
 Claude-Session: ${CLAUDE_SESSION_URL:-unknown}" || true
 for i in 1 2 3 4 5 6; do
   git pull -q --no-rebase --no-edit origin part-b-solver || git merge --abort
