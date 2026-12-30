@@ -9,3 +9,4 @@
 - cap3 round 5: RFI 9.3/12.5/15.5/20.4/22.6/33.1/35.9/64.0; largest move 1.83; preflop 3000 it (last chunk move 0.19); |R raw - R used| median 0.027, p95 0.105
 - cap3 round 6: RFI 9.2/12.1/14.9/20.0/22.3/32.8/35.4/64.7; largest move 0.70; preflop 3000 it (last chunk move 0.16); |R raw - R used| median 0.090, p95 0.227
 - cap3 round 7: RFI 9.4/12.2/14.2/20.0/22.5/33.3/35.0/65.4; largest move 0.68; preflop 3000 it (last chunk move 0.15); |R raw - R used| median 0.124, p95 0.263
+- cap3 round 8: RFI 9.4/12.1/14.0/20.3/22.7/33.4/35.0/66.4; largest move 1.09; preflop 4000 it (last chunk move 0.11); |R raw - R used| median 0.113, p95 0.236
