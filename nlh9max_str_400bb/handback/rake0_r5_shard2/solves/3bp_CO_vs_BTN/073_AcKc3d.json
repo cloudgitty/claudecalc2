@@ -1,0 +1,1 @@
+{"board": "AcKc3d", "pot": 39.5, "stack": 382, "donk": 1, "iterations": 220, "exploitability_pct": [0.3772, 0.4945], "value": [12.1577, 22.9391], "seconds": 27.7, "peak_memory_mb": 35, "tree_nodes": 32799, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}

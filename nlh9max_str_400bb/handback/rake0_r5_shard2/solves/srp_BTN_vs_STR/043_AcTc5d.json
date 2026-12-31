@@ -1,0 +1,1 @@
+{"board": "AcTc5d", "pot": 13.5, "stack": 394, "donk": 1, "iterations": 220, "exploitability_pct": [0.4774, 0.4034], "value": [3.0196, 8.3226], "seconds": 218.6, "peak_memory_mb": 210, "tree_nodes": 46623, "compact": 0, "turnend": 1, "rake": [0.1, 5], "resolved_after_divergence": 0, "diverged_at": 0}
